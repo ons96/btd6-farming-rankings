@@ -1,0 +1,30 @@
+name: rankings
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch AutoBTD6 data
+        run: bash scripts/fetch-autobtd6-data.sh
+      - name: Test
+        run: python -m unittest discover -s farming/tests -v
+      - name: Build rankings
+        run: python farming/build_rankings.py --repo-root AutoBTD6-data --progress-file farming/my_progress.json --first-time-only
+      - name: Publish summary
+        run: cat farming/output/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rankings
+          path: farming/output/

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "_instructions": "Add one entry per map you have played. true = medal already earned (no first-time reward left); false = confirmed not earned (first-time reward available); unknown or a missing entry = status unknown. Map and mode ids must match maps.json and gamemodes.json. This file is NOT userconfig.json and is never read automatically from it.",
+  "_example": {
+    "maps": {
+      "logs": {
+        "easy": true,
+        "hard": false,
+        "chimps": "unknown"
+      }
+    }
+  },
+  "maps": {}
+}

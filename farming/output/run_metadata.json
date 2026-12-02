@@ -1,0 +1,40 @@
+{
+  "generated_by": "farming/build_rankings.py",
+  "repo_root": "AutoBTD6-data",
+  "repo_version": "50.0",
+  "options": {
+    "progress_file": "farming/my_progress.json",
+    "first_time_only": true,
+    "confirmed_first_time_only": false,
+    "mm_multiplier": 1.0,
+    "benchmark_version": "50.0",
+    "resolution": "2560x1440",
+    "top": 10
+  },
+  "counts": {
+    "maps": 81,
+    "modes": 14,
+    "combinations": 1134,
+    "playthrough_entries": 147,
+    "with_runtime": 14,
+    "with_rbe": 1053,
+    "first_time_eligible": 1134,
+    "first_time_confirmed": 0
+  },
+  "sources": {
+    "rewards": "Bloons Wiki Monkey Money (BTD6) reward table, https://bloons.fandom.com/wiki/Monkey_Money_(BTD6)",
+    "xp": "BTD6 round XP formula (Bloons Wiki / Ninja Kiwi explanation)",
+    "rbe": {
+      "rbe_source": "https://github.com/Btd6ModHelper/btd6-game-data@838d69707282",
+      "rbe_game_version": "50.0",
+      "rbe_round_set_standard": "Rounds/DefaultRoundSet",
+      "rbe_round_set_alternate": "Rounds/AlternateRoundSet"
+    },
+    "benchmarks": "AutoBTD6 playthrough_stats.json"
+  },
+  "outputs": {
+    "complete_csv": "farming/output/rankings.csv",
+    "first_time_csv": "farming/output/rankings_first_time.csv",
+    "summary": "farming/output/summary.md"
+  }
+}

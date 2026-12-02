@@ -1,0 +1,395 @@
+"""Automated tests for the BTD6 farming rankings pipeline.
+
+Run from the repository root:
+    python -m unittest discover -s farming/tests -v
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+FARMING_DIR = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(FARMING_DIR))
+
+from pipeline import benchmarks, dataset, progress, report, rewards, rbe, xp  # noqa: E402
+from pipeline.config import REPO_ROOT, ROUND_RANGES  # noqa: E402
+
+
+MODES = {
+    "easy": {"group": "easy", "cash_group": "easy", "name": "Easy"},
+    "primary_only": {"group": "easy", "cash_group": "easy", "name": "Primary only"},
+    "deflation": {"group": "easy", "cash_group": "easy", "name": "Deflation"},
+    "medium": {"group": "medium", "cash_group": "medium", "name": "Medium"},
+    "hard": {"group": "hard", "cash_group": "hard", "name": "Hard"},
+    "alternate_bloons_rounds": {
+        "group": "hard",
+        "cash_group": "hard",
+        "name": "Alternate bloons rounds",
+    },
+    "impoppable": {"group": "hard", "cash_group": "impoppable", "name": "Impoppable"},
+    "chimps": {"group": "hard", "cash_group": "impoppable", "name": "C.H.I.M.P.S"},
+}
+
+
+class RewardTests(unittest.TestCase):
+    def test_first_time_and_repeat_table(self):
+        self.assertEqual(rewards.first_time_mm("beginner", MODES["easy"]), 75)
+        self.assertEqual(rewards.repeat_mm("beginner", MODES["easy"]), 15)
+        self.assertEqual(rewards.first_time_mm("intermediate", MODES["hard"]), 400)
+        self.assertEqual(rewards.repeat_mm("intermediate", MODES["hard"]), 80)
+        self.assertEqual(rewards.first_time_mm("expert", MODES["chimps"]), 1200)
+        self.assertEqual(rewards.repeat_mm("expert", MODES["chimps"]), 240)
+
+    def test_repeat_is_twenty_percent_of_first_time(self):
+        for difficulty in ("beginner", "intermediate", "advanced", "expert"):
+            for mode in MODES.values():
+                self.assertEqual(
+                    rewards.repeat_mm(difficulty, mode) * 5,
+                    rewards.first_time_mm(difficulty, mode),
+                )
+
+    def test_mode_reward_groups_are_not_display_difficulty(self):
+        self.assertEqual(rewards.reward_group(MODES["alternate_bloons_rounds"]), "hard")
+        self.assertEqual(rewards.reward_group(MODES["impoppable"]), "impoppable")
+        self.assertEqual(rewards.reward_group(MODES["chimps"]), "impoppable")
+        self.assertEqual(rewards.reward_group(MODES["deflation"]), "easy")
+
+    def test_mo_monkey_money_bonus_is_floored(self):
+        self.assertEqual(
+            rewards.first_time_mm("beginner", MODES["easy"], 1.1), 82
+        )
+        self.assertEqual(rewards.repeat_mm("beginner", MODES["easy"], 1.1), 16)
+        self.assertEqual(
+            rewards.first_time_mm("expert", MODES["chimps"], 1.1), 1320
+        )
+
+    def test_unknown_mode_or_difficulty_fails_loudly(self):
+        with self.assertRaises(rewards.RewardTableError):
+            rewards.first_time_mm("nightmare", MODES["easy"])
+        with self.assertRaises(rewards.RewardTableError):
+            rewards.reward_group({"cash_group": "nightmare"})
+
+
+class XPTests(unittest.TestCase):
+    def test_round_xp_breakpoints(self):
+        self.assertEqual(xp.base_round_xp(1), 40)
+        self.assertEqual(xp.base_round_xp(20), 420)
+        self.assertEqual(xp.base_round_xp(21), 460)
+        self.assertEqual(xp.base_round_xp(50), 1620)
+        self.assertEqual(xp.base_round_xp(51), 1710)
+
+    def test_chimps_total_matches_known_value(self):
+        # Bloons Wiki: 231,150 XP from round 6 to 100 on Beginner/Impoppable.
+        self.assertAlmostEqual(xp.completion_xp("chimps", "beginner"), 231150)
+        self.assertAlmostEqual(xp.completion_xp("chimps", "expert"), 300495)
+
+    def test_map_bonus(self):
+        beginner = xp.completion_xp("easy", "beginner")
+        intermediate = xp.completion_xp("easy", "intermediate")
+        advanced = xp.completion_xp("easy", "advanced")
+        expert = xp.completion_xp("easy", "expert")
+        self.assertAlmostEqual(intermediate, beginner * 1.1)
+        self.assertAlmostEqual(advanced, beginner * 1.2)
+        self.assertAlmostEqual(expert, beginner * 1.3)
+
+    def test_freeplay_reduction(self):
+        full = xp.round_xp(41, "beginner")
+        reduced_30 = xp.round_xp(41, "beginner", freeplay_start=40)
+        self.assertAlmostEqual(reduced_30, full * 0.30)
+        self.assertAlmostEqual(
+            xp.round_xp(102, "beginner", freeplay_start=40),
+            xp.round_xp(102, "beginner") * 0.10,
+        )
+        # A normal completion does not apply freeplay: the last round still pays full.
+        self.assertAlmostEqual(
+            xp.round_xp(100, "beginner", freeplay_start=100),
+            xp.round_xp(100, "beginner"),
+        )
+
+    def test_mode_ranges(self):
+        self.assertEqual(ROUND_RANGES["easy"], (1, 40))
+        self.assertEqual(ROUND_RANGES["deflation"], (31, 60))
+        self.assertEqual(ROUND_RANGES["hard"], (3, 80))
+        self.assertEqual(ROUND_RANGES["alternate_bloons_rounds"], (3, 80))
+        self.assertEqual(ROUND_RANGES["chimps"], (6, 100))
+
+
+class RBETests(unittest.TestCase):
+    def test_known_round_values(self):
+        self.assertEqual(rbe.total_rbe("easy", 1, 1)["rbe"], 20)
+        self.assertEqual(rbe.total_rbe("medium", 40, 40)["rbe"], 616)
+        self.assertEqual(rbe.total_rbe("hard", 80, 80)["rbe"], 16656)
+        self.assertEqual(rbe.total_rbe("chimps", 100, 100)["rbe"], 67200)
+        self.assertEqual(rbe.total_rbe("chimps", 6, 100)["rbe"], 2042693)
+        self.assertEqual(
+            rbe.total_rbe("alternate_bloons_rounds", 99, 99)["rbe"], 97360
+        )
+
+    def test_easy_round_40_moab_adjustment(self):
+        normal_40 = rbe.total_rbe("medium", 1, 40)["rbe"]
+        easy = rbe.total_rbe("easy", 1, 40, easy_difficulty=True)["rbe"]
+        self.assertEqual(easy, normal_40 - 67)
+        self.assertLess(easy, normal_40)
+
+    def test_double_hp_moabs(self):
+        normal = rbe.total_rbe("hard", 3, 80)["rbe"]
+        doubled = rbe.total_rbe("double_hp_moabs", 3, 80)["rbe"]
+        self.assertGreater(doubled, normal)
+
+    def test_apopalypse_has_no_rbe(self):
+        result = rbe.total_rbe("apopalypse", 1, 60)
+        self.assertIsNone(result["rbe"])
+        self.assertIn("randomized", result["notes"])
+
+    def test_source_is_versioned(self):
+        source = rbe.rbe_source()
+        self.assertEqual(source["rbe_game_version"], "50.0")
+        self.assertIn("btd6-game-data", source["rbe_source"])
+        self.assertEqual(source["rbe_round_set_standard"], "Rounds/DefaultRoundSet")
+        self.assertEqual(source["rbe_round_set_alternate"], "Rounds/AlternateRoundSet")
+
+
+class ProgressTests(unittest.TestCase):
+    def _progress(self, payload: dict) -> dict:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "progress.json"
+            path.write_text(json.dumps(payload))
+            return progress.load_progress(path)
+
+    def test_statuses(self):
+        data = self._progress(
+            {"maps": {"logs": {"easy": True, "hard": False, "chimps": "unknown"}}}
+        )
+        self.assertEqual(progress.first_time_eligibility(data, "logs", "easy")[0], "false")
+        self.assertEqual(progress.first_time_eligibility(data, "logs", "hard")[0], "true")
+        self.assertEqual(
+            progress.first_time_eligibility(data, "logs", "chimps")[0], "unknown"
+        )
+        self.assertEqual(
+            progress.first_time_eligibility(data, "logs", "medium")[0], "unknown"
+        )
+        self.assertEqual(
+            progress.first_time_eligibility(data, "not_a_map", "easy")[0], "unknown"
+        )
+
+    def test_filtering(self):
+        rows = [
+            {"map_id": "a", "mode_id": "easy", "first_time_eligible": "true"},
+            {"map_id": "b", "mode_id": "easy", "first_time_eligible": "false"},
+            {"map_id": "c", "mode_id": "easy", "first_time_eligible": "unknown"},
+        ]
+        self.assertEqual(len(report.filter_first_time(rows)), 2)
+        self.assertEqual(len(report.filter_first_time(rows, confirmed_only=True)), 1)
+
+    def test_invalid_value_fails(self):
+        with self.assertRaises(progress.ProgressError):
+            self._progress({"maps": {"logs": {"easy": "maybe"}}})
+
+
+class BenchmarkTests(unittest.TestCase):
+    def _stats(self) -> dict:
+        return {
+            "playthroughs/logs#chimps#2560x1440#noLL.btd6": {
+                "version": 50.0,
+                "2560x1440": {
+                    "chimps": {"attempts": 1, "wins": 1, "win_times": [1000.0]},
+                    "validation_result": True,
+                },
+            },
+            "playthroughs/logs#chimps#2560x1440#noMK.btd6": {
+                "version": 50.0,
+                "2560x1440": {
+                    "chimps": {"attempts": 1, "wins": 1, "win_times": [900.0]},
+                    "validation_result": True,
+                },
+            },
+            "playthroughs/logs#chimps#2560x1440#old.btd6": {
+                "version": 32.0,
+                "2560x1440": {
+                    "chimps": {"attempts": 1, "wins": 1, "win_times": [500.0]},
+                    "validation_result": True,
+                },
+            },
+            "playthroughs/logs#chimps#1920x1080#other.btd6": {
+                "version": 50.0,
+                "1920x1080": {
+                    "chimps": {"attempts": 1, "wins": 1, "win_times": [700.0]},
+                    "validation_result": True,
+                },
+            },
+        }
+
+    def test_exact_version_selection_does_not_average(self):
+        selected = benchmarks.select_benchmark(
+            self._stats(), "logs", "chimps", "50.0", "2560x1440"
+        )
+        self.assertEqual(selected["runtime_seconds"], 900.0)
+        self.assertEqual(selected["runtime_game_version"], "50.0")
+        self.assertEqual(selected["runtime_candidates"], 2)
+
+    def test_other_version_is_selectable(self):
+        selected = benchmarks.select_benchmark(
+            self._stats(), "logs", "chimps", "32.0", "2560x1440"
+        )
+        self.assertEqual(selected["runtime_seconds"], 500.0)
+        self.assertEqual(selected["runtime_game_version"], "32.0")
+
+    def test_missing_version_or_resolution_is_none(self):
+        self.assertIsNone(
+            benchmarks.select_benchmark(
+                self._stats(), "logs", "chimps", "99.0", "2560x1440"
+            )
+        )
+        self.assertIsNone(
+            benchmarks.select_benchmark(
+                self._stats(), "logs", "chimps", "50.0", "3840x2160"
+            )
+        )
+
+    def test_unknown_version_does_not_match_a_specific_version(self):
+        stats = {
+            "playthroughs/logs#chimps#2560x1440.btd6": {
+                "2560x1440": {
+                    "chimps": {"win_times": [123.0]},
+                    "validation_result": True,
+                }
+            }
+        }
+        self.assertIsNone(
+            benchmarks.select_benchmark(stats, "logs", "chimps", "50.0", "2560x1440")
+        )
+        self.assertIsNotNone(
+            benchmarks.select_benchmark(stats, "logs", "chimps", None, "2560x1440")
+        )
+
+
+class DatasetTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.out = Path(cls.tmp.name)
+        rows, metadata = dataset.build_rows(
+            REPO_ROOT,
+            progress={},
+            mo_monkey_money_multiplier=1.0,
+            benchmark_version="50.0",
+            resolution="2560x1440",
+        )
+        cls.rows = rows
+        cls.metadata = metadata
+        cls.path = cls.out / "rankings.csv"
+        report.write_csv(rows, cls.path)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_one_row_per_combination(self):
+        self.assertEqual(self.metadata["map_count"], 81)
+        self.assertEqual(self.metadata["mode_count"], 14)
+        self.assertEqual(len(self.rows), 81 * 14)
+        self.assertEqual(len({(r["map_id"], r["mode_id"]) for r in self.rows}), 81 * 14)
+
+    def test_required_columns(self):
+        required = {
+            "map_id",
+            "map_name",
+            "map_difficulty",
+            "mode_id",
+            "mode_name",
+            "reward_difficulty_group",
+            "round_start",
+            "round_end",
+            "first_time_mm",
+            "repeat_mm",
+            "first_time_eligible",
+            "benchmark_runtime_seconds",
+            "first_time_mm_per_hour",
+            "repeat_mm_per_hour",
+            "player_xp_per_completion",
+            "player_xp_per_hour",
+            "total_rbe",
+            "rbe_per_hour",
+            "data_quality_flags",
+        }
+        with self.path.open() as handle:
+            header = next(csv.reader(handle))
+        self.assertTrue(required.issubset(set(header)))
+
+    def test_missing_runtime_is_blank_not_invented(self):
+        row = next(
+            r
+            for r in self.rows
+            if r["map_id"] == "monkey_meadow" and r["mode_id"] == "easy"
+        )
+        self.assertIsNone(row["benchmark_runtime_seconds"])
+        self.assertIsNone(row["first_time_mm_per_hour"])
+        self.assertIn("runtime_unavailable", row["data_quality_flags"])
+
+    def test_chimps_runtime_and_rates(self):
+        row = next(
+            r
+            for r in self.rows
+            if r["map_id"] == "cargo" and r["mode_id"] == "chimps"
+        )
+        self.assertIsNotNone(row["benchmark_runtime_seconds"])
+        self.assertAlmostEqual(
+            row["repeat_mm_per_hour"],
+            row["repeat_mm"] / (row["benchmark_runtime_seconds"] / 3600),
+            places=1,
+        )
+
+    def test_apopalypse_rbe_is_null(self):
+        row = next(
+            r
+            for r in self.rows
+            if r["map_id"] == "logs" and r["mode_id"] == "apopalypse"
+        )
+        self.assertIsNone(row["total_rbe"])
+        self.assertIsNone(row["rbe_per_hour"])
+        self.assertIn("rbe_unavailable", row["data_quality_flags"])
+
+    def test_progress_filter_in_dataset(self):
+        progress_data = {"logs": {"chimps": True, "easy": False}}
+        rows, _ = dataset.build_rows(
+            REPO_ROOT, progress_data, benchmark_version="50.0"
+        )
+        logs_chimps = next(
+            r for r in rows if r["map_id"] == "logs" and r["mode_id"] == "chimps"
+        )
+        logs_easy = next(
+            r for r in rows if r["map_id"] == "logs" and r["mode_id"] == "easy"
+        )
+        self.assertEqual(logs_chimps["first_time_eligible"], "false")
+        self.assertEqual(logs_chimps["first_time_mm_effective"], 0)
+        self.assertEqual(logs_easy["first_time_eligible"], "true")
+
+
+class RankingTests(unittest.TestCase):
+    def test_ranking_order_and_ties(self):
+        rows = [
+            {"map_name": "B", "mode_name": "Easy", "rate": 10.0},
+            {"map_name": "A", "mode_name": "Easy", "rate": 10.0},
+            {"map_name": "C", "mode_name": "Easy", "rate": 20.0},
+            {"map_name": "D", "mode_name": "Easy", "rate": None},
+        ]
+        ranked = report.rank(rows, "rate")
+        self.assertEqual([r["map_name"] for r in ranked], ["C", "A", "B"])
+
+    def test_first_time_filter(self):
+        rows = [
+            {"first_time_eligible": "true"},
+            {"first_time_eligible": "false"},
+            {"first_time_eligible": "unknown"},
+        ]
+        self.assertEqual(len(report.filter_first_time(rows)), 2)
+        self.assertEqual(len(report.filter_first_time(rows, confirmed_only=True)), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

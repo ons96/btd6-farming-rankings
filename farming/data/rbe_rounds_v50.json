@@ -1,0 +1,1034 @@
+{
+  "schema_version": 1,
+  "game_version": "50.0",
+  "source": {
+    "repository": "https://github.com/Btd6ModHelper/btd6-game-data",
+    "commit": "838d6970728214bdddb78e54004d742a2833051e",
+    "commit_date": "2025-08-27",
+    "description": "Round compositions and bloon health/children exported from the BTD6 game by BTD Mod Helper. RBE is derived, not part of the export."
+  },
+  "round_sets": {
+    "standard": {
+      "path": "Rounds/DefaultRoundSet",
+      "description": "Standard rounds used by Easy/Medium/Hard/Impoppable/CHIMPS/Deflation.",
+      "rounds": {
+        "1": {
+          "rbe": 20.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 20.0
+        },
+        "2": {
+          "rbe": 35.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 35.0
+        },
+        "3": {
+          "rbe": 35.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 35.0
+        },
+        "4": {
+          "rbe": 71.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 71.0
+        },
+        "5": {
+          "rbe": 59.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 59.0
+        },
+        "6": {
+          "rbe": 57.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 57.0
+        },
+        "7": {
+          "rbe": 75.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 75.0
+        },
+        "8": {
+          "rbe": 92.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 92.0
+        },
+        "9": {
+          "rbe": 90.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 90.0
+        },
+        "10": {
+          "rbe": 204.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 204.0
+        },
+        "11": {
+          "rbe": 78.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 78.0
+        },
+        "12": {
+          "rbe": 80.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 80.0
+        },
+        "13": {
+          "rbe": 169.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 169.0
+        },
+        "14": {
+          "rbe": 145.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 145.0
+        },
+        "15": {
+          "rbe": 151.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 151.0
+        },
+        "16": {
+          "rbe": 152.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 152.0
+        },
+        "17": {
+          "rbe": 48.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 48.0
+        },
+        "18": {
+          "rbe": 240.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 240.0
+        },
+        "19": {
+          "rbe": 141.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 141.0
+        },
+        "20": {
+          "rbe": 66.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 66.0
+        },
+        "21": {
+          "rbe": 230.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 230.0
+        },
+        "22": {
+          "rbe": 176.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 176.0
+        },
+        "23": {
+          "rbe": 154.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 154.0
+        },
+        "24": {
+          "rbe": 43.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 43.0
+        },
+        "25": {
+          "rbe": 210.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 210.0
+        },
+        "26": {
+          "rbe": 207.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 207.0
+        },
+        "27": {
+          "rbe": 535.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 535.0
+        },
+        "28": {
+          "rbe": 138.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 138.0
+        },
+        "29": {
+          "rbe": 260.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 260.0
+        },
+        "30": {
+          "rbe": 207.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 207.0
+        },
+        "31": {
+          "rbe": 406.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 406.0
+        },
+        "32": {
+          "rbe": 495.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 495.0
+        },
+        "33": {
+          "rbe": 72.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 72.0
+        },
+        "34": {
+          "rbe": 778.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 778.0
+        },
+        "35": {
+          "rbe": 1015.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 1015.0
+        },
+        "36": {
+          "rbe": 760.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 760.0
+        },
+        "37": {
+          "rbe": 1202.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 1202.0
+        },
+        "38": {
+          "rbe": 1157.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 1157.0
+        },
+        "39": {
+          "rbe": 1620.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 1620.0
+        },
+        "40": {
+          "rbe": 616.0,
+          "moab_layer_rbe": 200.0,
+          "non_moab_rbe": 416.0
+        },
+        "41": {
+          "rbe": 2040.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 2040.0
+        },
+        "42": {
+          "rbe": 517.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 517.0
+        },
+        "43": {
+          "rbe": 1198.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 1198.0
+        },
+        "44": {
+          "rbe": 1150.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 1150.0
+        },
+        "45": {
+          "rbe": 2289.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 2289.0
+        },
+        "46": {
+          "rbe": 684.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 684.0
+        },
+        "47": {
+          "rbe": 1598.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 1598.0
+        },
+        "48": {
+          "rbe": 2752.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 2752.0
+        },
+        "49": {
+          "rbe": 4771.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 4771.0
+        },
+        "50": {
+          "rbe": 3540.0,
+          "moab_layer_rbe": 400.0,
+          "non_moab_rbe": 3140.0
+        },
+        "51": {
+          "rbe": 2030.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 2030.0
+        },
+        "52": {
+          "rbe": 3447.0,
+          "moab_layer_rbe": 400.0,
+          "non_moab_rbe": 3047.0
+        },
+        "53": {
+          "rbe": 2248.0,
+          "moab_layer_rbe": 600.0,
+          "non_moab_rbe": 1648.0
+        },
+        "54": {
+          "rbe": 4872.0,
+          "moab_layer_rbe": 400.0,
+          "non_moab_rbe": 4472.0
+        },
+        "55": {
+          "rbe": 5296.0,
+          "moab_layer_rbe": 200.0,
+          "non_moab_rbe": 5096.0
+        },
+        "56": {
+          "rbe": 2496.0,
+          "moab_layer_rbe": 200.0,
+          "non_moab_rbe": 2296.0
+        },
+        "57": {
+          "rbe": 4344.0,
+          "moab_layer_rbe": 800.0,
+          "non_moab_rbe": 3544.0
+        },
+        "58": {
+          "rbe": 5780.0,
+          "moab_layer_rbe": 1000.0,
+          "non_moab_rbe": 4780.0
+        },
+        "59": {
+          "rbe": 4270.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 4270.0
+        },
+        "60": {
+          "rbe": 3164.0,
+          "moab_layer_rbe": 1500.0,
+          "non_moab_rbe": 1664.0
+        },
+        "61": {
+          "rbe": 6530.0,
+          "moab_layer_rbe": 1000.0,
+          "non_moab_rbe": 5530.0
+        },
+        "62": {
+          "rbe": 8247.0,
+          "moab_layer_rbe": 1800.0,
+          "non_moab_rbe": 6447.0
+        },
+        "63": {
+          "rbe": 14413.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 14413.0
+        },
+        "64": {
+          "rbe": 6264.0,
+          "moab_layer_rbe": 2400.0,
+          "non_moab_rbe": 3864.0
+        },
+        "65": {
+          "rbe": 18966.0,
+          "moab_layer_rbe": 3600.0,
+          "non_moab_rbe": 15366.0
+        },
+        "66": {
+          "rbe": 7496.0,
+          "moab_layer_rbe": 2800.0,
+          "non_moab_rbe": 4696.0
+        },
+        "67": {
+          "rbe": 6410.0,
+          "moab_layer_rbe": 1600.0,
+          "non_moab_rbe": 4810.0
+        },
+        "68": {
+          "rbe": 5628.0,
+          "moab_layer_rbe": 2300.0,
+          "non_moab_rbe": 3328.0
+        },
+        "69": {
+          "rbe": 6680.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 6680.0
+        },
+        "70": {
+          "rbe": 13184.0,
+          "moab_layer_rbe": 800.0,
+          "non_moab_rbe": 12384.0
+        },
+        "71": {
+          "rbe": 9280.0,
+          "moab_layer_rbe": 2000.0,
+          "non_moab_rbe": 7280.0
+        },
+        "72": {
+          "rbe": 10280.0,
+          "moab_layer_rbe": 3000.0,
+          "non_moab_rbe": 7280.0
+        },
+        "73": {
+          "rbe": 11256.0,
+          "moab_layer_rbe": 4600.0,
+          "non_moab_rbe": 6656.0
+        },
+        "74": {
+          "rbe": 18054.0,
+          "moab_layer_rbe": 1500.0,
+          "non_moab_rbe": 16554.0
+        },
+        "75": {
+          "rbe": 25402.0,
+          "moab_layer_rbe": 11700.0,
+          "non_moab_rbe": 13702.0
+        },
+        "76": {
+          "rbe": 6240.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 6240.0
+        },
+        "77": {
+          "rbe": 22596.0,
+          "moab_layer_rbe": 9700.0,
+          "non_moab_rbe": 12896.0
+        },
+        "78": {
+          "rbe": 26382.0,
+          "moab_layer_rbe": 1500.0,
+          "non_moab_rbe": 24882.0
+        },
+        "79": {
+          "rbe": 45804.0,
+          "moab_layer_rbe": 12000.0,
+          "non_moab_rbe": 33804.0
+        },
+        "80": {
+          "rbe": 16656.0,
+          "moab_layer_rbe": 10000.0,
+          "non_moab_rbe": 6656.0
+        },
+        "81": {
+          "rbe": 44506.0,
+          "moab_layer_rbe": 26010.0,
+          "non_moab_rbe": 18496.0
+        },
+        "82": {
+          "rbe": 52320.0,
+          "moab_layer_rbe": 31200.0,
+          "non_moab_rbe": 21120.0
+        },
+        "83": {
+          "rbe": 25080.0,
+          "moab_layer_rbe": 6360.0,
+          "non_moab_rbe": 18720.0
+        },
+        "84": {
+          "rbe": 51480.0,
+          "moab_layer_rbe": 27000.0,
+          "non_moab_rbe": 24480.0
+        },
+        "85": {
+          "rbe": 30704.0,
+          "moab_layer_rbe": 22000.0,
+          "non_moab_rbe": 8704.0
+        },
+        "86": {
+          "rbe": 27040.0,
+          "moab_layer_rbe": 16800.0,
+          "non_moab_rbe": 10240.0
+        },
+        "87": {
+          "rbe": 63008.0,
+          "moab_layer_rbe": 45600.0,
+          "non_moab_rbe": 17408.0
+        },
+        "88": {
+          "rbe": 63600.0,
+          "moab_layer_rbe": 41296.0,
+          "non_moab_rbe": 22304.0
+        },
+        "89": {
+          "rbe": 64384.0,
+          "moab_layer_rbe": 37760.0,
+          "non_moab_rbe": 26624.0
+        },
+        "90": {
+          "rbe": 2756.0,
+          "moab_layer_rbe": 1440.0,
+          "non_moab_rbe": 1316.0
+        },
+        "91": {
+          "rbe": 71160.0,
+          "moab_layer_rbe": 36600.0,
+          "non_moab_rbe": 34560.0
+        },
+        "92": {
+          "rbe": 117408.0,
+          "moab_layer_rbe": 74400.0,
+          "non_moab_rbe": 43008.0
+        },
+        "93": {
+          "rbe": 62936.0,
+          "moab_layer_rbe": 40824.0,
+          "non_moab_rbe": 22112.0
+        },
+        "94": {
+          "rbe": 178112.0,
+          "moab_layer_rbe": 124800.0,
+          "non_moab_rbe": 53312.0
+        },
+        "95": {
+          "rbe": 80860.0,
+          "moab_layer_rbe": 41600.0,
+          "non_moab_rbe": 39260.0
+        },
+        "96": {
+          "rbe": 238952.0,
+          "moab_layer_rbe": 159720.0,
+          "non_moab_rbe": 79232.0
+        },
+        "97": {
+          "rbe": 69984.0,
+          "moab_layer_rbe": 53600.0,
+          "non_moab_rbe": 16384.0
+        },
+        "98": {
+          "rbe": 327456.0,
+          "moab_layer_rbe": 231200.0,
+          "non_moab_rbe": 96256.0
+        },
+        "99": {
+          "rbe": 47424.0,
+          "moab_layer_rbe": 26496.0,
+          "non_moab_rbe": 20928.0
+        },
+        "100": {
+          "rbe": 67200.0,
+          "moab_layer_rbe": 57680.0,
+          "non_moab_rbe": 9520.0
+        }
+      }
+    },
+    "alternate": {
+      "path": "Rounds/AlternateRoundSet",
+      "description": "Alternate Bloons Rounds (ABR).",
+      "rounds": {
+        "1": {
+          "rbe": 20.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 20.0
+        },
+        "2": {
+          "rbe": 55.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 55.0
+        },
+        "3": {
+          "rbe": 37.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 37.0
+        },
+        "4": {
+          "rbe": 76.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 76.0
+        },
+        "5": {
+          "rbe": 52.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 52.0
+        },
+        "6": {
+          "rbe": 59.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 59.0
+        },
+        "7": {
+          "rbe": 90.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 90.0
+        },
+        "8": {
+          "rbe": 85.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 85.0
+        },
+        "9": {
+          "rbe": 90.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 90.0
+        },
+        "10": {
+          "rbe": 210.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 210.0
+        },
+        "11": {
+          "rbe": 109.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 109.0
+        },
+        "12": {
+          "rbe": 73.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 73.0
+        },
+        "13": {
+          "rbe": 172.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 172.0
+        },
+        "14": {
+          "rbe": 144.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 144.0
+        },
+        "15": {
+          "rbe": 216.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 216.0
+        },
+        "16": {
+          "rbe": 165.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 165.0
+        },
+        "17": {
+          "rbe": 60.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 60.0
+        },
+        "18": {
+          "rbe": 330.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 330.0
+        },
+        "19": {
+          "rbe": 132.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 132.0
+        },
+        "20": {
+          "rbe": 66.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 66.0
+        },
+        "21": {
+          "rbe": 58.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 58.0
+        },
+        "22": {
+          "rbe": 176.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 176.0
+        },
+        "23": {
+          "rbe": 235.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 235.0
+        },
+        "24": {
+          "rbe": 23.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 23.0
+        },
+        "25": {
+          "rbe": 220.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 220.0
+        },
+        "26": {
+          "rbe": 328.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 328.0
+        },
+        "27": {
+          "rbe": 535.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 535.0
+        },
+        "28": {
+          "rbe": 138.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 138.0
+        },
+        "29": {
+          "rbe": 338.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 338.0
+        },
+        "30": {
+          "rbe": 207.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 207.0
+        },
+        "31": {
+          "rbe": 475.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 475.0
+        },
+        "32": {
+          "rbe": 657.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 657.0
+        },
+        "33": {
+          "rbe": 46.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 46.0
+        },
+        "34": {
+          "rbe": 882.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 882.0
+        },
+        "35": {
+          "rbe": 1192.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 1192.0
+        },
+        "36": {
+          "rbe": 638.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 638.0
+        },
+        "37": {
+          "rbe": 1271.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 1271.0
+        },
+        "38": {
+          "rbe": 1404.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 1404.0
+        },
+        "39": {
+          "rbe": 1369.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 1369.0
+        },
+        "40": {
+          "rbe": 856.0,
+          "moab_layer_rbe": 400.0,
+          "non_moab_rbe": 456.0
+        },
+        "41": {
+          "rbe": 2270.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 2270.0
+        },
+        "42": {
+          "rbe": 517.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 517.0
+        },
+        "43": {
+          "rbe": 1702.0,
+          "moab_layer_rbe": 400.0,
+          "non_moab_rbe": 1302.0
+        },
+        "44": {
+          "rbe": 1180.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 1180.0
+        },
+        "45": {
+          "rbe": 1854.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 1854.0
+        },
+        "46": {
+          "rbe": 912.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 912.0
+        },
+        "47": {
+          "rbe": 2198.0,
+          "moab_layer_rbe": 600.0,
+          "non_moab_rbe": 1598.0
+        },
+        "48": {
+          "rbe": 1942.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 1942.0
+        },
+        "49": {
+          "rbe": 3826.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 3826.0
+        },
+        "50": {
+          "rbe": 4384.0,
+          "moab_layer_rbe": 1600.0,
+          "non_moab_rbe": 2784.0
+        },
+        "51": {
+          "rbe": 3422.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 3422.0
+        },
+        "52": {
+          "rbe": 4207.0,
+          "moab_layer_rbe": 600.0,
+          "non_moab_rbe": 3607.0
+        },
+        "53": {
+          "rbe": 3168.0,
+          "moab_layer_rbe": 1200.0,
+          "non_moab_rbe": 1968.0
+        },
+        "54": {
+          "rbe": 4165.0,
+          "moab_layer_rbe": 1700.0,
+          "non_moab_rbe": 2465.0
+        },
+        "55": {
+          "rbe": 5536.0,
+          "moab_layer_rbe": 400.0,
+          "non_moab_rbe": 5136.0
+        },
+        "56": {
+          "rbe": 3520.0,
+          "moab_layer_rbe": 1000.0,
+          "non_moab_rbe": 2520.0
+        },
+        "57": {
+          "rbe": 7476.0,
+          "moab_layer_rbe": 2300.0,
+          "non_moab_rbe": 5176.0
+        },
+        "58": {
+          "rbe": 8860.0,
+          "moab_layer_rbe": 2000.0,
+          "non_moab_rbe": 6860.0
+        },
+        "59": {
+          "rbe": 4605.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 4605.0
+        },
+        "60": {
+          "rbe": 4824.0,
+          "moab_layer_rbe": 3000.0,
+          "non_moab_rbe": 1824.0
+        },
+        "61": {
+          "rbe": 10780.0,
+          "moab_layer_rbe": 3000.0,
+          "non_moab_rbe": 7780.0
+        },
+        "62": {
+          "rbe": 13748.0,
+          "moab_layer_rbe": 5000.0,
+          "non_moab_rbe": 8748.0
+        },
+        "63": {
+          "rbe": 14820.0,
+          "moab_layer_rbe": 1000.0,
+          "non_moab_rbe": 13820.0
+        },
+        "64": {
+          "rbe": 11464.0,
+          "moab_layer_rbe": 5400.0,
+          "non_moab_rbe": 6064.0
+        },
+        "65": {
+          "rbe": 21050.0,
+          "moab_layer_rbe": 5700.0,
+          "non_moab_rbe": 15350.0
+        },
+        "66": {
+          "rbe": 13188.0,
+          "moab_layer_rbe": 5700.0,
+          "non_moab_rbe": 7488.0
+        },
+        "67": {
+          "rbe": 9400.0,
+          "moab_layer_rbe": 2800.0,
+          "non_moab_rbe": 6600.0
+        },
+        "68": {
+          "rbe": 7288.0,
+          "moab_layer_rbe": 3800.0,
+          "non_moab_rbe": 3488.0
+        },
+        "69": {
+          "rbe": 6080.0,
+          "moab_layer_rbe": 0.0,
+          "non_moab_rbe": 6080.0
+        },
+        "70": {
+          "rbe": 14536.0,
+          "moab_layer_rbe": 2400.0,
+          "non_moab_rbe": 12136.0
+        },
+        "71": {
+          "rbe": 11980.0,
+          "moab_layer_rbe": 4000.0,
+          "non_moab_rbe": 7980.0
+        },
+        "72": {
+          "rbe": 12320.0,
+          "moab_layer_rbe": 4500.0,
+          "non_moab_rbe": 7820.0
+        },
+        "73": {
+          "rbe": 16496.0,
+          "moab_layer_rbe": 9200.0,
+          "non_moab_rbe": 7296.0
+        },
+        "74": {
+          "rbe": 8774.0,
+          "moab_layer_rbe": 3000.0,
+          "non_moab_rbe": 5774.0
+        },
+        "75": {
+          "rbe": 33570.0,
+          "moab_layer_rbe": 16600.0,
+          "non_moab_rbe": 16970.0
+        },
+        "76": {
+          "rbe": 31640.0,
+          "moab_layer_rbe": 15000.0,
+          "non_moab_rbe": 16640.0
+        },
+        "77": {
+          "rbe": 33536.0,
+          "moab_layer_rbe": 19400.0,
+          "non_moab_rbe": 14136.0
+        },
+        "78": {
+          "rbe": 23482.0,
+          "moab_layer_rbe": 3000.0,
+          "non_moab_rbe": 20482.0
+        },
+        "79": {
+          "rbe": 59452.0,
+          "moab_layer_rbe": 22000.0,
+          "non_moab_rbe": 37452.0
+        },
+        "80": {
+          "rbe": 33312.0,
+          "moab_layer_rbe": 20000.0,
+          "non_moab_rbe": 13312.0
+        },
+        "81": {
+          "rbe": 57670.0,
+          "moab_layer_rbe": 31110.0,
+          "non_moab_rbe": 26560.0
+        },
+        "82": {
+          "rbe": 95816.0,
+          "moab_layer_rbe": 58760.0,
+          "non_moab_rbe": 37056.0
+        },
+        "83": {
+          "rbe": 29280.0,
+          "moab_layer_rbe": 8480.0,
+          "non_moab_rbe": 20800.0
+        },
+        "84": {
+          "rbe": 103720.0,
+          "moab_layer_rbe": 59400.0,
+          "non_moab_rbe": 44320.0
+        },
+        "85": {
+          "rbe": 46056.0,
+          "moab_layer_rbe": 33000.0,
+          "non_moab_rbe": 13056.0
+        },
+        "86": {
+          "rbe": 43264.0,
+          "moab_layer_rbe": 26880.0,
+          "non_moab_rbe": 16384.0
+        },
+        "87": {
+          "rbe": 78760.0,
+          "moab_layer_rbe": 57000.0,
+          "non_moab_rbe": 21760.0
+        },
+        "88": {
+          "rbe": 50784.0,
+          "moab_layer_rbe": 29232.0,
+          "non_moab_rbe": 21552.0
+        },
+        "89": {
+          "rbe": 81816.0,
+          "moab_layer_rbe": 49560.0,
+          "non_moab_rbe": 32256.0
+        },
+        "90": {
+          "rbe": 9408.0,
+          "moab_layer_rbe": 1920.0,
+          "non_moab_rbe": 7488.0
+        },
+        "91": {
+          "rbe": 98420.0,
+          "moab_layer_rbe": 54900.0,
+          "non_moab_rbe": 43520.0
+        },
+        "92": {
+          "rbe": 120480.0,
+          "moab_layer_rbe": 76384.0,
+          "non_moab_rbe": 44096.0
+        },
+        "93": {
+          "rbe": 109716.0,
+          "moab_layer_rbe": 71316.0,
+          "non_moab_rbe": 38400.0
+        },
+        "94": {
+          "rbe": 212416.0,
+          "moab_layer_rbe": 150400.0,
+          "non_moab_rbe": 62016.0
+        },
+        "95": {
+          "rbe": 57720.0,
+          "moab_layer_rbe": 31200.0,
+          "non_moab_rbe": 26520.0
+        },
+        "96": {
+          "rbe": 342032.0,
+          "moab_layer_rbe": 240240.0,
+          "non_moab_rbe": 101792.0
+        },
+        "97": {
+          "rbe": 82656.0,
+          "moab_layer_rbe": 62176.0,
+          "non_moab_rbe": 20480.0
+        },
+        "98": {
+          "rbe": 320032.0,
+          "moab_layer_rbe": 231200.0,
+          "non_moab_rbe": 88832.0
+        },
+        "99": {
+          "rbe": 97360.0,
+          "moab_layer_rbe": 75072.0,
+          "non_moab_rbe": 22288.0
+        },
+        "100": {
+          "rbe": 133280.0,
+          "moab_layer_rbe": 115360.0,
+          "non_moab_rbe": 17920.0
+        }
+      }
+    }
+  },
+  "easy_round_40_moab_rbe_reduction": 67,
+  "validation": {
+    "standard_1": 20.0,
+    "standard_40": 616.0,
+    "standard_80": 16656.0,
+    "standard_99": 47424.0,
+    "standard_100": 67200.0,
+    "alternate_99": 97360.0,
+    "alternate_100": 133280.0
+  }
+}
