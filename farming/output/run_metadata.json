@@ -41,6 +41,7 @@
   "outputs": {
     "complete_csv": "farming/output/rankings.csv",
     "first_time_csv": "farming/output/rankings_first_time.csv",
+    "mm_csv": "farming/output/rankings_mm.csv",
     "summary": "farming/output/summary.md"
   }
 }

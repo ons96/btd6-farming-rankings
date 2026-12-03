@@ -147,6 +147,7 @@ def main(argv: list[str] | None = None) -> int:
 
     complete_path = output_dir / "rankings.csv"
     first_time_path = output_dir / "rankings_first_time.csv"
+    mm_path = output_dir / "rankings_mm.csv"
     summary_path = output_dir / "summary.md"
 
     report.write_csv(report.sort_rows(rows, args.sort), complete_path)
@@ -156,6 +157,9 @@ def main(argv: list[str] | None = None) -> int:
             args.sort,
         ),
         first_time_path,
+    )
+    report.write_csv(
+        report.reward_rows(rows), mm_path, columns=report.REWARD_LONG_COLUMNS
     )
     report.write_summary(
         rows,
@@ -208,6 +212,7 @@ def main(argv: list[str] | None = None) -> int:
         "outputs": {
             "complete_csv": display_path(complete_path),
             "first_time_csv": display_path(first_time_path),
+            "mm_csv": display_path(mm_path),
             "summary": display_path(summary_path),
         },
     }
@@ -219,6 +224,7 @@ def main(argv: list[str] | None = None) -> int:
         f"({len(report.filter_first_time(rows, confirmed_only=args.confirmed_first_time_only))} rows)"
     )
     print(f"wrote {summary_path}")
+    print(f"wrote {mm_path} ({len(rows) * 2} reward rows)")
     print(f"wrote {output_dir / 'run_metadata.json'}")
     print(
         "coverage: "

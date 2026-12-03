@@ -323,6 +323,50 @@ class EstimateTests(unittest.TestCase):
         )
 
 
+class RewardRowsTests(unittest.TestCase):
+    def _row(self, earned: bool) -> dict:
+        return {
+            "map_id": "logs",
+            "map_name": "Logs",
+            "map_difficulty": "beginner",
+            "mode_id": "easy",
+            "mode_name": "Easy",
+            "reward_difficulty_group": "easy",
+            "first_time_mm": 82,
+            "repeat_mm": 16,
+            "first_time_mm_effective": 0 if earned else 82,
+            "first_time_mm_per_hour": 100.0,
+            "first_time_mm_per_hour_effective": 0.0 if earned else 100.0,
+            "repeat_mm_per_hour": 20.0,
+            "first_time_eligible": "false" if earned else "unknown",
+            "runtime_used_seconds": 2952.0,
+            "runtime_is_estimated": False,
+            "runtime_estimate_method": None,
+            "benchmark_runtime_seconds": 2952.0,
+            "mo_monkey_money_multiplier": 1.1,
+        }
+
+    def test_first_time_and_repeat_are_separate_rows(self):
+        rows = report.reward_rows([self._row(earned=False)])
+        self.assertEqual(len(rows), 2)
+        first, repeat = rows
+        self.assertEqual(first["reward_type"], "first_time")
+        self.assertEqual(first["mm_effective"], 82)
+        self.assertEqual(first["reward_available"], "unknown")
+        self.assertEqual(repeat["reward_type"], "repeat")
+        self.assertEqual(repeat["mm_effective"], 16)
+        self.assertEqual(repeat["reward_available"], "true")
+
+    def test_earned_first_time_keeps_theoretical_value_but_zero_effective(self):
+        rows = report.reward_rows([self._row(earned=True)])
+        first = next(row for row in rows if row["reward_type"] == "first_time")
+        self.assertEqual(first["mm"], 82)
+        self.assertEqual(first["mm_effective"], 0)
+        self.assertEqual(first["mm_per_hour"], 100.0)
+        self.assertEqual(first["mm_per_hour_effective"], 0.0)
+        self.assertEqual(first["reward_available"], "false")
+
+
 class DatasetTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -444,6 +488,18 @@ class DatasetTests(unittest.TestCase):
         self.assertIsNone(row["total_rbe"])
         self.assertIsNone(row["rbe_per_hour"])
         self.assertIn("rbe_unavailable", row["data_quality_flags"])
+
+    def test_long_mm_file_has_both_reward_types(self):
+        long_rows = report.reward_rows(self.rows)
+        self.assertEqual(len(long_rows), 81 * 14 * 2)
+        self.assertEqual(
+            {(row["map_id"], row["mode_id"], row["reward_type"]) for row in long_rows},
+            {
+                (row["map_id"], row["mode_id"], reward_type)
+                for row in self.rows
+                for reward_type in ("first_time", "repeat")
+            },
+        )
 
     def test_progress_filter_in_dataset(self):
         progress_data = {"logs": {"chimps": True, "easy": False}}

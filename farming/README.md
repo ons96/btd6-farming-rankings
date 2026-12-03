@@ -52,6 +52,7 @@ Outputs:
 |---|---|
 | `farming/output/rankings.csv` | Complete unified table, one row per map/mode (81 x 14 = 1,134 rows) |
 | `farming/output/rankings_first_time.csv` | Rows where a first-time reward may still be available |
+| `farming/output/rankings_mm.csv` | Long form: one row per map/mode and reward type (2,268 rows) |
 | `farming/output/summary.md` | Markdown report with five rankings and trade-offs |
 | `farming/output/run_metadata.json` | Inputs, options, source versions and counts for the run |
 
@@ -60,8 +61,22 @@ The complete CSV is always written so the dataset stays complete. Earned medals
 are excluded from `rankings_first_time.csv`.
 
 Both CSVs default to `--sort mm`, i.e. `current_mm_per_hour` descending. Use
-`--sort xp`, `--sort rbe` or `--sort none` to change the order (see
-[Choosing a goal](#choosing-a-goal)).
+`--sort xp`, `--sort rbe`, `--sort pops` or `--sort none` to change the order
+(see [Choosing a goal](#choosing-a-goal)).
+
+### First-time vs repeat in one file
+
+`rankings_mm.csv` is long form: every map/mode appears twice, once with
+`reward_type=first_time` and once with `reward_type=repeat`. It has:
+
+- `mm` and `mm_effective` (0 for an earned first-time medal),
+- `mm_per_hour` and `mm_per_hour_effective`,
+- `reward_available` (`true`/`false`/`unknown` for first-time, `true` for repeat),
+- `first_time_eligible`, the runtime used, and whether it was estimated.
+
+Rows are sorted by `mm_per_hour_effective`, so it reads as one "what pays now"
+list across both reward types. Theoretical first-time values are kept even when
+the medal is earned.
 
 ## Choosing a goal
 
@@ -87,9 +102,9 @@ rank the same maps. Use a goal instead of a magic number. First-time completion
 usually beats repeating a faster map, because 5x is a large gap; the effective
 columns encode that.
 
-Rows with a measured runtime come first. Rows without one follow, ordered by
-the goal's static value (first-time reward, XP per completion, or total RBE),
-because a per-hour rate would be invented.
+Every row has a runtime: measured when an exact run exists, otherwise the
+labelled estimate described below. Sorting is by the goal's per-hour rate; when
+two rows tie, a measured runtime comes before an estimate.
 
 ## Data sources
 
@@ -325,6 +340,7 @@ Quality flags include `runtime_unavailable`, `runtime_estimated`,
 - progress true/false/unknown and filtering
 - exact runtime selection, no cross-version averaging, and estimation fallbacks
 - 1,134-row dataset shape, required columns, estimated rates, null RBE/pops
+- the 2,268-row long file and its first-time/repeat rows
 - ranking order and tie-breaking
 - CSV sorting by current MM/h, XP, RBE and pops, with measured ties first
 

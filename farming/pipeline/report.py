@@ -123,6 +123,88 @@ def sort_rows(rows: list[dict], sort: str = "mm") -> list[dict]:
     return sorted(rows, key=key)
 
 
+REWARD_LONG_COLUMNS = [
+    "reward_type",
+    "map_id",
+    "map_name",
+    "map_difficulty",
+    "mode_id",
+    "mode_name",
+    "reward_difficulty_group",
+    "mm",
+    "mm_effective",
+    "mm_per_hour",
+    "mm_per_hour_effective",
+    "reward_available",
+    "first_time_eligible",
+    "runtime_used_seconds",
+    "runtime_is_estimated",
+    "runtime_estimate_method",
+    "benchmark_runtime_seconds",
+    "mo_monkey_money_multiplier",
+]
+
+
+def reward_rows(rows: list[dict]) -> list[dict]:
+    """One row per map/mode and reward type (first_time, repeat).
+
+    Sorted by the rate that applies now: first-time rows use their effective
+    rate (0 if the medal is earned), repeat rows use the repeat rate.
+    """
+    out: list[dict] = []
+    for row in rows:
+        for reward_type in ("first_time", "repeat"):
+            if reward_type == "first_time":
+                mm = row.get("first_time_mm")
+                effective = row.get("first_time_mm_effective")
+                rate = row.get("first_time_mm_per_hour")
+                effective_rate = row.get("first_time_mm_per_hour_effective")
+                available = row.get("first_time_eligible")
+            else:
+                mm = row.get("repeat_mm")
+                effective = mm
+                rate = row.get("repeat_mm_per_hour")
+                effective_rate = rate
+                available = "true"
+            out.append(
+                {
+                    "reward_type": reward_type,
+                    "map_id": row.get("map_id"),
+                    "map_name": row.get("map_name"),
+                    "map_difficulty": row.get("map_difficulty"),
+                    "mode_id": row.get("mode_id"),
+                    "mode_name": row.get("mode_name"),
+                    "reward_difficulty_group": row.get("reward_difficulty_group"),
+                    "mm": mm,
+                    "mm_effective": effective,
+                    "mm_per_hour": rate,
+                    "mm_per_hour_effective": effective_rate,
+                    "reward_available": available,
+                    "first_time_eligible": row.get("first_time_eligible"),
+                    "runtime_used_seconds": row.get("runtime_used_seconds"),
+                    "runtime_is_estimated": row.get("runtime_is_estimated"),
+                    "runtime_estimate_method": row.get("runtime_estimate_method"),
+                    "benchmark_runtime_seconds": row.get(
+                        "benchmark_runtime_seconds"
+                    ),
+                    "mo_monkey_money_multiplier": row.get(
+                        "mo_monkey_money_multiplier"
+                    ),
+                }
+            )
+
+    out.sort(
+        key=lambda item: (
+            _descending(item.get("mm_per_hour_effective")),
+            bool(item.get("runtime_is_estimated")),
+            0 if item.get("reward_type") == "first_time" else 1,
+            str(item.get("map_name", "")).casefold(),
+            str(item.get("mode_name", "")).casefold(),
+        )
+    )
+    return out
+
+
 def _table(rows: list[dict], columns: list[tuple[str, str, int]], limit: int) -> str:
     lines = [
         "| # | " + " | ".join(header for header, _, _ in columns) + " |",
@@ -351,6 +433,12 @@ def write_summary(
         "`rankings_first_time.csv` contains every combination where a first-time reward "
         "may still be available (confirmed earned medals removed). Use "
         "`--confirmed-first-time-only` if unknown progress must be excluded too."
+    )
+    lines.append("")
+    lines.append(
+        "`rankings_mm.csv` is the same data in long form: one row per map/mode for "
+        "`first_time` and one for `repeat`, with `reward_type`, `mm`, `mm_per_hour`, "
+        "`reward_available` and the runtime basis."
     )
     lines.append("")
 

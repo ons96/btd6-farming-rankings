@@ -128,6 +128,8 @@ The best remaining first-time farm in this view is **Glacial trail / Alternate b
 
 `rankings_first_time.csv` contains every combination where a first-time reward may still be available (confirmed earned medals removed). Use `--confirmed-first-time-only` if unknown progress must be excluded too.
 
+`rankings_mm.csv` is the same data in long form: one row per map/mode for `first_time` and one for `repeat`, with `reward_type`, `mm`, `mm_per_hour`, `reward_available` and the runtime basis.
+
 ## Best farming choices and trade-offs
 
 - **First-time MM:** Glacial trail / Alternate bloons rounds leads at 4,730.33 MM/h (880 MM in 669.72 s, estimated).

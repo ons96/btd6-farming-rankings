@@ -1,9 +1,9 @@
 """Runtime benchmarks from AutoBTD6's playthrough_stats.json.
 
 A benchmark is selected strictly by map, mode, game version and window
-resolution. Samples from different game versions are never averaged together.
-If no matching sample exists, the caller gets no runtime and must leave per-hour
-values blank.
+resolution. Samples from different game versions are never averaged. When no
+exact benchmark exists, `estimate_runtime` supplies a labelled estimate from
+related runs; the caller records which one it used.
 
 The repository's normalize_playthrough_stats.py collapsed win_times to a single
 average and set attempts/wins to 1, so the sample count preserved here is what
