@@ -9,7 +9,8 @@
     "mm_multiplier": 1.0,
     "benchmark_version": "50.0",
     "resolution": "2560x1440",
-    "top": 10
+    "top": 10,
+    "sort": "mm"
   },
   "counts": {
     "maps": 81,

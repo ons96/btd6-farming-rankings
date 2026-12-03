@@ -80,6 +80,15 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="directory for rankings.csv, rankings_first_time.csv and summary.md",
     )
     parser.add_argument("--top", type=int, default=10, help="rows per Markdown ranking")
+    parser.add_argument(
+        "--sort",
+        choices=["mm", "xp", "rbe", "none"],
+        default="mm",
+        help=(
+            "CSV row order (default: mm = current Monkey Money per hour; "
+            "measured rows first, unmeasured after; 'none' keeps repo order)"
+        ),
+    )
     return parser.parse_args(argv)
 
 
@@ -132,14 +141,18 @@ def main(argv: list[str] | None = None) -> int:
 
     output_dir = args.output_dir.resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
+    metadata["sort"] = args.sort
 
     complete_path = output_dir / "rankings.csv"
     first_time_path = output_dir / "rankings_first_time.csv"
     summary_path = output_dir / "summary.md"
 
-    report.write_csv(rows, complete_path)
+    report.write_csv(report.sort_rows(rows, args.sort), complete_path)
     report.write_csv(
-        report.filter_first_time(rows, confirmed_only=args.confirmed_first_time_only),
+        report.sort_rows(
+            report.filter_first_time(rows, confirmed_only=args.confirmed_first_time_only),
+            args.sort,
+        ),
         first_time_path,
     )
     report.write_summary(
@@ -164,6 +177,7 @@ def main(argv: list[str] | None = None) -> int:
             "benchmark_version": metadata["benchmark_version"],
             "resolution": args.resolution,
             "top": args.top,
+            "sort": args.sort,
         },
         "counts": {
             "maps": metadata["map_count"],

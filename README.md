@@ -19,7 +19,9 @@ python -m unittest discover -s farming/tests -v
 ```
 
 Outputs land in `farming/output/`: the complete 1,134-row CSV, the first-time
-view, `summary.md` and `run_metadata.json`.
+view, `summary.md` and `run_metadata.json`. Both CSVs default to the current
+Monkey Money rate; `--sort xp` or `--sort rbe` switches the objective, and
+`farming/README.md` explains when to use each.
 
 ## GitHub Actions
 

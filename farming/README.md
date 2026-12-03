@@ -35,6 +35,10 @@ python farming/build_rankings.py \
 # Use a different benchmark version and resolution
 python farming/build_rankings.py --benchmark-version 32.0 --resolution 2560x1440
 
+# Goal switch: sort by player XP or RBE instead of Monkey Money
+python farming/build_rankings.py --sort xp
+python farming/build_rankings.py --sort rbe
+
 # Tests
 python -m unittest discover -s farming/tests -v
 ```
@@ -51,6 +55,35 @@ Outputs:
 `--first-time-only` changes the report's focus and is reflected in the header.
 The complete CSV is always written so the dataset stays complete. Earned medals
 are excluded from `rankings_first_time.csv`.
+
+Both CSVs default to `--sort mm`, i.e. `current_mm_per_hour` descending. Use
+`--sort xp`, `--sort rbe` or `--sort none` to change the order (see
+[Choosing a goal](#choosing-a-goal)).
+
+## Choosing a goal
+
+There is no single best metric; it depends on your account.
+
+1. **First-time Monkey Money** - an unearned medal pays 5x the repeat reward.
+   `current_mm_per_hour` already uses first-time while the medal is available
+   and repeat once it is earned, so the default order answers "what should I
+   play now?".
+2. **Player XP** - after MM stops mattering (heroes and Monkey Knowledge
+   bought), or when you want rank/MK points, use `--sort xp`.
+3. **Pops / RBE** - new towers unlock through pops. `--sort rbe` uses total
+   bloon health per hour as a proxy: close to pops, but not an exact pop count.
+4. **Tower XP** - not a map/mode property. It depends on which towers deal the
+   damage, so play the tower you are upgrading on a fast, high-RBE map.
+
+A weighted combined score is deliberately not the default: the weights change
+as your account progresses, and Monkey Money per hour and XP per hour mostly
+rank the same maps. Use a goal instead of a magic number. First-time completion
+usually beats repeating a faster map, because 5x is a large gap; the effective
+columns encode that.
+
+Rows with a measured runtime come first. Rows without one follow, ordered by
+the goal's static value (first-time reward, XP per completion, or total RBE),
+because a per-hour rate would be invented.
 
 ## Data sources
 
@@ -242,6 +275,7 @@ ones:
 | `benchmark_runtime_seconds`, `runtime_*` | Measured runtime and its source metadata |
 | `first_time_mm_per_hour`, `repeat_mm_per_hour` | Calculated only when a runtime exists |
 | `first_time_mm_per_hour_effective` | Personalized first-time rate |
+| `current_mm_per_hour` | Best rate now: first-time if the medal is available, else repeat |
 | `player_xp_per_completion`, `player_xp_per_hour` | XP values |
 | `total_rbe`, `rbe_per_hour` | RBE values |
 | `xp_source`, `rbe_source`, `rbe_game_version`, `rbe_round_set` | Calculation provenance |
@@ -263,6 +297,7 @@ Quality flags include `runtime_unavailable`, `first_time_unknown`,
 - exact runtime version/resolution selection and no averaging
 - 1,134-row dataset shape, required columns, blank runtimes, null RBE
 - ranking order and tie-breaking
+- CSV sorting by current MM/h, XP and RBE, with unmeasured rows last
 
 Run:
 

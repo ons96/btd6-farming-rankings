@@ -54,6 +54,63 @@ def rank(rows: list[dict], key: str) -> list[dict]:
     )
 
 
+SORT_LABELS = {
+    "mm": "current Monkey Money per hour (first-time if the medal is available, else repeat)",
+    "xp": "player XP per hour",
+    "rbe": "RBE per hour",
+}
+
+
+def _descending(value: object) -> float:
+    """Sort helper: bigger first, missing values last."""
+    if value is None or value == "":
+        return float("inf")
+    try:
+        return -float(value)
+    except (TypeError, ValueError):
+        return float("inf")
+
+
+def sort_rows(rows: list[dict], sort: str = "mm") -> list[dict]:
+    """Order rows for the CSV, measured rates first, missing runtimes last.
+
+    Rows without a matching benchmark cannot have a per-hour rate. They are
+    kept, after the measured rows, ordered by the same objective's static
+    value (reward or XP or RBE per completion) so the file is still useful.
+    """
+    if sort == "none":
+        return list(rows)
+    if sort not in SORT_LABELS:
+        raise ValueError(f"unknown sort {sort!r}")
+
+    def tiebreak(row: dict) -> tuple[str, str]:
+        return (
+            str(row.get("map_name", "")).casefold(),
+            str(row.get("mode_name", "")).casefold(),
+        )
+
+    if sort == "mm":
+        key = lambda row: (
+            _descending(row.get("current_mm_per_hour")),
+            _descending(row.get("first_time_mm_effective")),
+            _descending(row.get("repeat_mm")),
+            *tiebreak(row),
+        )
+    elif sort == "xp":
+        key = lambda row: (
+            _descending(row.get("player_xp_per_hour")),
+            _descending(row.get("player_xp_per_completion")),
+            *tiebreak(row),
+        )
+    else:
+        key = lambda row: (
+            _descending(row.get("rbe_per_hour")),
+            _descending(row.get("total_rbe")),
+            *tiebreak(row),
+        )
+    return sorted(rows, key=key)
+
+
 def _table(rows: list[dict], columns: list[tuple[str, str, int]], limit: int) -> str:
     lines = [
         "| # | " + " | ".join(header for header, _, _ in columns) + " |",
@@ -126,6 +183,12 @@ def write_summary(
         )
     if confirmed_only:
         lines.append("- Only progress entries explicitly marked as not earned are included")
+    sort_key = metadata.get("sort", "mm")
+    if sort_key in SORT_LABELS:
+        lines.append(
+            f"- CSV order: **{SORT_LABELS[sort_key]}**; measured rows first, "
+            "rows without a matching runtime after."
+        )
     lines.append("")
     lines.append("## Coverage")
     lines.append("")

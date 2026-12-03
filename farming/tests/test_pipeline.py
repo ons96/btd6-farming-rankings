@@ -343,6 +343,22 @@ class DatasetTests(unittest.TestCase):
             row["repeat_mm"] / (row["benchmark_runtime_seconds"] / 3600),
             places=1,
         )
+        # First-time is available, so it is the current rate.
+        self.assertEqual(
+            row["current_mm_per_hour"], row["first_time_mm_per_hour_effective"]
+        )
+
+    def test_current_mm_rate_falls_back_to_repeat(self):
+        rows, _ = dataset.build_rows(
+            REPO_ROOT,
+            {"cargo": {"chimps": True}},
+            benchmark_version="50.0",
+        )
+        row = next(
+            r for r in rows if r["map_id"] == "cargo" and r["mode_id"] == "chimps"
+        )
+        self.assertEqual(row["first_time_mm_effective"], 0)
+        self.assertEqual(row["current_mm_per_hour"], row["repeat_mm_per_hour"])
 
     def test_apopalypse_rbe_is_null(self):
         row = next(
@@ -389,6 +405,67 @@ class RankingTests(unittest.TestCase):
         ]
         self.assertEqual(len(report.filter_first_time(rows)), 2)
         self.assertEqual(len(report.filter_first_time(rows, confirmed_only=True)), 1)
+
+
+class SortTests(unittest.TestCase):
+    def _rows(self) -> list[dict]:
+        return [
+            {
+                "map_name": "Unmeasured",
+                "mode_name": "Easy",
+                "current_mm_per_hour": None,
+                "first_time_mm_effective": 900,
+                "repeat_mm": 180,
+                "player_xp_per_hour": None,
+                "player_xp_per_completion": 99999,
+                "rbe_per_hour": None,
+                "total_rbe": 99999,
+            },
+            {
+                "map_name": "Slow",
+                "mode_name": "CHIMPS",
+                "current_mm_per_hour": 100.0,
+                "first_time_mm_effective": 1000,
+                "repeat_mm": 200,
+                "player_xp_per_hour": 200.0,
+                "player_xp_per_completion": 2000,
+                "rbe_per_hour": 200.0,
+                "total_rbe": 2000,
+            },
+            {
+                "map_name": "Fast",
+                "mode_name": "CHIMPS",
+                "current_mm_per_hour": 300.0,
+                "first_time_mm_effective": 3000,
+                "repeat_mm": 600,
+                "player_xp_per_hour": 100.0,
+                "player_xp_per_completion": 1000,
+                "rbe_per_hour": 100.0,
+                "total_rbe": 1000,
+            },
+        ]
+
+    def test_mm_sort_puts_measured_rates_first(self):
+        names = [row["map_name"] for row in report.sort_rows(self._rows(), "mm")]
+        self.assertEqual(names, ["Fast", "Slow", "Unmeasured"])
+
+    def test_xp_and_rbe_sorts_use_their_rates(self):
+        self.assertEqual(
+            [row["map_name"] for row in report.sort_rows(self._rows(), "xp")],
+            ["Slow", "Fast", "Unmeasured"],
+        )
+        self.assertEqual(
+            [row["map_name"] for row in report.sort_rows(self._rows(), "rbe")],
+            ["Slow", "Fast", "Unmeasured"],
+        )
+
+    def test_no_sort_keeps_input_order(self):
+        names = [row["map_name"] for row in report.sort_rows(self._rows(), "none")]
+        self.assertEqual(names, ["Unmeasured", "Slow", "Fast"])
+
+    def test_unknown_sort_fails(self):
+        with self.assertRaises(ValueError):
+            report.sort_rows(self._rows(), "cash")
 
 
 if __name__ == "__main__":

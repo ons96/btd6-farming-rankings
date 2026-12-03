@@ -45,6 +45,7 @@ CSV_COLUMNS = [
     "first_time_mm_per_hour",
     "first_time_mm_per_hour_effective",
     "repeat_mm_per_hour",
+    "current_mm_per_hour",
     "player_xp_per_completion",
     "player_xp_per_hour",
     "total_rbe",
@@ -275,6 +276,13 @@ def build_rows(
                 ),
                 "repeat_mm_per_hour": (
                     None if runtime_hours is None else round(repeat_mm / runtime_hours, 2)
+                ),
+                # What this combination pays right now: first-time rate while the
+                # medal is available, repeat rate once it is earned.
+                "current_mm_per_hour": (
+                    None
+                    if runtime_hours is None
+                    else round(max(first_mm_effective, repeat_mm) / runtime_hours, 2)
                 ),
                 "player_xp_per_completion": round(completion_xp, 2),
                 "player_xp_per_hour": (
