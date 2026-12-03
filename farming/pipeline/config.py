@@ -51,6 +51,25 @@ ROUND_RANGES: dict[str, tuple[int, int]] = {
     "chimps": (6, 100),
 }
 
+# Mode -> base difficulty family, used only for runtime estimation when a mode
+# has no recorded times of its own.
+MODE_FAMILY: dict[str, str] = {
+    "easy": "easy",
+    "primary_only": "easy",
+    "deflation": "easy",
+    "medium": "medium",
+    "military_only": "medium",
+    "reverse": "medium",
+    "apopalypse": "medium",
+    "hard": "hard",
+    "magic_monkeys_only": "hard",
+    "double_hp_moabs": "hard",
+    "half_cash": "hard",
+    "alternate_bloons_rounds": "hard",
+    "impoppable": "impoppable",
+    "chimps": "impoppable",
+}
+
 # Modes whose rounds come from the AlternateRoundSet instead of the default set.
 ABR_MODES = {"alternate_bloons_rounds"}
 

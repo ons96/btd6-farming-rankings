@@ -6,7 +6,7 @@
     "progress_file": "farming/my_progress.json",
     "first_time_only": true,
     "confirmed_first_time_only": false,
-    "mm_multiplier": 1.0,
+    "mm_multiplier": 1.1,
     "benchmark_version": "50.0",
     "resolution": "2560x1440",
     "top": 10,
@@ -18,7 +18,10 @@
     "combinations": 1134,
     "playthrough_entries": 147,
     "with_runtime": 14,
+    "with_estimate": 1120,
+    "with_rates": 1134,
     "with_rbe": 1053,
+    "with_pops": 1053,
     "first_time_eligible": 1134,
     "first_time_confirmed": 0
   },
@@ -31,7 +34,9 @@
       "rbe_round_set_standard": "Rounds/DefaultRoundSet",
       "rbe_round_set_alternate": "Rounds/AlternateRoundSet"
     },
-    "benchmarks": "AutoBTD6 playthrough_stats.json"
+    "pops": "derived from the same round data as RBE (50.0)",
+    "benchmarks": "AutoBTD6 playthrough_stats.json",
+    "runtime_estimates": "same map+mode other version, same mode other maps, same map other mode, base difficulty, all runs"
   },
   "outputs": {
     "complete_csv": "farming/output/rankings.csv",

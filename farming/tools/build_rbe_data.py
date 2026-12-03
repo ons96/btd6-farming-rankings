@@ -135,6 +135,23 @@ def moab_layer_rbe(
     )
 
 
+def pops_of(bloons: BloonData, name: str, round_number: int) -> int:
+    """How many bloon layers are popped by fully popping one of these bloons.
+
+    Counts the bloon itself plus every child layer. From round 81, non-MOAB
+    bloons spawn only one child (Super Ceramic rules); MOAB-class children are
+    unchanged and recurse normally.
+    """
+    bloon = bloons.get(name)
+    if bloon["is_moab"] or round_number < 81:
+        return 1 + sum(
+            pops_of(bloons, child, round_number) for child in bloon["children"]
+        )
+    if bloon["children"]:
+        return 1 + pops_of(bloons, bloon["children"][0], round_number)
+    return 1
+
+
 def build_round_set(
     bloons: BloonData, rounds_dir: Path, max_round: int = 100
 ) -> dict[str, dict[str, float]]:
@@ -146,6 +163,7 @@ def build_round_set(
         round_data = json.loads(path.read_text())
         total = 0.0
         moab = 0.0
+        pops = 0
         groups = []
         for group in round_data.get("groups", []):
             name = group["bloon"]
@@ -153,10 +171,12 @@ def build_round_set(
             groups.append({"bloon": name, "count": count})
             total += count * rbe_of(bloons, name, round_number)
             moab += count * moab_layer_rbe(bloons, name, round_number)
+            pops += count * pops_of(bloons, name, round_number)
         data[str(round_number)] = {
             "rbe": round(total, 4),
             "moab_layer_rbe": round(moab, 4),
             "non_moab_rbe": round(total - moab, 4),
+            "pops": pops,
         }
     return data
 
@@ -180,7 +200,7 @@ def main() -> int:
     )
 
     payload = {
-        "schema_version": 1,
+        "schema_version": 2,
         "game_version": args.game_version,
         "source": {
             "repository": "https://github.com/Btd6ModHelper/btd6-game-data",
@@ -188,7 +208,8 @@ def main() -> int:
             "commit_date": args.source_commit_date,
             "description": (
                 "Round compositions and bloon health/children exported from the "
-                "BTD6 game by BTD Mod Helper. RBE is derived, not part of the export."
+                "BTD6 game by BTD Mod Helper. RBE and pop counts are derived, "
+                "not part of the export."
             ),
         },
         "round_sets": {
@@ -212,6 +233,8 @@ def main() -> int:
             "standard_100": standard["100"]["rbe"],
             "alternate_99": abr["99"]["rbe"],
             "alternate_100": abr["100"]["rbe"],
+            "standard_1_pops": standard["1"]["pops"],
+            "standard_100_pops": standard["100"]["pops"],
         },
     }
 
@@ -223,6 +246,7 @@ def main() -> int:
         "standard_100": 67200,
         "alternate_99": 97360,
         "alternate_100": 133280,
+        "standard_1_pops": 20,
     }
     mismatches = {
         key: (payload["validation"][key], value)

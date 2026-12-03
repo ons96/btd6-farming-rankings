@@ -49,13 +49,18 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--mo-monkey-money",
         action="store_true",
-        help="apply the Mo' Monkey Money bonus (+10%%, floored)",
+        help="kept for compatibility; the +10%% bonus is on by default",
+    )
+    parser.add_argument(
+        "--no-mo-monkey-money",
+        action="store_true",
+        help="disable Mo' Monkey Money and use raw reward values",
     )
     parser.add_argument(
         "--mm-multiplier",
         type=float,
-        default=None,
-        help="explicit Monkey Money multiplier (overrides --mo-monkey-money)",
+        default=1.1,
+        help="explicit Monkey Money multiplier (default: 1.1 = Mo' active)",
     )
     parser.add_argument(
         "--benchmark-version",
@@ -82,7 +87,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--top", type=int, default=10, help="rows per Markdown ranking")
     parser.add_argument(
         "--sort",
-        choices=["mm", "xp", "rbe", "none"],
+        choices=["mm", "xp", "rbe", "pops", "none"],
         default="mm",
         help=(
             "CSV row order (default: mm = current Monkey Money per hour; "
@@ -114,11 +119,8 @@ def main(argv: list[str] | None = None) -> int:
     if benchmark_version is None:
         benchmark_version = repo_version
 
-    if args.mm_multiplier is not None:
-        mm_multiplier = args.mm_multiplier
-    elif args.mo_monkey_money:
-        mm_multiplier = 1.1
-    else:
+    mm_multiplier = args.mm_multiplier
+    if args.no_mo_monkey_money:
         mm_multiplier = 1.0
 
     if not args.progress_file.exists():
@@ -185,7 +187,10 @@ def main(argv: list[str] | None = None) -> int:
             "combinations": metadata["combination_count"],
             "playthrough_entries": metadata["playthrough_entries"],
             "with_runtime": metadata["with_runtime"],
+            "with_estimate": metadata["with_estimate"],
+            "with_rates": metadata["with_rates"],
             "with_rbe": metadata["with_rbe"],
+            "with_pops": metadata["with_pops"],
             "first_time_eligible": metadata["first_time_eligible"],
             "first_time_confirmed": metadata["first_time_confirmed"],
         },
@@ -193,7 +198,12 @@ def main(argv: list[str] | None = None) -> int:
             "rewards": metadata["reward_source"],
             "xp": "BTD6 round XP formula (Bloons Wiki / Ninja Kiwi explanation)",
             "rbe": metadata["rbe"],
+            "pops": f"derived from the same round data as RBE ({metadata['rbe']['rbe_game_version']})",
             "benchmarks": "AutoBTD6 playthrough_stats.json",
+            "runtime_estimates": (
+                "same map+mode other version, same mode other maps, "
+                "same map other mode, base difficulty, all runs"
+            ),
         },
         "outputs": {
             "complete_csv": display_path(complete_path),
@@ -210,16 +220,11 @@ def main(argv: list[str] | None = None) -> int:
     )
     print(f"wrote {summary_path}")
     print(f"wrote {output_dir / 'run_metadata.json'}")
-    version_label = metadata["benchmark_version"]
-    if str(version_label).lower() in {"any", "", "none"}:
-        version_label = "any-version"
-    else:
-        version_label = f"v{version_label}"
     print(
         "coverage: "
-        f"{metadata['with_runtime']}/{metadata['combination_count']} combinations have a "
-        f"{version_label} runtime at {args.resolution}; "
-        f"{metadata['with_rbe']} have RBE"
+        f"{metadata['with_runtime']} measured + {metadata['with_estimate']} estimated "
+        f"runtimes for {metadata['combination_count']} combinations at {args.resolution}; "
+        f"{metadata['with_rbe']} have RBE, {metadata['with_pops']} have pops"
     )
     return 0
 

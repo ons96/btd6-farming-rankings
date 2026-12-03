@@ -129,6 +129,8 @@ class RBETests(unittest.TestCase):
         self.assertEqual(
             rbe.total_rbe("alternate_bloons_rounds", 99, 99)["rbe"], 97360
         )
+        self.assertEqual(rbe.total_rbe("easy", 1, 1)["pops"], 20)
+        self.assertEqual(rbe.total_rbe("chimps", 6, 100)["pops"], 328999)
 
     def test_easy_round_40_moab_adjustment(self):
         normal_40 = rbe.total_rbe("medium", 1, 40)["rbe"]
@@ -137,13 +139,15 @@ class RBETests(unittest.TestCase):
         self.assertLess(easy, normal_40)
 
     def test_double_hp_moabs(self):
-        normal = rbe.total_rbe("hard", 3, 80)["rbe"]
-        doubled = rbe.total_rbe("double_hp_moabs", 3, 80)["rbe"]
-        self.assertGreater(doubled, normal)
+        normal = rbe.total_rbe("hard", 3, 80)
+        doubled = rbe.total_rbe("double_hp_moabs", 3, 80)
+        self.assertGreater(doubled["rbe"], normal["rbe"])
+        self.assertEqual(doubled["pops"], normal["pops"])
 
     def test_apopalypse_has_no_rbe(self):
         result = rbe.total_rbe("apopalypse", 1, 60)
         self.assertIsNone(result["rbe"])
+        self.assertIsNone(result["pops"])
         self.assertIn("randomized", result["notes"])
 
     def test_source_is_versioned(self):
@@ -268,6 +272,57 @@ class BenchmarkTests(unittest.TestCase):
         )
 
 
+class EstimateTests(unittest.TestCase):
+    def _samples(self) -> list[dict]:
+        return [
+            {
+                "map_id": "logs",
+                "mode_id": "easy",
+                "resolution": "2560x1440",
+                "mean_win_time": 400.0,
+                "version": 32.0,
+            },
+            {
+                "map_id": "logs",
+                "mode_id": "easy",
+                "resolution": "2560x1440",
+                "mean_win_time": 440.0,
+                "version": 50.0,
+            },
+        ]
+
+    def test_same_map_and_mode_uses_median_time(self):
+        result = benchmarks.estimate_runtime(
+            self._samples(), "logs", "easy", "2560x1440"
+        )
+        self.assertEqual(result["method"], "same_map_mode_other_version")
+        self.assertEqual(result["runtime_seconds"], 420.0)
+        self.assertEqual(result["samples"], 2)
+
+    def test_same_mode_scales_to_target_rounds(self):
+        result = benchmarks.estimate_runtime(
+            self._samples(), "other_map", "easy", "2560x1440"
+        )
+        self.assertEqual(result["method"], "same_mode")
+        # median 10.5s/round x 40 rounds
+        self.assertAlmostEqual(result["runtime_seconds"], 420.0)
+
+    def test_same_map_other_mode_scales(self):
+        result = benchmarks.estimate_runtime(
+            self._samples(), "logs", "chimps", "2560x1440"
+        )
+        self.assertEqual(result["method"], "same_map")
+        # median 10.5s/round x 95 rounds
+        self.assertAlmostEqual(result["runtime_seconds"], 997.5)
+
+    def test_unknown_mode_has_no_estimate(self):
+        self.assertIsNone(
+            benchmarks.estimate_runtime(
+                self._samples(), "logs", "not_a_mode", "2560x1440"
+            )
+        )
+
+
 class DatasetTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -311,25 +366,45 @@ class DatasetTests(unittest.TestCase):
             "benchmark_runtime_seconds",
             "first_time_mm_per_hour",
             "repeat_mm_per_hour",
+            "current_mm_per_hour",
+            "runtime_used_seconds",
+            "runtime_is_estimated",
             "player_xp_per_completion",
             "player_xp_per_hour",
             "total_rbe",
             "rbe_per_hour",
+            "total_pops",
+            "pops_per_hour",
             "data_quality_flags",
         }
         with self.path.open() as handle:
             header = next(csv.reader(handle))
         self.assertTrue(required.issubset(set(header)))
 
-    def test_missing_runtime_is_blank_not_invented(self):
+    def test_missing_measured_runtime_uses_estimate(self):
         row = next(
             r
             for r in self.rows
             if r["map_id"] == "monkey_meadow" and r["mode_id"] == "easy"
         )
         self.assertIsNone(row["benchmark_runtime_seconds"])
-        self.assertIsNone(row["first_time_mm_per_hour"])
-        self.assertIn("runtime_unavailable", row["data_quality_flags"])
+        self.assertTrue(row["runtime_is_estimated"])
+        self.assertIsNotNone(row["runtime_used_seconds"])
+        self.assertIsNotNone(row["first_time_mm_per_hour"])
+        self.assertIn("runtime_estimated", row["data_quality_flags"])
+
+    def test_measured_runtime_is_not_overwritten(self):
+        row = next(
+            r
+            for r in self.rows
+            if r["map_id"] == "cargo" and r["mode_id"] == "chimps"
+        )
+        self.assertIsNotNone(row["benchmark_runtime_seconds"])
+        self.assertFalse(row["runtime_is_estimated"])
+        self.assertIsNone(row["estimated_runtime_seconds"])
+        self.assertEqual(
+            row["runtime_used_seconds"], row["benchmark_runtime_seconds"]
+        )
 
     def test_chimps_runtime_and_rates(self):
         row = next(

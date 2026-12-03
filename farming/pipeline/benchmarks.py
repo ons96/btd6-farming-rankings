@@ -15,9 +15,21 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
+
+from .config import MODE_FAMILY, ROUND_RANGES
 
 RESOLUTION_RE = re.compile(r"^\d+x\d+$")
+
+ESTIMATE_METHOD_LABELS = {
+    "same_map_mode_other_version": "same map+mode, other version",
+    "same_map_mode_other_resolution": "same map+mode, other resolution",
+    "same_mode": "same mode, other maps/versions",
+    "same_map_family": "same map, same base difficulty",
+    "same_map": "same map, other mode",
+    "base_difficulty": "same base difficulty, other maps",
+    "global": "all recorded runs",
+}
 
 
 class BenchmarkError(ValueError):
@@ -147,3 +159,148 @@ def select_benchmark(
         "runtime_wins": selected["wins"],
         "runtime_candidates": len(candidates),
     }
+
+
+def _round_count(mode_id: str) -> int | None:
+    span = ROUND_RANGES.get(mode_id)
+    if span is None:
+        return None
+    return span[1] - span[0] + 1
+
+
+def _version_text(samples: list[dict]) -> str:
+    versions = {sample["version"] for sample in samples if sample["version"] is not None}
+    if not versions:
+        return "unknown"
+    return ", ".join(f"{version:g}" for version in sorted(versions))
+
+
+def _result(
+    method: str,
+    seconds: float,
+    samples: list[dict],
+    detail: str,
+) -> dict:
+    return {
+        "runtime_seconds": round(seconds, 3),
+        "method": method,
+        "samples": len(samples),
+        "versions": _version_text(samples),
+        "detail": detail,
+    }
+
+
+def estimate_runtime(
+    samples: list[dict],
+    map_id: str,
+    mode_id: str,
+    resolution: str,
+) -> dict | None:
+    """Estimate a runtime from related recorded runs.
+
+    Used only when no exact version+resolution benchmark exists. Order, from
+    most to least similar:
+      1. same map+mode, another version (same resolution, then any)
+      2. same mode, other maps (per-round rate)
+      3. same map, same base difficulty, other mode
+      4. same map, any mode
+      5. same base difficulty, other maps
+      6. all runs
+    Per-round scaling assumes time grows with the number of rounds; it cannot
+    model mode restrictions, so those effects are not estimated.
+    """
+    target_rounds = _round_count(mode_id)
+    if target_rounds is None:
+        return None
+
+    def has_res(sample: dict) -> bool:
+        return sample["resolution"] == resolution
+
+    def direct(cands: list[dict], method: str) -> dict:
+        times = [sample["mean_win_time"] for sample in cands]
+        return _result(
+            method,
+            median(times),
+            cands,
+            f"median of {len(cands)} recorded run(s)",
+        )
+
+    def scaled(cands: list[dict], method: str) -> dict | None:
+        rates = []
+        used = []
+        for sample in cands:
+            rounds = _round_count(sample["mode_id"])
+            if rounds is None:
+                continue
+            rates.append(sample["mean_win_time"] / rounds)
+            used.append(sample)
+        if not rates:
+            return None
+        per_round = median(rates)
+        return _result(
+            method,
+            per_round * target_rounds,
+            used,
+            f"median {per_round:.2f}s/round x {target_rounds} rounds "
+            f"from {len(used)} run(s)",
+        )
+
+    same_map_mode = [
+        sample
+        for sample in samples
+        if sample["map_id"] == map_id and sample["mode_id"] == mode_id
+    ]
+    if same_map_mode:
+        matching_res = [sample for sample in same_map_mode if has_res(sample)]
+        if matching_res:
+            return direct(matching_res, "same_map_mode_other_version")
+        return direct(same_map_mode, "same_map_mode_other_resolution")
+
+    family = MODE_FAMILY.get(mode_id)
+    same_mode = [sample for sample in samples if sample["mode_id"] == mode_id]
+    same_map = [sample for sample in samples if sample["map_id"] == map_id]
+    same_family = [
+        sample
+        for sample in samples
+        if family is not None and MODE_FAMILY.get(sample["mode_id"]) == family
+    ]
+
+    ordered = [
+        (
+            [sample for sample in same_mode if has_res(sample)],
+            "same_mode",
+        ),
+        (same_mode, "same_mode"),
+        (
+            [
+                sample
+                for sample in same_map
+                if family is not None
+                and MODE_FAMILY.get(sample["mode_id"]) == family
+                and has_res(sample)
+            ],
+            "same_map_family",
+        ),
+        (
+            [
+                sample
+                for sample in same_map
+                if family is not None
+                and MODE_FAMILY.get(sample["mode_id"]) == family
+            ],
+            "same_map_family",
+        ),
+        ([sample for sample in same_map if has_res(sample)], "same_map"),
+        (same_map, "same_map"),
+        ([sample for sample in same_family if has_res(sample)], "base_difficulty"),
+        (same_family, "base_difficulty"),
+        ([sample for sample in samples if has_res(sample)], "global"),
+        (samples, "global"),
+    ]
+    for candidates, method in ordered:
+        if not candidates:
+            continue
+        result = scaled(candidates, method)
+        if result is not None:
+            return result
+    return None

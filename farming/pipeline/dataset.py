@@ -42,6 +42,13 @@ CSV_COLUMNS = [
     "runtime_wins",
     "runtime_validation",
     "runtime_candidates",
+    "runtime_used_seconds",
+    "runtime_is_estimated",
+    "estimated_runtime_seconds",
+    "runtime_estimate_method",
+    "runtime_estimate_samples",
+    "runtime_estimate_versions",
+    "runtime_estimate_detail",
     "first_time_mm_per_hour",
     "first_time_mm_per_hour_effective",
     "repeat_mm_per_hour",
@@ -50,6 +57,8 @@ CSV_COLUMNS = [
     "player_xp_per_hour",
     "total_rbe",
     "rbe_per_hour",
+    "total_pops",
+    "pops_per_hour",
     "xp_source",
     "rbe_source",
     "rbe_game_version",
@@ -144,15 +153,17 @@ def build_rows(
                 flags.append("first_time_unknown")
                 notes.append(eligibility_source)
 
-            runtime_hours = None
+            estimate = None
             if benchmark is None:
-                flags.append("runtime_unavailable")
-                version_text = version_filter or "any version"
-                notes.append(
-                    f"no recorded win time for {version_text} at {resolution}"
+                estimate = benchmarks.estimate_runtime(
+                    samples, map_id, mode_id, resolution
                 )
-            else:
-                runtime_hours = benchmark["runtime_seconds"] / 3600.0
+
+            runtime_hours = None
+            runtime_seconds = None
+            if benchmark is not None:
+                runtime_seconds = benchmark["runtime_seconds"]
+                runtime_hours = runtime_seconds / 3600.0
                 flags.append("runtime_measured")
                 notes.append(f"runtime from {benchmark['runtime_source']}")
                 try:
@@ -188,6 +199,20 @@ def build_rows(
                             f"{benchmark['runtime_game_version']} differs from RBE data "
                             f"version {rbe_meta['rbe_game_version']}"
                         )
+            elif estimate is not None:
+                runtime_seconds = estimate["runtime_seconds"]
+                runtime_hours = runtime_seconds / 3600.0
+                flags.append("runtime_estimated")
+                notes.append(
+                    f"runtime estimated: {estimate['method']} "
+                    f"({estimate['detail']}; versions {estimate['versions']})"
+                )
+            else:
+                flags.append("runtime_unavailable")
+                version_text = version_filter or "any version"
+                notes.append(
+                    f"no recorded win time or estimate for {version_text} at {resolution}"
+                )
 
             if rbe_result["rbe"] is None:
                 flags.append("rbe_unavailable")
@@ -214,6 +239,11 @@ def build_rows(
                     flags.append("rbe_easy_round_40_adjusted")
                 if rbe_result["notes"]:
                     notes.append(rbe_result["notes"])
+
+            if rbe_result["pops"] is not None:
+                flags.append("pops_calculated")
+            else:
+                flags.append("pops_unavailable")
 
             flags.append("xp_calculated")
 
@@ -266,6 +296,25 @@ def build_rows(
                 "runtime_candidates": (
                     None if benchmark is None else benchmark["runtime_candidates"]
                 ),
+                "runtime_used_seconds": (
+                    None if runtime_seconds is None else round(runtime_seconds, 3)
+                ),
+                "runtime_is_estimated": benchmark is None and estimate is not None,
+                "estimated_runtime_seconds": (
+                    None if estimate is None else round(estimate["runtime_seconds"], 3)
+                ),
+                "runtime_estimate_method": (
+                    None if estimate is None else estimate["method"]
+                ),
+                "runtime_estimate_samples": (
+                    None if estimate is None else estimate["samples"]
+                ),
+                "runtime_estimate_versions": (
+                    None if estimate is None else estimate["versions"]
+                ),
+                "runtime_estimate_detail": (
+                    None if estimate is None else estimate["detail"]
+                ),
                 "first_time_mm_per_hour": (
                     None if runtime_hours is None else round(first_mm / runtime_hours, 2)
                 ),
@@ -296,6 +345,12 @@ def build_rows(
                     if runtime_hours is None or rbe_result["rbe"] is None
                     else round(rbe_result["rbe"] / runtime_hours, 2)
                 ),
+                "total_pops": rbe_result["pops"],
+                "pops_per_hour": (
+                    None
+                    if runtime_hours is None or rbe_result["pops"] is None
+                    else round(rbe_result["pops"] / runtime_hours, 2)
+                ),
                 "xp_source": XP_SOURCE,
                 "rbe_source": rbe_meta["rbe_source"],
                 "rbe_game_version": rbe_meta["rbe_game_version"],
@@ -318,7 +373,10 @@ def build_rows(
         "reward_source": REWARD_SOURCE,
         "rbe": rbe_meta,
         "with_runtime": sum(1 for row in rows if row["benchmark_runtime_seconds"] is not None),
+        "with_estimate": sum(1 for row in rows if row["runtime_is_estimated"]),
+        "with_rates": sum(1 for row in rows if row["runtime_used_seconds"] is not None),
         "with_rbe": sum(1 for row in rows if row["total_rbe"] is not None),
+        "with_pops": sum(1 for row in rows if row["total_pops"] is not None),
         "first_time_eligible": sum(
             1 for row in rows if row["first_time_eligible"] != "false"
         ),

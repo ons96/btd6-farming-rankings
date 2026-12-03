@@ -18,14 +18,16 @@ is read from the repository and generated outputs go to `farming/output/`.
 From the AutoBTD6 repository root:
 
 ```bash
-# Complete dataset + report, current game version, raw rewards (no Mo' bonus)
+# Complete dataset + report, Mo' Monkey Money active, current game version
 python farming/build_rankings.py
 
-# My Monkey Knowledge: +10% Monkey Money, with my medal progress, first-time view
+# My medal progress, first-time view
 python farming/build_rankings.py \
   --progress-file farming/my_progress.json \
-  --first-time-only \
-  --mo-monkey-money
+  --first-time-only
+
+# Raw rewards without the Mo' bonus
+python farming/build_rankings.py --no-mo-monkey-money
 
 # Only combinations whose medals are confirmed not earned
 python farming/build_rankings.py \
@@ -35,9 +37,10 @@ python farming/build_rankings.py \
 # Use a different benchmark version and resolution
 python farming/build_rankings.py --benchmark-version 32.0 --resolution 2560x1440
 
-# Goal switch: sort by player XP or RBE instead of Monkey Money
+# Goal switch: sort by player XP, RBE or pops instead of Monkey Money
 python farming/build_rankings.py --sort xp
 python farming/build_rankings.py --sort rbe
+python farming/build_rankings.py --sort pops
 
 # Tests
 python -m unittest discover -s farming/tests -v
@@ -49,7 +52,7 @@ Outputs:
 |---|---|
 | `farming/output/rankings.csv` | Complete unified table, one row per map/mode (81 x 14 = 1,134 rows) |
 | `farming/output/rankings_first_time.csv` | Rows where a first-time reward may still be available |
-| `farming/output/summary.md` | Markdown report with four rankings and trade-offs |
+| `farming/output/summary.md` | Markdown report with five rankings and trade-offs |
 | `farming/output/run_metadata.json` | Inputs, options, source versions and counts for the run |
 
 `--first-time-only` changes the report's focus and is reflected in the header.
@@ -70,10 +73,13 @@ There is no single best metric; it depends on your account.
    play now?".
 2. **Player XP** - after MM stops mattering (heroes and Monkey Knowledge
    bought), or when you want rank/MK points, use `--sort xp`.
-3. **Pops / RBE** - new towers unlock through pops. `--sort rbe` uses total
-   bloon health per hour as a proxy: close to pops, but not an exact pop count.
+3. **Pops / RBE** - new towers unlock through pops. `--sort pops` ranks the
+   calculated pop count per hour; `--sort rbe` ranks total bloon health, which
+   is close but not identical. Both come from the round composition, not from a
+   measured pop counter.
 4. **Tower XP** - not a map/mode property. It depends on which towers deal the
-   damage, so play the tower you are upgrading on a fast, high-RBE map.
+   damage, so play the tower you are upgrading on a fast, high-RBE map. The CSV
+   cannot rank this.
 
 A weighted combined score is deliberately not the default: the weights change
 as your account progresses, and Monkey Money per hour and XP per hour mostly
@@ -129,9 +135,9 @@ group even though both are displayed as Hard; `Alternate Bloons Rounds` uses the
 group.
 
 `--mo-monkey-money` applies the Mo' Monkey Money bonus as 1.1x and floors the
-result, matching the game (beginner Easy first-time: 75 -> 82). Use
-`--mm-multiplier N` for another multiplier. The multiplier is recorded in every
-row.
+result, matching the game (beginner Easy first-time: 75 -> 82). **It is on by
+default**; use `--no-mo-monkey-money` for raw rewards, or `--mm-multiplier N`
+for another multiplier. The multiplier is recorded in every row.
 
 ### Player XP
 
@@ -163,7 +169,7 @@ RBE is the total health of all bloons in a run, including children. It is
   commit `838d6970728214bdddb78e54004d742a2833051e` (**game version 50.0**),
   matching AutoBTD6's `version.txt`.
 - Round sets: `DefaultRoundSet` (standard) and `AlternateRoundSet` (ABR).
-- Vendored output: `farming/data/rbe_rounds_v50.json` (about 25 KB).
+- Vendored output: `farming/data/rbe_rounds_v50.json` (about 29 KB).
 - Generator: `farming/tools/build_rbe_data.py`.
 
 The derived table is validated against known community values:
@@ -188,7 +194,10 @@ Rules implemented:
 - Easy-difficulty round 40: the MOAB has 2/3 health, so **-67 RBE**.
 - Double HP MOABs: all MOAB-class health layers are doubled.
 - ABR: `AlternateRoundSet`, rounds 3-80.
-- Apopalypse: **no RBE**. Its waves are randomized/seeded, so a single round set
+- Pops: same recursion as RBE, counting the bloon plus every child; rounds 81+
+  use one child for non-MOAB bloons. Validated at round 1 = 20 pops and round
+  100 = 1,306 pops. Easy round 40 and Double HP MOABs do not change pop counts.
+- Apopalypse: **no RBE and no pops**. Its waves are randomized/seeded, so a single round set
   would be misleading. The CSV uses null and an explicit quality flag.
 
 `rbe_source`, `rbe_game_version` and `rbe_round_set` are stored in every row.
@@ -205,10 +214,10 @@ If the repository version changes but the RBE data does not, rows get
 | Hard, Magic Monkeys Only, Double HP MOABs, Half Cash, ABR | 3-80 |
 | Impoppable, CHIMPS | 6-100 |
 
-## Runtime benchmarks
+## Runtime benchmarks and estimates
 
-A benchmark is selected per map + mode + **exact game version** + **window
-resolution**:
+A measured benchmark is selected per map + mode + **exact game version** +
+**window resolution**:
 
 - Default version is the repository's `version.txt` (50.0).
 - `--benchmark-version 32.0` selects another version; `--benchmark-version any`
@@ -216,17 +225,32 @@ resolution**:
 - Default resolution is `2560x1440`; `--resolution 1920x1080` is supported.
 - If several playthroughs match, the one with the **fastest mean win time** is
   used. Win times are never pooled across files or versions.
-- If no sample matches, `benchmark_runtime_seconds` and every per-hour value are
-  **blank**. No runtime is estimated or defaulted.
-- The source filename, game version, resolution, flags, attempts, wins, validation
-  result, sample count and win-time min/max are preserved in the CSV.
 
-Note: `playthrough_stats.json` only has 15 entries for v50.0, all CHIMPS, and
-only 14 of them have a usable 2560x1440 win time. The default report is therefore
-a CHIMPS ranking. This is deliberate: using v32
-runtimes with v50 game data would be a version mismatch. Select another
-`--benchmark-version` when you want those older measured runs, and inspect
-`runtime_version_mismatch` / `rbe_runtime_version_mismatch`.
+When no measured time matches, the runtime is **estimated** from related runs,
+in this order:
+
+1. the same map and mode on another game version (same resolution first);
+2. the same mode on other maps, scaled by rounds per minute;
+3. the same map and base difficulty in another mode;
+4. the same map in any mode;
+5. the same base difficulty on other maps;
+6. all recorded runs.
+
+Estimates use the median seconds-per-round of the source runs times the target
+mode's round count. They cannot model what a restriction does (ABR, Double HP
+MOABs, Half Cash, Magic Monkeys Only), map-specific routes, or player skill, so
+they are rough. A measured value is never overwritten.
+
+Columns:
+
+- `benchmark_runtime_seconds` and `runtime_*` - measured run only (blank if none).
+- `runtime_used_seconds` - the value the rates use (measured or estimated).
+- `runtime_is_estimated`, `runtime_estimate_method`, `runtime_estimate_samples`,
+  `runtime_estimate_versions`, `runtime_estimate_detail` - how it was estimated.
+
+`playthrough_stats.json` has 15 v50.0 entries, all CHIMPS, 14 with a usable
+2560x1440 time. The other 1,120 combinations therefore use estimates. Older
+versions are accepted only for estimates, never as "measured" for v50.0.
 
 `normalize_playthrough_stats.py` collapsed win times to one average and set
 attempts/wins to 1. The pipeline preserves what is in the file, so
@@ -272,19 +296,23 @@ ones:
 | `first_time_mm`, `repeat_mm` | Rewards after the configured multiplier |
 | `first_time_mm_effective` | First-time reward, 0 if the medal is already earned |
 | `first_time_eligible`, `first_time_eligibility_source` | true/false/unknown and why |
-| `benchmark_runtime_seconds`, `runtime_*` | Measured runtime and its source metadata |
-| `first_time_mm_per_hour`, `repeat_mm_per_hour` | Calculated only when a runtime exists |
+| `benchmark_runtime_seconds`, `runtime_*` | Measured runtime and its source metadata (blank if none) |
+| `runtime_used_seconds`, `runtime_is_estimated` | Runtime the rates use, and whether it is an estimate |
+| `runtime_estimate_*` | Estimation method, sample count, versions and detail |
+| `first_time_mm_per_hour`, `repeat_mm_per_hour` | Calculated whenever a measured or estimated runtime exists |
 | `first_time_mm_per_hour_effective` | Personalized first-time rate |
 | `current_mm_per_hour` | Best rate now: first-time if the medal is available, else repeat |
-| `player_xp_per_completion`, `player_xp_per_hour` | XP values |
+| `player_xp_per_completion`, `player_xp_per_hour` | Player XP values (tower XP is not included) |
 | `total_rbe`, `rbe_per_hour` | RBE values |
+| `total_pops`, `pops_per_hour` | Pops counted from round data |
 | `xp_source`, `rbe_source`, `rbe_game_version`, `rbe_round_set` | Calculation provenance |
 | `data_quality_flags`, `data_quality_notes` | Missing/uncertain/calculated explanations |
 
-Quality flags include `runtime_unavailable`, `first_time_unknown`,
-`first_time_earned`, `rbe_unavailable`, `rbe_calculated_from_round_data`,
-`rbe_mode_adjustment`, `rbe_easy_round_40_adjusted`, `rbe_repo_version_mismatch`,
-`rbe_runtime_version_mismatch` and `runtime_version_mismatch`.
+Quality flags include `runtime_unavailable`, `runtime_estimated`,
+`runtime_version_mismatch`, `first_time_unknown`, `first_time_earned`,
+`rbe_unavailable`, `pops_unavailable`, `rbe_calculated_from_round_data`,
+`pops_calculated`, `rbe_mode_adjustment`, `rbe_easy_round_40_adjusted`,
+`rbe_repo_version_mismatch` and `rbe_runtime_version_mismatch`.
 
 ## Tests
 
@@ -293,11 +321,12 @@ Quality flags include `runtime_unavailable`, `first_time_unknown`,
 - first-time/repeat reward tables, reward groups and Mo' bonus flooring
 - round XP breakpoints, map bonuses, freeplay reductions
 - RBE round values, Easy round 40, Double HP MOABs, Apopalypse null
+- pop counts, and pops unchanged by Double HP MOABs
 - progress true/false/unknown and filtering
-- exact runtime version/resolution selection and no averaging
-- 1,134-row dataset shape, required columns, blank runtimes, null RBE
+- exact runtime selection, no cross-version averaging, and estimation fallbacks
+- 1,134-row dataset shape, required columns, estimated rates, null RBE/pops
 - ranking order and tie-breaking
-- CSV sorting by current MM/h, XP and RBE, with unmeasured rows last
+- CSV sorting by current MM/h, XP, RBE and pops, with measured ties first
 
 Run:
 
@@ -338,17 +367,21 @@ default in `build_rankings.py`.
 
 ## Limitations
 
-- **Sparse benchmarks:** only 14 of 1,134 combinations have a v50.0 runtime at
-  2560x1440, so the leaderboards are a measured subset. No rate is invented.
-- **Calculated vs measured:** runtimes are measured; MM, XP and RBE are
-  calculated. The CSV marks calculated RBE/XP explicitly.
-- **RBE is composition-based:** it assumes all bloons are popped and uses round
-  data. It does not model leaked bloons, towers, abilities or actual damage.
-- **Apopalypse RBE** is unavailable by design.
-- **No tower XP**, achievements, collection events, co-op or Monkey Knowledge
-  effects on RBE (`Big Bloon Sabotage`).
+- **Sparse measurements:** only 14 of 1,134 combinations have a v50.0 runtime at
+  2560x1440. The rest use estimates from related runs, so a high estimate may be
+  optimistic (restrictions and map routes are not modeled). Check
+  `runtime_is_estimated` and `runtime_estimate_method`.
+- **Calculated vs measured:** runtimes are measured or estimated; MM, XP, RBE
+  and pops are calculated. The CSV marks the basis of each.
+- **RBE and pops are composition-based:** they assume all bloons are popped and
+  use round data. They do not model leaks, towers, abilities or actual damage.
+- **Apopalypse RBE and pops** are unavailable by design.
+- **No tower XP:** tower XP depends on which towers deal damage, so it cannot be
+  derived from map/mode data. Pops are only a proxy for unlock progress.
+- **No achievements**, collection events, co-op or Monkey Knowledge effects on
+  RBE (`Big Bloon Sabotage`).
 - **Reward table** is the community-maintained wiki table; it is not scraped
-  from the game each run.
+  from the game each run. Mo' Monkey Money is assumed active (1.1x) by default.
 - **Runtime variance:** a single recorded playthrough may not represent your
   hardware, game speed or route. The source filename and sample count are kept so
   you can judge the benchmark.

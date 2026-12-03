@@ -1,11 +1,11 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "game_version": "50.0",
   "source": {
     "repository": "https://github.com/Btd6ModHelper/btd6-game-data",
     "commit": "838d6970728214bdddb78e54004d742a2833051e",
     "commit_date": "2025-08-27",
-    "description": "Round compositions and bloon health/children exported from the BTD6 game by BTD Mod Helper. RBE is derived, not part of the export."
+    "description": "Round compositions and bloon health/children exported from the BTD6 game by BTD Mod Helper. RBE and pop counts are derived, not part of the export."
   },
   "round_sets": {
     "standard": {
@@ -15,502 +15,602 @@
         "1": {
           "rbe": 20.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 20.0
+          "non_moab_rbe": 20.0,
+          "pops": 20
         },
         "2": {
           "rbe": 35.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 35.0
+          "non_moab_rbe": 35.0,
+          "pops": 35
         },
         "3": {
           "rbe": 35.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 35.0
+          "non_moab_rbe": 35.0,
+          "pops": 35
         },
         "4": {
           "rbe": 71.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 71.0
+          "non_moab_rbe": 71.0,
+          "pops": 71
         },
         "5": {
           "rbe": 59.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 59.0
+          "non_moab_rbe": 59.0,
+          "pops": 59
         },
         "6": {
           "rbe": 57.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 57.0
+          "non_moab_rbe": 57.0,
+          "pops": 57
         },
         "7": {
           "rbe": 75.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 75.0
+          "non_moab_rbe": 75.0,
+          "pops": 75
         },
         "8": {
           "rbe": 92.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 92.0
+          "non_moab_rbe": 92.0,
+          "pops": 92
         },
         "9": {
           "rbe": 90.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 90.0
+          "non_moab_rbe": 90.0,
+          "pops": 90
         },
         "10": {
           "rbe": 204.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 204.0
+          "non_moab_rbe": 204.0,
+          "pops": 204
         },
         "11": {
           "rbe": 78.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 78.0
+          "non_moab_rbe": 78.0,
+          "pops": 78
         },
         "12": {
           "rbe": 80.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 80.0
+          "non_moab_rbe": 80.0,
+          "pops": 80
         },
         "13": {
           "rbe": 169.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 169.0
+          "non_moab_rbe": 169.0,
+          "pops": 169
         },
         "14": {
           "rbe": 145.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 145.0
+          "non_moab_rbe": 145.0,
+          "pops": 145
         },
         "15": {
           "rbe": 151.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 151.0
+          "non_moab_rbe": 151.0,
+          "pops": 151
         },
         "16": {
           "rbe": 152.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 152.0
+          "non_moab_rbe": 152.0,
+          "pops": 152
         },
         "17": {
           "rbe": 48.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 48.0
+          "non_moab_rbe": 48.0,
+          "pops": 48
         },
         "18": {
           "rbe": 240.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 240.0
+          "non_moab_rbe": 240.0,
+          "pops": 240
         },
         "19": {
           "rbe": 141.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 141.0
+          "non_moab_rbe": 141.0,
+          "pops": 141
         },
         "20": {
           "rbe": 66.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 66.0
+          "non_moab_rbe": 66.0,
+          "pops": 66
         },
         "21": {
           "rbe": 230.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 230.0
+          "non_moab_rbe": 230.0,
+          "pops": 230
         },
         "22": {
           "rbe": 176.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 176.0
+          "non_moab_rbe": 176.0,
+          "pops": 176
         },
         "23": {
           "rbe": 154.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 154.0
+          "non_moab_rbe": 154.0,
+          "pops": 154
         },
         "24": {
           "rbe": 43.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 43.0
+          "non_moab_rbe": 43.0,
+          "pops": 43
         },
         "25": {
           "rbe": 210.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 210.0
+          "non_moab_rbe": 210.0,
+          "pops": 210
         },
         "26": {
           "rbe": 207.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 207.0
+          "non_moab_rbe": 207.0,
+          "pops": 207
         },
         "27": {
           "rbe": 535.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 535.0
+          "non_moab_rbe": 535.0,
+          "pops": 535
         },
         "28": {
           "rbe": 138.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 138.0
+          "non_moab_rbe": 138.0,
+          "pops": 138
         },
         "29": {
           "rbe": 260.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 260.0
+          "non_moab_rbe": 260.0,
+          "pops": 260
         },
         "30": {
           "rbe": 207.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 207.0
+          "non_moab_rbe": 207.0,
+          "pops": 207
         },
         "31": {
           "rbe": 406.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 406.0
+          "non_moab_rbe": 406.0,
+          "pops": 406
         },
         "32": {
           "rbe": 495.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 495.0
+          "non_moab_rbe": 495.0,
+          "pops": 495
         },
         "33": {
           "rbe": 72.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 72.0
+          "non_moab_rbe": 72.0,
+          "pops": 72
         },
         "34": {
           "rbe": 778.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 778.0
+          "non_moab_rbe": 778.0,
+          "pops": 778
         },
         "35": {
           "rbe": 1015.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 1015.0
+          "non_moab_rbe": 1015.0,
+          "pops": 1015
         },
         "36": {
           "rbe": 760.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 760.0
+          "non_moab_rbe": 760.0,
+          "pops": 760
         },
         "37": {
           "rbe": 1202.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 1202.0
+          "non_moab_rbe": 1202.0,
+          "pops": 1202
         },
         "38": {
           "rbe": 1157.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 1157.0
+          "non_moab_rbe": 1157.0,
+          "pops": 1139
         },
         "39": {
           "rbe": 1620.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 1620.0
+          "non_moab_rbe": 1620.0,
+          "pops": 1620
         },
         "40": {
           "rbe": 616.0,
           "moab_layer_rbe": 200.0,
-          "non_moab_rbe": 416.0
+          "non_moab_rbe": 416.0,
+          "pops": 381
         },
         "41": {
           "rbe": 2040.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 2040.0
+          "non_moab_rbe": 2040.0,
+          "pops": 2040
         },
         "42": {
           "rbe": 517.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 517.0
+          "non_moab_rbe": 517.0,
+          "pops": 517
         },
         "43": {
           "rbe": 1198.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 1198.0
+          "non_moab_rbe": 1198.0,
+          "pops": 1135
         },
         "44": {
           "rbe": 1150.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 1150.0
+          "non_moab_rbe": 1150.0,
+          "pops": 1150
         },
         "45": {
           "rbe": 2289.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 2289.0
+          "non_moab_rbe": 2289.0,
+          "pops": 2277
         },
         "46": {
           "rbe": 684.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 684.0
+          "non_moab_rbe": 684.0,
+          "pops": 570
         },
         "47": {
           "rbe": 1598.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 1598.0
+          "non_moab_rbe": 1598.0,
+          "pops": 1490
         },
         "48": {
           "rbe": 2752.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 2752.0
+          "non_moab_rbe": 2752.0,
+          "pops": 2695
         },
         "49": {
           "rbe": 4771.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 4771.0
+          "non_moab_rbe": 4771.0,
+          "pops": 4609
         },
         "50": {
           "rbe": 3540.0,
           "moab_layer_rbe": 400.0,
-          "non_moab_rbe": 3140.0
+          "non_moab_rbe": 3140.0,
+          "pops": 2866
         },
         "51": {
           "rbe": 2030.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 2030.0
+          "non_moab_rbe": 2030.0,
+          "pops": 1895
         },
         "52": {
           "rbe": 3447.0,
           "moab_layer_rbe": 400.0,
-          "non_moab_rbe": 3047.0
+          "non_moab_rbe": 3047.0,
+          "pops": 2887
         },
         "53": {
           "rbe": 2248.0,
           "moab_layer_rbe": 600.0,
-          "non_moab_rbe": 1648.0
+          "non_moab_rbe": 1648.0,
+          "pops": 1543
         },
         "54": {
           "rbe": 4872.0,
           "moab_layer_rbe": 400.0,
-          "non_moab_rbe": 4472.0
+          "non_moab_rbe": 4472.0,
+          "pops": 4087
         },
         "55": {
           "rbe": 5296.0,
           "moab_layer_rbe": 200.0,
-          "non_moab_rbe": 5096.0
+          "non_moab_rbe": 5096.0,
+          "pops": 4656
         },
         "56": {
           "rbe": 2496.0,
           "moab_layer_rbe": 200.0,
-          "non_moab_rbe": 2296.0
+          "non_moab_rbe": 2296.0,
+          "pops": 2261
         },
         "57": {
           "rbe": 4344.0,
           "moab_layer_rbe": 800.0,
-          "non_moab_rbe": 3544.0
+          "non_moab_rbe": 3544.0,
+          "pops": 3404
         },
         "58": {
           "rbe": 5780.0,
           "moab_layer_rbe": 1000.0,
-          "non_moab_rbe": 4780.0
+          "non_moab_rbe": 4780.0,
+          "pops": 4280
         },
         "59": {
           "rbe": 4270.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 4270.0
+          "non_moab_rbe": 4270.0,
+          "pops": 4000
         },
         "60": {
           "rbe": 3164.0,
           "moab_layer_rbe": 1500.0,
-          "non_moab_rbe": 1664.0
+          "non_moab_rbe": 1664.0,
+          "pops": 1525
         },
         "61": {
           "rbe": 6530.0,
           "moab_layer_rbe": 1000.0,
-          "non_moab_rbe": 5530.0
+          "non_moab_rbe": 5530.0,
+          "pops": 5355
         },
         "62": {
           "rbe": 8247.0,
           "moab_layer_rbe": 1800.0,
-          "non_moab_rbe": 6447.0
+          "non_moab_rbe": 6447.0,
+          "pops": 6122
         },
         "63": {
           "rbe": 14413.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 14413.0
+          "non_moab_rbe": 14413.0,
+          "pops": 13315
         },
         "64": {
           "rbe": 6264.0,
           "moab_layer_rbe": 2400.0,
-          "non_moab_rbe": 3864.0
+          "non_moab_rbe": 3864.0,
+          "pops": 3429
         },
         "65": {
           "rbe": 18966.0,
           "moab_layer_rbe": 3600.0,
-          "non_moab_rbe": 15366.0
+          "non_moab_rbe": 15366.0,
+          "pops": 14533
         },
         "66": {
           "rbe": 7496.0,
           "moab_layer_rbe": 2800.0,
-          "non_moab_rbe": 4696.0
+          "non_moab_rbe": 4696.0,
+          "pops": 4191
         },
         "67": {
           "rbe": 6410.0,
           "moab_layer_rbe": 1600.0,
-          "non_moab_rbe": 4810.0
+          "non_moab_rbe": 4810.0,
+          "pops": 4283
         },
         "68": {
           "rbe": 5628.0,
           "moab_layer_rbe": 2300.0,
-          "non_moab_rbe": 3328.0
+          "non_moab_rbe": 3328.0,
+          "pops": 3049
         },
         "69": {
           "rbe": 6680.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 6680.0
+          "non_moab_rbe": 6680.0,
+          "pops": 6110
         },
         "70": {
           "rbe": 13184.0,
           "moab_layer_rbe": 800.0,
-          "non_moab_rbe": 12384.0
+          "non_moab_rbe": 12384.0,
+          "pops": 12244
         },
         "71": {
           "rbe": 9280.0,
           "moab_layer_rbe": 2000.0,
-          "non_moab_rbe": 7280.0
+          "non_moab_rbe": 7280.0,
+          "pops": 6660
         },
         "72": {
           "rbe": 10280.0,
           "moab_layer_rbe": 3000.0,
-          "non_moab_rbe": 7280.0
+          "non_moab_rbe": 7280.0,
+          "pops": 6660
         },
         "73": {
           "rbe": 11256.0,
           "moab_layer_rbe": 4600.0,
-          "non_moab_rbe": 6656.0
+          "non_moab_rbe": 6656.0,
+          "pops": 6098
         },
         "74": {
           "rbe": 18054.0,
           "moab_layer_rbe": 1500.0,
-          "non_moab_rbe": 16554.0
+          "non_moab_rbe": 16554.0,
+          "pops": 14350
         },
         "75": {
           "rbe": 25402.0,
           "moab_layer_rbe": 11700.0,
-          "non_moab_rbe": 13702.0
+          "non_moab_rbe": 13702.0,
+          "pops": 12462
         },
         "76": {
           "rbe": 6240.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 6240.0
+          "non_moab_rbe": 6240.0,
+          "pops": 5700
         },
         "77": {
           "rbe": 22596.0,
           "moab_layer_rbe": 9700.0,
-          "non_moab_rbe": 12896.0
+          "non_moab_rbe": 12896.0,
+          "pops": 11816
         },
         "78": {
           "rbe": 26382.0,
           "moab_layer_rbe": 1500.0,
-          "non_moab_rbe": 24882.0
+          "non_moab_rbe": 24882.0,
+          "pops": 23420
         },
         "79": {
           "rbe": 45804.0,
           "moab_layer_rbe": 12000.0,
-          "non_moab_rbe": 33804.0
+          "non_moab_rbe": 33804.0,
+          "pops": 32650
         },
         "80": {
           "rbe": 16656.0,
           "moab_layer_rbe": 10000.0,
-          "non_moab_rbe": 6656.0
+          "non_moab_rbe": 6656.0,
+          "pops": 6101
         },
         "81": {
           "rbe": 44506.0,
           "moab_layer_rbe": 26010.0,
-          "non_moab_rbe": 18496.0
+          "non_moab_rbe": 18496.0,
+          "pops": 2533
         },
         "82": {
           "rbe": 52320.0,
           "moab_layer_rbe": 31200.0,
-          "non_moab_rbe": 21120.0
+          "non_moab_rbe": 21120.0,
+          "pops": 2235
         },
         "83": {
           "rbe": 25080.0,
           "moab_layer_rbe": 6360.0,
-          "non_moab_rbe": 18720.0
+          "non_moab_rbe": 18720.0,
+          "pops": 2190
         },
         "84": {
           "rbe": 51480.0,
           "moab_layer_rbe": 27000.0,
-          "non_moab_rbe": 24480.0
+          "non_moab_rbe": 24480.0,
+          "pops": 3340
         },
         "85": {
           "rbe": 30704.0,
           "moab_layer_rbe": 22000.0,
-          "non_moab_rbe": 8704.0
+          "non_moab_rbe": 8704.0,
+          "pops": 1194
         },
         "86": {
           "rbe": 27040.0,
           "moab_layer_rbe": 16800.0,
-          "non_moab_rbe": 10240.0
+          "non_moab_rbe": 10240.0,
+          "pops": 745
         },
         "87": {
           "rbe": 63008.0,
           "moab_layer_rbe": 45600.0,
-          "non_moab_rbe": 17408.0
+          "non_moab_rbe": 17408.0,
+          "pops": 2388
         },
         "88": {
           "rbe": 63600.0,
           "moab_layer_rbe": 41296.0,
-          "non_moab_rbe": 22304.0
+          "non_moab_rbe": 22304.0,
+          "pops": 3052
         },
         "89": {
           "rbe": 64384.0,
           "moab_layer_rbe": 37760.0,
-          "non_moab_rbe": 26624.0
+          "non_moab_rbe": 26624.0,
+          "pops": 1932
         },
         "90": {
           "rbe": 2756.0,
           "moab_layer_rbe": 1440.0,
-          "non_moab_rbe": 1316.0
+          "non_moab_rbe": 1316.0,
+          "pops": 461
         },
         "91": {
           "rbe": 71160.0,
           "moab_layer_rbe": 36600.0,
-          "non_moab_rbe": 34560.0
+          "non_moab_rbe": 34560.0,
+          "pops": 3880
         },
         "92": {
           "rbe": 117408.0,
           "moab_layer_rbe": 74400.0,
-          "non_moab_rbe": 43008.0
+          "non_moab_rbe": 43008.0,
+          "pops": 4238
         },
         "93": {
           "rbe": 62936.0,
           "moab_layer_rbe": 40824.0,
-          "non_moab_rbe": 22112.0
+          "non_moab_rbe": 22112.0,
+          "pops": 1712
         },
         "94": {
           "rbe": 178112.0,
           "moab_layer_rbe": 124800.0,
-          "non_moab_rbe": 53312.0
+          "non_moab_rbe": 53312.0,
+          "pops": 7307
         },
         "95": {
           "rbe": 80860.0,
           "moab_layer_rbe": 41600.0,
-          "non_moab_rbe": 39260.0
+          "non_moab_rbe": 39260.0,
+          "pops": 7710
         },
         "96": {
           "rbe": 238952.0,
           "moab_layer_rbe": 159720.0,
-          "non_moab_rbe": 79232.0
+          "non_moab_rbe": 79232.0,
+          "pops": 9532
         },
         "97": {
           "rbe": 69984.0,
           "moab_layer_rbe": 53600.0,
-          "non_moab_rbe": 16384.0
+          "non_moab_rbe": 16384.0,
+          "pops": 1194
         },
         "98": {
           "rbe": 327456.0,
           "moab_layer_rbe": 231200.0,
-          "non_moab_rbe": 96256.0
+          "non_moab_rbe": 96256.0,
+          "pops": 9246
         },
         "99": {
           "rbe": 47424.0,
           "moab_layer_rbe": 26496.0,
-          "non_moab_rbe": 20928.0
+          "non_moab_rbe": 20928.0,
+          "pops": 2553
         },
         "100": {
           "rbe": 67200.0,
           "moab_layer_rbe": 57680.0,
-          "non_moab_rbe": 9520.0
+          "non_moab_rbe": 9520.0,
+          "pops": 1306
         }
       }
     },
@@ -521,502 +621,602 @@
         "1": {
           "rbe": 20.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 20.0
+          "non_moab_rbe": 20.0,
+          "pops": 20
         },
         "2": {
           "rbe": 55.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 55.0
+          "non_moab_rbe": 55.0,
+          "pops": 55
         },
         "3": {
           "rbe": 37.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 37.0
+          "non_moab_rbe": 37.0,
+          "pops": 37
         },
         "4": {
           "rbe": 76.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 76.0
+          "non_moab_rbe": 76.0,
+          "pops": 76
         },
         "5": {
           "rbe": 52.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 52.0
+          "non_moab_rbe": 52.0,
+          "pops": 52
         },
         "6": {
           "rbe": 59.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 59.0
+          "non_moab_rbe": 59.0,
+          "pops": 59
         },
         "7": {
           "rbe": 90.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 90.0
+          "non_moab_rbe": 90.0,
+          "pops": 90
         },
         "8": {
           "rbe": 85.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 85.0
+          "non_moab_rbe": 85.0,
+          "pops": 85
         },
         "9": {
           "rbe": 90.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 90.0
+          "non_moab_rbe": 90.0,
+          "pops": 90
         },
         "10": {
           "rbe": 210.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 210.0
+          "non_moab_rbe": 210.0,
+          "pops": 210
         },
         "11": {
           "rbe": 109.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 109.0
+          "non_moab_rbe": 109.0,
+          "pops": 109
         },
         "12": {
           "rbe": 73.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 73.0
+          "non_moab_rbe": 73.0,
+          "pops": 73
         },
         "13": {
           "rbe": 172.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 172.0
+          "non_moab_rbe": 172.0,
+          "pops": 172
         },
         "14": {
           "rbe": 144.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 144.0
+          "non_moab_rbe": 144.0,
+          "pops": 144
         },
         "15": {
           "rbe": 216.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 216.0
+          "non_moab_rbe": 216.0,
+          "pops": 216
         },
         "16": {
           "rbe": 165.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 165.0
+          "non_moab_rbe": 165.0,
+          "pops": 165
         },
         "17": {
           "rbe": 60.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 60.0
+          "non_moab_rbe": 60.0,
+          "pops": 60
         },
         "18": {
           "rbe": 330.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 330.0
+          "non_moab_rbe": 330.0,
+          "pops": 330
         },
         "19": {
           "rbe": 132.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 132.0
+          "non_moab_rbe": 132.0,
+          "pops": 132
         },
         "20": {
           "rbe": 66.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 66.0
+          "non_moab_rbe": 66.0,
+          "pops": 66
         },
         "21": {
           "rbe": 58.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 58.0
+          "non_moab_rbe": 58.0,
+          "pops": 58
         },
         "22": {
           "rbe": 176.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 176.0
+          "non_moab_rbe": 176.0,
+          "pops": 176
         },
         "23": {
           "rbe": 235.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 235.0
+          "non_moab_rbe": 235.0,
+          "pops": 235
         },
         "24": {
           "rbe": 23.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 23.0
+          "non_moab_rbe": 23.0,
+          "pops": 23
         },
         "25": {
           "rbe": 220.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 220.0
+          "non_moab_rbe": 220.0,
+          "pops": 220
         },
         "26": {
           "rbe": 328.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 328.0
+          "non_moab_rbe": 328.0,
+          "pops": 328
         },
         "27": {
           "rbe": 535.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 535.0
+          "non_moab_rbe": 535.0,
+          "pops": 535
         },
         "28": {
           "rbe": 138.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 138.0
+          "non_moab_rbe": 138.0,
+          "pops": 138
         },
         "29": {
           "rbe": 338.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 338.0
+          "non_moab_rbe": 338.0,
+          "pops": 338
         },
         "30": {
           "rbe": 207.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 207.0
+          "non_moab_rbe": 207.0,
+          "pops": 207
         },
         "31": {
           "rbe": 475.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 475.0
+          "non_moab_rbe": 475.0,
+          "pops": 475
         },
         "32": {
           "rbe": 657.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 657.0
+          "non_moab_rbe": 657.0,
+          "pops": 630
         },
         "33": {
           "rbe": 46.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 46.0
+          "non_moab_rbe": 46.0,
+          "pops": 46
         },
         "34": {
           "rbe": 882.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 882.0
+          "non_moab_rbe": 882.0,
+          "pops": 882
         },
         "35": {
           "rbe": 1192.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 1192.0
+          "non_moab_rbe": 1192.0,
+          "pops": 1165
         },
         "36": {
           "rbe": 638.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 638.0
+          "non_moab_rbe": 638.0,
+          "pops": 620
         },
         "37": {
           "rbe": 1271.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 1271.0
+          "non_moab_rbe": 1271.0,
+          "pops": 1271
         },
         "38": {
           "rbe": 1404.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 1404.0
+          "non_moab_rbe": 1404.0,
+          "pops": 1395
         },
         "39": {
           "rbe": 1369.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 1369.0
+          "non_moab_rbe": 1369.0,
+          "pops": 1369
         },
         "40": {
           "rbe": 856.0,
           "moab_layer_rbe": 400.0,
-          "non_moab_rbe": 456.0
+          "non_moab_rbe": 456.0,
+          "pops": 381
         },
         "41": {
           "rbe": 2270.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 2270.0
+          "non_moab_rbe": 2270.0,
+          "pops": 2270
         },
         "42": {
           "rbe": 517.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 517.0
+          "non_moab_rbe": 517.0,
+          "pops": 517
         },
         "43": {
           "rbe": 1702.0,
           "moab_layer_rbe": 400.0,
-          "non_moab_rbe": 1302.0
+          "non_moab_rbe": 1302.0,
+          "pops": 1232
         },
         "44": {
           "rbe": 1180.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 1180.0
+          "non_moab_rbe": 1180.0,
+          "pops": 1150
         },
         "45": {
           "rbe": 1854.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 1854.0
+          "non_moab_rbe": 1854.0,
+          "pops": 1752
         },
         "46": {
           "rbe": 912.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 912.0
+          "non_moab_rbe": 912.0,
+          "pops": 760
         },
         "47": {
           "rbe": 2198.0,
           "moab_layer_rbe": 600.0,
-          "non_moab_rbe": 1598.0
+          "non_moab_rbe": 1598.0,
+          "pops": 1493
         },
         "48": {
           "rbe": 1942.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 1942.0
+          "non_moab_rbe": 1942.0,
+          "pops": 1840
         },
         "49": {
           "rbe": 3826.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 3826.0
+          "non_moab_rbe": 3826.0,
+          "pops": 3700
         },
         "50": {
           "rbe": 4384.0,
           "moab_layer_rbe": 1600.0,
-          "non_moab_rbe": 2784.0
+          "non_moab_rbe": 2784.0,
+          "pops": 2470
         },
         "51": {
           "rbe": 3422.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 3422.0
+          "non_moab_rbe": 3422.0,
+          "pops": 2890
         },
         "52": {
           "rbe": 4207.0,
           "moab_layer_rbe": 600.0,
-          "non_moab_rbe": 3607.0
+          "non_moab_rbe": 3607.0,
+          "pops": 3357
         },
         "53": {
           "rbe": 3168.0,
           "moab_layer_rbe": 1200.0,
-          "non_moab_rbe": 1968.0
+          "non_moab_rbe": 1968.0,
+          "pops": 1743
         },
         "54": {
           "rbe": 4165.0,
           "moab_layer_rbe": 1700.0,
-          "non_moab_rbe": 2465.0
+          "non_moab_rbe": 2465.0,
+          "pops": 2291
         },
         "55": {
           "rbe": 5536.0,
           "moab_layer_rbe": 400.0,
-          "non_moab_rbe": 5136.0
+          "non_moab_rbe": 5136.0,
+          "pops": 4656
         },
         "56": {
           "rbe": 3520.0,
           "moab_layer_rbe": 1000.0,
-          "non_moab_rbe": 2520.0
+          "non_moab_rbe": 2520.0,
+          "pops": 2345
         },
         "57": {
           "rbe": 7476.0,
           "moab_layer_rbe": 2300.0,
-          "non_moab_rbe": 5176.0
+          "non_moab_rbe": 5176.0,
+          "pops": 4662
         },
         "58": {
           "rbe": 8860.0,
           "moab_layer_rbe": 2000.0,
-          "non_moab_rbe": 6860.0
+          "non_moab_rbe": 6860.0,
+          "pops": 6185
         },
         "59": {
           "rbe": 4605.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 4605.0
+          "non_moab_rbe": 4605.0,
+          "pops": 4225
         },
         "60": {
           "rbe": 4824.0,
           "moab_layer_rbe": 3000.0,
-          "non_moab_rbe": 1824.0
+          "non_moab_rbe": 1824.0,
+          "pops": 1525
         },
         "61": {
           "rbe": 10780.0,
           "moab_layer_rbe": 3000.0,
-          "non_moab_rbe": 7780.0
+          "non_moab_rbe": 7780.0,
+          "pops": 7210
         },
         "62": {
           "rbe": 13748.0,
           "moab_layer_rbe": 5000.0,
-          "non_moab_rbe": 8748.0
+          "non_moab_rbe": 8748.0,
+          "pops": 8050
         },
         "63": {
           "rbe": 14820.0,
           "moab_layer_rbe": 1000.0,
-          "non_moab_rbe": 13820.0
+          "non_moab_rbe": 13820.0,
+          "pops": 12355
         },
         "64": {
           "rbe": 11464.0,
           "moab_layer_rbe": 5400.0,
-          "non_moab_rbe": 6064.0
+          "non_moab_rbe": 6064.0,
+          "pops": 5336
         },
         "65": {
           "rbe": 21050.0,
           "moab_layer_rbe": 5700.0,
-          "non_moab_rbe": 15350.0
+          "non_moab_rbe": 15350.0,
+          "pops": 13758
         },
         "66": {
           "rbe": 13188.0,
           "moab_layer_rbe": 5700.0,
-          "non_moab_rbe": 7488.0
+          "non_moab_rbe": 7488.0,
+          "pops": 6861
         },
         "67": {
           "rbe": 9400.0,
           "moab_layer_rbe": 2800.0,
-          "non_moab_rbe": 6600.0
+          "non_moab_rbe": 6600.0,
+          "pops": 5710
         },
         "68": {
           "rbe": 7288.0,
           "moab_layer_rbe": 3800.0,
-          "non_moab_rbe": 3488.0
+          "non_moab_rbe": 3488.0,
+          "pops": 3049
         },
         "69": {
           "rbe": 6080.0,
           "moab_layer_rbe": 0.0,
-          "non_moab_rbe": 6080.0
+          "non_moab_rbe": 6080.0,
+          "pops": 5630
         },
         "70": {
           "rbe": 14536.0,
           "moab_layer_rbe": 2400.0,
-          "non_moab_rbe": 12136.0
+          "non_moab_rbe": 12136.0,
+          "pops": 11686
         },
         "71": {
           "rbe": 11980.0,
           "moab_layer_rbe": 4000.0,
-          "non_moab_rbe": 7980.0
+          "non_moab_rbe": 7980.0,
+          "pops": 6660
         },
         "72": {
           "rbe": 12320.0,
           "moab_layer_rbe": 4500.0,
-          "non_moab_rbe": 7820.0
+          "non_moab_rbe": 7820.0,
+          "pops": 6660
         },
         "73": {
           "rbe": 16496.0,
           "moab_layer_rbe": 9200.0,
-          "non_moab_rbe": 7296.0
+          "non_moab_rbe": 7296.0,
+          "pops": 6098
         },
         "74": {
           "rbe": 8774.0,
           "moab_layer_rbe": 3000.0,
-          "non_moab_rbe": 5774.0
+          "non_moab_rbe": 5774.0,
+          "pops": 5000
         },
         "75": {
           "rbe": 33570.0,
           "moab_layer_rbe": 16600.0,
-          "non_moab_rbe": 16970.0
+          "non_moab_rbe": 16970.0,
+          "pops": 15196
         },
         "76": {
           "rbe": 31640.0,
           "moab_layer_rbe": 15000.0,
-          "non_moab_rbe": 16640.0
+          "non_moab_rbe": 16640.0,
+          "pops": 15250
         },
         "77": {
           "rbe": 33536.0,
           "moab_layer_rbe": 19400.0,
-          "non_moab_rbe": 14136.0
+          "non_moab_rbe": 14136.0,
+          "pops": 11816
         },
         "78": {
           "rbe": 23482.0,
           "moab_layer_rbe": 3000.0,
-          "non_moab_rbe": 20482.0
+          "non_moab_rbe": 20482.0,
+          "pops": 18395
         },
         "79": {
           "rbe": 59452.0,
           "moab_layer_rbe": 22000.0,
-          "non_moab_rbe": 37452.0
+          "non_moab_rbe": 37452.0,
+          "pops": 35701
         },
         "80": {
           "rbe": 33312.0,
           "moab_layer_rbe": 20000.0,
-          "non_moab_rbe": 13312.0
+          "non_moab_rbe": 13312.0,
+          "pops": 12202
         },
         "81": {
           "rbe": 57670.0,
           "moab_layer_rbe": 31110.0,
-          "non_moab_rbe": 26560.0
+          "non_moab_rbe": 26560.0,
+          "pops": 2975
         },
         "82": {
           "rbe": 95816.0,
           "moab_layer_rbe": 58760.0,
-          "non_moab_rbe": 37056.0
+          "non_moab_rbe": 37056.0,
+          "pops": 4024
         },
         "83": {
           "rbe": 29280.0,
           "moab_layer_rbe": 8480.0,
-          "non_moab_rbe": 20800.0
+          "non_moab_rbe": 20800.0,
+          "pops": 1820
         },
         "84": {
           "rbe": 103720.0,
           "moab_layer_rbe": 59400.0,
-          "non_moab_rbe": 44320.0
+          "non_moab_rbe": 44320.0,
+          "pops": 4085
         },
         "85": {
           "rbe": 46056.0,
           "moab_layer_rbe": 33000.0,
-          "non_moab_rbe": 13056.0
+          "non_moab_rbe": 13056.0,
+          "pops": 1791
         },
         "86": {
           "rbe": 43264.0,
           "moab_layer_rbe": 26880.0,
-          "non_moab_rbe": 16384.0
+          "non_moab_rbe": 16384.0,
+          "pops": 1192
         },
         "87": {
           "rbe": 78760.0,
           "moab_layer_rbe": 57000.0,
-          "non_moab_rbe": 21760.0
+          "non_moab_rbe": 21760.0,
+          "pops": 2985
         },
         "88": {
           "rbe": 50784.0,
           "moab_layer_rbe": 29232.0,
-          "non_moab_rbe": 21552.0
+          "non_moab_rbe": 21552.0,
+          "pops": 2454
         },
         "89": {
           "rbe": 81816.0,
           "moab_layer_rbe": 49560.0,
-          "non_moab_rbe": 32256.0
+          "non_moab_rbe": 32256.0,
+          "pops": 2343
         },
         "90": {
           "rbe": 9408.0,
           "moab_layer_rbe": 1920.0,
-          "non_moab_rbe": 7488.0
+          "non_moab_rbe": 7488.0,
+          "pops": 598
         },
         "91": {
           "rbe": 98420.0,
           "moab_layer_rbe": 54900.0,
-          "non_moab_rbe": 43520.0
+          "non_moab_rbe": 43520.0,
+          "pops": 3135
         },
         "92": {
           "rbe": 120480.0,
           "moab_layer_rbe": 76384.0,
-          "non_moab_rbe": 44096.0
+          "non_moab_rbe": 44096.0,
+          "pops": 4386
         },
         "93": {
           "rbe": 109716.0,
           "moab_layer_rbe": 71316.0,
-          "non_moab_rbe": 38400.0
+          "non_moab_rbe": 38400.0,
+          "pops": 2792
         },
         "94": {
           "rbe": 212416.0,
           "moab_layer_rbe": 150400.0,
-          "non_moab_rbe": 62016.0
+          "non_moab_rbe": 62016.0,
+          "pops": 8501
         },
         "95": {
           "rbe": 57720.0,
           "moab_layer_rbe": 31200.0,
-          "non_moab_rbe": 26520.0
+          "non_moab_rbe": 26520.0,
+          "pops": 5220
         },
         "96": {
           "rbe": 342032.0,
           "moab_layer_rbe": 240240.0,
-          "non_moab_rbe": 101792.0
+          "non_moab_rbe": 101792.0,
+          "pops": 10657
         },
         "97": {
           "rbe": 82656.0,
           "moab_layer_rbe": 62176.0,
-          "non_moab_rbe": 20480.0
+          "non_moab_rbe": 20480.0,
+          "pops": 1490
         },
         "98": {
           "rbe": 320032.0,
           "moab_layer_rbe": 231200.0,
-          "non_moab_rbe": 88832.0
+          "non_moab_rbe": 88832.0,
+          "pops": 9547
         },
         "99": {
           "rbe": 97360.0,
           "moab_layer_rbe": 75072.0,
-          "non_moab_rbe": 22288.0
+          "non_moab_rbe": 22288.0,
+          "pops": 2749
         },
         "100": {
           "rbe": 133280.0,
           "moab_layer_rbe": 115360.0,
-          "non_moab_rbe": 17920.0
+          "non_moab_rbe": 17920.0,
+          "pops": 1306
         }
       }
     }
@@ -1029,6 +1229,8 @@
     "standard_99": 47424.0,
     "standard_100": 67200.0,
     "alternate_99": 97360.0,
-    "alternate_100": 133280.0
+    "alternate_100": 133280.0,
+    "standard_1_pops": 20,
+    "standard_100_pops": 1306
   }
 }

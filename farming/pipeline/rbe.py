@@ -62,13 +62,15 @@ def total_rbe(
 ) -> dict:
     """Return RBE details for one mode.
 
-    Returns a dict with `rbe` (float or None), `round_set`, `notes`, and
-    whether a MOAB-health mode modifier or the Easy round-40 adjustment was
-    applied. `rbe` is None for Apopalypse, whose waves are randomized.
+    Returns a dict with `rbe` and `pops` (float/int or None), `round_set`,
+    `notes`, and whether a MOAB-health mode modifier or the Easy round-40
+    adjustment was applied. Both are None for Apopalypse, whose waves are
+    randomized.
     """
     if mode_id in RANDOM_ROUND_MODES:
         return {
             "rbe": None,
+            "pops": None,
             "round_set": None,
             "notes": (
                 "Apopalypse uses randomized seeded waves; no deterministic "
@@ -90,6 +92,8 @@ def total_rbe(
 
     moab_multiplier = MOAB_HEALTH_MULTIPLIERS.get(mode_id)
     total = 0.0
+    pops = 0
+    pops_available = True
     for round_number in range(start_round, end_round + 1):
         key = str(round_number)
         if key not in rounds:
@@ -99,6 +103,10 @@ def total_rbe(
             total += entry["rbe"]
         else:
             total += entry["non_moab_rbe"] + entry["moab_layer_rbe"] * moab_multiplier
+        if "pops" in entry:
+            pops += int(entry["pops"])
+        else:
+            pops_available = False
 
     easy_round_40_applied = False
     if easy_difficulty and start_round <= 40 <= end_round and set_name == "standard":
@@ -110,9 +118,12 @@ def total_rbe(
         notes.append(f"MOAB-class health x{moab_multiplier:g} for this mode")
     if easy_round_40_applied:
         notes.append("Easy round 40 MOAB health is 2/3 (-67 RBE)")
+    if not pops_available:
+        notes.append("pop counts missing from the RBE data file")
 
     return {
         "rbe": round(total, 4),
+        "pops": pops if pops_available else None,
         "round_set": set_name,
         "notes": "; ".join(notes),
         "moab_multiplier_applied": moab_multiplier,
