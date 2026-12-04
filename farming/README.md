@@ -42,6 +42,9 @@ python farming/build_rankings.py --sort xp
 python farming/build_rankings.py --sort rbe
 python farming/build_rankings.py --sort pops
 
+# Use speedrun WR x personal factor for core modes without a measured time
+python farming/build_rankings.py --speedrun-factor 1.5
+
 # Tests
 python -m unittest discover -s farming/tests -v
 ```
@@ -271,6 +274,37 @@ versions are accepted only for estimates, never as "measured" for v50.0.
 attempts/wins to 1. The pipeline preserves what is in the file, so
 `runtime_samples` is usually 1 even if the original recording had several runs.
 
+### Speedrun reference (optional)
+
+`farming/data/speedrun_reference.json` holds per-map **world-record** times for
+Easy, Medium, Hard, Impoppable and CHIMPS (single player), fetched from
+[speedrun.com/btd6](https://www.speedrun.com/btd6) by
+`farming/tools/fetch_speedrun_reference.py`.
+
+They are reference columns only by default:
+`speedrun_wr_seconds`, `speedrun_wr_runs`, `speedrun_wr_date`, `speedrun_wr_url`.
+WR times are floors, not typical runs, so they never replace a measured time.
+
+To use them as estimates for the five core modes (only when no measured time
+matches), pass a personal factor:
+
+```bash
+python farming/build_rankings.py --speedrun-factor 1.5
+```
+
+`runtime = WR x factor`. Start with your own ratio: time one map you know and
+divide by its WR. The factor is recorded in `speedrun_factor`, the method becomes
+`speedrun_reference`, and side modes (ABR, Half Cash, Double HP, ...) keep the
+normal estimate because speedrun has no boards for them.
+
+Refresh the snapshot (about 4 minutes, 405 API calls):
+
+```bash
+python farming/tools/fetch_speedrun_reference.py \
+  --maps AutoBTD6-data/maps.json \
+  --out farming/data/speedrun_reference.json
+```
+
 ## Personal medal progress
 
 Edit `farming/my_progress.json`:
@@ -314,6 +348,8 @@ ones:
 | `benchmark_runtime_seconds`, `runtime_*` | Measured runtime and its source metadata (blank if none) |
 | `runtime_used_seconds`, `runtime_is_estimated` | Runtime the rates use, and whether it is an estimate |
 | `runtime_estimate_*` | Estimation method, sample count, versions and detail |
+| `speedrun_wr_seconds`, `speedrun_wr_runs`, `speedrun_wr_date`, `speedrun_wr_url` | Speedrun.com reference per map/mode |
+| `speedrun_factor` | Factor used when WR is the runtime source |
 | `first_time_mm_per_hour`, `repeat_mm_per_hour` | Calculated whenever a measured or estimated runtime exists |
 | `first_time_mm_per_hour_effective` | Personalized first-time rate |
 | `current_mm_per_hour` | Best rate now: first-time if the medal is available, else repeat |
@@ -339,6 +375,7 @@ Quality flags include `runtime_unavailable`, `runtime_estimated`,
 - pop counts, and pops unchanged by Double HP MOABs
 - progress true/false/unknown and filtering
 - exact runtime selection, no cross-version averaging, and estimation fallbacks
+- speedrun reference loading and the optional WR x factor path
 - 1,134-row dataset shape, required columns, estimated rates, null RBE/pops
 - the 2,268-row long file and its first-time/repeat rows
 - ranking order and tie-breaking
@@ -387,6 +424,9 @@ default in `build_rankings.py`.
   2560x1440. The rest use estimates from related runs, so a high estimate may be
   optimistic (restrictions and map routes are not modeled). Check
   `runtime_is_estimated` and `runtime_estimate_method`.
+- **Speedrun reference:** WR times cover only five core modes and are floors, not
+  typical runs; some leaderboards have 1-3 entries and old dates. Use a personal
+  factor and prefer your own recorded times.
 - **Calculated vs measured:** runtimes are measured or estimated; MM, XP, RBE
   and pops are calculated. The CSV marks the basis of each.
 - **RBE and pops are composition-based:** they assume all bloons are popped and

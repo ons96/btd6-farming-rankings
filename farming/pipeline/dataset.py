@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from . import benchmarks, progress as progress_mod, rewards, rbe, xp
+from . import benchmarks, progress as progress_mod, rewards, rbe, speedrun, xp
 from .config import (
     DATA_DIR,
     REWARD_SOURCE,
@@ -49,6 +49,11 @@ CSV_COLUMNS = [
     "runtime_estimate_samples",
     "runtime_estimate_versions",
     "runtime_estimate_detail",
+    "speedrun_wr_seconds",
+    "speedrun_wr_runs",
+    "speedrun_wr_date",
+    "speedrun_wr_url",
+    "speedrun_factor",
     "first_time_mm_per_hour",
     "first_time_mm_per_hour_effective",
     "repeat_mm_per_hour",
@@ -86,6 +91,8 @@ def build_rows(
     benchmark_version: str | None = None,
     resolution: str = "2560x1440",
     rbe_data_path: str | Path = DATA_DIR / "rbe_rounds_v50.json",
+    speedrun_factor: float | None = None,
+    speedrun_data_path: str | Path = speedrun.DEFAULT_SPEEDRUN_PATH,
 ) -> tuple[list[dict], dict]:
     """Return (rows, metadata).
 
@@ -99,6 +106,10 @@ def build_rows(
     stats = benchmarks.load_stats(repo_root / "playthrough_stats.json")
     samples = benchmarks.iter_samples(stats)
     rbe_meta = rbe.rbe_source(rbe_data_path)
+    try:
+        speedrun_meta = speedrun.source(speedrun_data_path)
+    except speedrun.SpeedrunDataError:
+        speedrun_meta = None
 
     version_filter = None if benchmark_version in (None, "", "any") else benchmark_version
     rows: list[dict] = []
@@ -139,6 +150,11 @@ def build_rows(
                 resolution,
                 samples=samples,
             )
+            speedrun_ref = (
+                speedrun.reference(map_id, mode_id, speedrun_data_path)
+                if speedrun_meta
+                else None
+            )
 
             flags: list[str] = []
             notes: list[str] = []
@@ -154,10 +170,26 @@ def build_rows(
                 notes.append(eligibility_source)
 
             estimate = None
+            speedrun_used = False
             if benchmark is None:
-                estimate = benchmarks.estimate_runtime(
-                    samples, map_id, mode_id, resolution
-                )
+                if speedrun_factor and speedrun_ref:
+                    estimate = {
+                        "runtime_seconds": round(
+                            speedrun_ref["seconds"] * speedrun_factor, 3
+                        ),
+                        "method": "speedrun_reference",
+                        "samples": 1,
+                        "versions": None,
+                        "detail": (
+                            f"WR {speedrun_ref['seconds']:.1f}s x "
+                            f"{speedrun_factor:g} ({speedrun_ref['runs']} runs)"
+                        ),
+                    }
+                    speedrun_used = True
+                else:
+                    estimate = benchmarks.estimate_runtime(
+                        samples, map_id, mode_id, resolution
+                    )
 
             runtime_hours = None
             runtime_seconds = None
@@ -203,10 +235,17 @@ def build_rows(
                 runtime_seconds = estimate["runtime_seconds"]
                 runtime_hours = runtime_seconds / 3600.0
                 flags.append("runtime_estimated")
-                notes.append(
-                    f"runtime estimated: {estimate['method']} "
-                    f"({estimate['detail']}; versions {estimate['versions']})"
-                )
+                if speedrun_used:
+                    flags.append("runtime_speedrun_reference")
+                    notes.append(
+                        f"runtime estimated from speedrun WR "
+                        f"{speedrun_ref['seconds']:.1f}s x {speedrun_factor:g}"
+                    )
+                else:
+                    notes.append(
+                        f"runtime estimated: {estimate['method']} "
+                        f"({estimate['detail']}; versions {estimate['versions']})"
+                    )
             else:
                 flags.append("runtime_unavailable")
                 version_text = version_filter or "any version"
@@ -315,6 +354,21 @@ def build_rows(
                 "runtime_estimate_detail": (
                     None if estimate is None else estimate["detail"]
                 ),
+                "speedrun_wr_seconds": (
+                    None if speedrun_ref is None else speedrun_ref["seconds"]
+                ),
+                "speedrun_wr_runs": (
+                    None if speedrun_ref is None else speedrun_ref["runs"]
+                ),
+                "speedrun_wr_date": (
+                    None if speedrun_ref is None else speedrun_ref["wr_date"]
+                ),
+                "speedrun_wr_url": (
+                    None if speedrun_ref is None else speedrun_ref["url"]
+                ),
+                "speedrun_factor": (
+                    speedrun_factor if speedrun_used else None
+                ),
                 "first_time_mm_per_hour": (
                     None if runtime_hours is None else round(first_mm / runtime_hours, 2)
                 ),
@@ -372,6 +426,11 @@ def build_rows(
         "mo_monkey_money_multiplier": mo_monkey_money_multiplier,
         "reward_source": REWARD_SOURCE,
         "rbe": rbe_meta,
+        "speedrun": speedrun_meta,
+        "speedrun_factor": speedrun_factor,
+        "with_speedrun_reference": sum(
+            1 for row in rows if row["speedrun_wr_seconds"] is not None
+        ),
         "with_runtime": sum(1 for row in rows if row["benchmark_runtime_seconds"] is not None),
         "with_estimate": sum(1 for row in rows if row["runtime_is_estimated"]),
         "with_rates": sum(1 for row in rows if row["runtime_used_seconds"] is not None),

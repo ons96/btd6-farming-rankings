@@ -222,6 +222,12 @@ def _table(rows: list[dict], columns: list[tuple[str, str, int]], limit: int) ->
 def _benchmark_label(row: dict) -> str:
     if row.get("runtime_is_estimated"):
         method = row.get("runtime_estimate_method") or "estimate"
+        if method == "speedrun_reference":
+            factor = row.get("speedrun_factor")
+            runs = row.get("speedrun_wr_runs")
+            factor_text = f" x{factor:g}" if factor is not None else ""
+            runs_text = f", {runs} runs" if runs else ""
+            return f"est. speedrun WR{factor_text}{runs_text}"
         label = ESTIMATE_METHOD_LABELS.get(method, method)
         samples = row.get("runtime_estimate_samples")
         versions = row.get("runtime_estimate_versions")
@@ -293,6 +299,11 @@ def write_summary(
     sort_key = metadata.get("sort", "mm")
     if sort_key in SORT_LABELS:
         lines.append(f"- CSV order: **{SORT_LABELS[sort_key]}**.")
+    if metadata.get("speedrun_factor"):
+        lines.append(
+            f"- Speedrun reference: **WR x {metadata['speedrun_factor']:g}** for core "
+            "modes without a measured run."
+        )
     lines.append("")
     lines.append("## Coverage")
     lines.append("")
@@ -305,6 +316,10 @@ def write_summary(
     lines.append(f"- Combinations with rates: **{metadata.get('with_rates', 0)}**")
     lines.append(f"- Combinations with calculated RBE: **{metadata['with_rbe']}**")
     lines.append(f"- Combinations with calculated pops: **{metadata.get('with_pops', 0)}**")
+    lines.append(
+        f"- Combinations with a speedrun reference: "
+        f"**{metadata.get('with_speedrun_reference', 0)}**"
+    )
     lines.append(f"- First-time eligible (true or unknown): **{metadata['first_time_eligible']}**")
     lines.append(f"- First-time confirmed eligible: **{metadata['first_time_confirmed']}**")
     lines.append("")
@@ -516,6 +531,12 @@ def write_summary(
         "on other maps, the same map in another mode, or the base difficulty. "
         "`runtime_is_estimated` and `runtime_estimate_method` mark them."
     )
+    if metadata.get("speedrun"):
+        lines.append(
+            "- **Speedrun reference:** speedrun.com per-map world records for Easy, "
+            "Medium, Hard, Impoppable and CHIMPS (single player). These are floors, not "
+            "typical times; `--speedrun-factor` turns them into an estimate."
+        )
     if metadata["rbe"]["rbe_game_version"] != metadata["repo_version"]:
         lines.append(
             f"- **Version warning:** RBE data is v{metadata['rbe']['rbe_game_version']} but the "

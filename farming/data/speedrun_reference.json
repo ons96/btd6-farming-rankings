@@ -1,0 +1,2599 @@
+{
+  "schema_version": 1,
+  "source": {
+    "site": "speedrun.com",
+    "game": "nd2er3ed",
+    "game_url": "https://www.speedrun.com/btd6",
+    "categories": {
+      "easy": "9kvyy7ok",
+      "medium": "rkljjvrd",
+      "hard": "ndx11752",
+      "impoppable": "jdre305k",
+      "chimps": "zdnox0x2"
+    },
+    "variable": "single player, 192x250q",
+    "note": "Per-map world-record times for the five core modes. Reference only; do not treat a WR as a typical completion time."
+  },
+  "maps": {
+    "monkey_meadow": {
+      "easy": {
+        "seconds": 278.461,
+        "runs": 462,
+        "wr_date": "2026-09-08",
+        "url": "https://www.speedrun.com/btd6/level/592qxq39?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "medium": {
+        "seconds": 463.622,
+        "runs": 63,
+        "wr_date": "2023-07-19",
+        "url": "https://www.speedrun.com/btd6/level/592qxq39?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "hard": {
+        "seconds": 686.777,
+        "runs": 34,
+        "wr_date": "2024-08-18",
+        "url": "https://www.speedrun.com/btd6/level/592qxq39?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "impoppable": {
+        "seconds": 827.1,
+        "runs": 11,
+        "wr_date": "2024-08-13",
+        "url": "https://www.speedrun.com/btd6/level/592qxq39?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "chimps": {
+        "seconds": 868.922,
+        "runs": 13,
+        "wr_date": "2024-01-10",
+        "url": "https://www.speedrun.com/btd6/level/592qxq39?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      }
+    },
+    "in_the_loop": {
+      "easy": {
+        "seconds": 278.205,
+        "runs": 42,
+        "wr_date": "2024-01-02",
+        "url": "https://www.speedrun.com/btd6/level/xd0qzq49?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "medium": {
+        "seconds": 462.65,
+        "runs": 17,
+        "wr_date": "2023-06-13",
+        "url": "https://www.speedrun.com/btd6/level/xd0qzq49?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "hard": {
+        "seconds": 686.727,
+        "runs": 15,
+        "wr_date": "2023-06-09",
+        "url": "https://www.speedrun.com/btd6/level/xd0qzq49?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "impoppable": {
+        "seconds": 836.933,
+        "runs": 6,
+        "wr_date": "2022-07-25",
+        "url": "https://www.speedrun.com/btd6/level/xd0qzq49?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "chimps": {
+        "seconds": 868.572,
+        "runs": 4,
+        "wr_date": "2024-06-03",
+        "url": "https://www.speedrun.com/btd6/level/xd0qzq49?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      }
+    },
+    "middle_of_the_road": {
+      "easy": {
+        "seconds": 278.205,
+        "runs": 22,
+        "wr_date": "2024-01-10",
+        "url": "https://www.speedrun.com/btd6/level/xd086v09?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "medium": {
+        "seconds": 462.85,
+        "runs": 11,
+        "wr_date": "2026-06-16",
+        "url": "https://www.speedrun.com/btd6/level/xd086v09?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "hard": {
+        "seconds": 685.983,
+        "runs": 8,
+        "wr_date": "2026-06-14",
+        "url": "https://www.speedrun.com/btd6/level/xd086v09?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "impoppable": {
+        "seconds": 825.861,
+        "runs": 6,
+        "wr_date": "2023-07-20",
+        "url": "https://www.speedrun.com/btd6/level/xd086v09?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "chimps": {
+        "seconds": 869.783,
+        "runs": 7,
+        "wr_date": "2024-10-20",
+        "url": "https://www.speedrun.com/btd6/level/xd086v09?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      }
+    },
+    "spa_pits": {
+      "easy": {
+        "seconds": 281.744,
+        "runs": 7,
+        "wr_date": "2025-06-21",
+        "url": "https://www.speedrun.com/btd6/level/9x17z0pd?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "medium": {
+        "seconds": 476.7,
+        "runs": 4,
+        "wr_date": "2025-07-23",
+        "url": "https://www.speedrun.com/btd6/level/9x17z0pd?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "hard": {
+        "seconds": 700.911,
+        "runs": 3,
+        "wr_date": "2025-07-23",
+        "url": "https://www.speedrun.com/btd6/level/9x17z0pd?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "impoppable": {
+        "seconds": 842.144,
+        "runs": 3,
+        "wr_date": "2025-06-26",
+        "url": "https://www.speedrun.com/btd6/level/9x17z0pd?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "chimps": {
+        "seconds": 867.7,
+        "runs": 4,
+        "wr_date": "2025-12-08",
+        "url": "https://www.speedrun.com/btd6/level/9x17z0pd?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      }
+    },
+    "tinkerton": {
+      "easy": {
+        "seconds": 278.494,
+        "runs": 14,
+        "wr_date": "2024-08-10",
+        "url": "https://www.speedrun.com/btd6/level/9m55x50d?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "medium": {
+        "seconds": 462.594,
+        "runs": 9,
+        "wr_date": "2025-06-26",
+        "url": "https://www.speedrun.com/btd6/level/9m55x50d?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "hard": {
+        "seconds": 689.388,
+        "runs": 4,
+        "wr_date": "2025-07-11",
+        "url": "https://www.speedrun.com/btd6/level/9m55x50d?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "impoppable": {
+        "seconds": 827.311,
+        "runs": 1,
+        "wr_date": "2024-06-29",
+        "url": "https://www.speedrun.com/btd6/level/9m55x50d?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "chimps": {
+        "seconds": 854.138,
+        "runs": 4,
+        "wr_date": "2025-11-13",
+        "url": "https://www.speedrun.com/btd6/level/9m55x50d?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      }
+    },
+    "tree_stump": {
+      "easy": {
+        "seconds": 278.205,
+        "runs": 77,
+        "wr_date": "2024-01-04",
+        "url": "https://www.speedrun.com/btd6/level/29v7o7l9?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "medium": {
+        "seconds": 462.972,
+        "runs": 22,
+        "wr_date": "2025-07-23",
+        "url": "https://www.speedrun.com/btd6/level/29v7o7l9?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "hard": {
+        "seconds": 687.555,
+        "runs": 11,
+        "wr_date": "2023-07-27",
+        "url": "https://www.speedrun.com/btd6/level/29v7o7l9?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "impoppable": {
+        "seconds": 828.222,
+        "runs": 9,
+        "wr_date": "2023-07-21",
+        "url": "https://www.speedrun.com/btd6/level/29v7o7l9?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "chimps": {
+        "seconds": 865.316,
+        "runs": 6,
+        "wr_date": "2024-01-07",
+        "url": "https://www.speedrun.com/btd6/level/29v7o7l9?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      }
+    },
+    "town_center": {
+      "easy": {
+        "seconds": 278.205,
+        "runs": 48,
+        "wr_date": "2024-01-16",
+        "url": "https://www.speedrun.com/btd6/level/xd42q2rw?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "medium": {
+        "seconds": 462.183,
+        "runs": 19,
+        "wr_date": "2023-07-26",
+        "url": "https://www.speedrun.com/btd6/level/xd42q2rw?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "hard": {
+        "seconds": 685.727,
+        "runs": 11,
+        "wr_date": "2023-06-13",
+        "url": "https://www.speedrun.com/btd6/level/xd42q2rw?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "impoppable": {
+        "seconds": 825.572,
+        "runs": 6,
+        "wr_date": "2023-07-21",
+        "url": "https://www.speedrun.com/btd6/level/xd42q2rw?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "chimps": {
+        "seconds": 864.222,
+        "runs": 5,
+        "wr_date": "2023-07-09",
+        "url": "https://www.speedrun.com/btd6/level/xd42q2rw?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      }
+    },
+    "one_two_tree": {
+      "easy": {
+        "seconds": 278.605,
+        "runs": 16,
+        "wr_date": "2024-01-17",
+        "url": "https://www.speedrun.com/btd6/level/yweerorw?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "medium": {
+        "seconds": 463.95,
+        "runs": 14,
+        "wr_date": "2026-02-15",
+        "url": "https://www.speedrun.com/btd6/level/yweerorw?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "hard": {
+        "seconds": 690.577,
+        "runs": 11,
+        "wr_date": "2023-06-30",
+        "url": "https://www.speedrun.com/btd6/level/yweerorw?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "impoppable": {
+        "seconds": 839.261,
+        "runs": 5,
+        "wr_date": "2023-07-19",
+        "url": "https://www.speedrun.com/btd6/level/yweerorw?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "chimps": {
+        "seconds": 890.15,
+        "runs": 6,
+        "wr_date": "2024-06-10",
+        "url": "https://www.speedrun.com/btd6/level/yweerorw?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      }
+    },
+    "scrapyard": {
+      "easy": {
+        "seconds": 278.205,
+        "runs": 26,
+        "wr_date": "2024-01-17",
+        "url": "https://www.speedrun.com/btd6/level/5d7r7le9?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "medium": {
+        "seconds": 463.466,
+        "runs": 11,
+        "wr_date": "2025-06-26",
+        "url": "https://www.speedrun.com/btd6/level/5d7r7le9?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "hard": {
+        "seconds": 689.25,
+        "runs": 6,
+        "wr_date": "2023-07-07",
+        "url": "https://www.speedrun.com/btd6/level/5d7r7le9?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "impoppable": {
+        "seconds": 834.094,
+        "runs": 5,
+        "wr_date": "2023-05-30",
+        "url": "https://www.speedrun.com/btd6/level/5d7r7le9?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "chimps": {
+        "seconds": 874.916,
+        "runs": 6,
+        "wr_date": "2023-07-09",
+        "url": "https://www.speedrun.com/btd6/level/5d7r7le9?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      }
+    },
+    "the_cabin": {
+      "easy": {
+        "seconds": 278.205,
+        "runs": 21,
+        "wr_date": "2024-01-18",
+        "url": "https://www.speedrun.com/btd6/level/n93xv829?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "medium": {
+        "seconds": 463.194,
+        "runs": 11,
+        "wr_date": "2025-07-24",
+        "url": "https://www.speedrun.com/btd6/level/n93xv829?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "hard": {
+        "seconds": 688.566,
+        "runs": 5,
+        "wr_date": "2022-07-11",
+        "url": "https://www.speedrun.com/btd6/level/n93xv829?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "impoppable": {
+        "seconds": 832.65,
+        "runs": 6,
+        "wr_date": "2023-06-04",
+        "url": "https://www.speedrun.com/btd6/level/n93xv829?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "chimps": {
+        "seconds": 859.994,
+        "runs": 3,
+        "wr_date": "2024-07-14",
+        "url": "https://www.speedrun.com/btd6/level/n93xv829?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      }
+    },
+    "resort": {
+      "easy": {
+        "seconds": 278.205,
+        "runs": 60,
+        "wr_date": "2024-01-09",
+        "url": "https://www.speedrun.com/btd6/level/z984y0gw?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "medium": {
+        "seconds": 462.311,
+        "runs": 18,
+        "wr_date": "2023-06-10",
+        "url": "https://www.speedrun.com/btd6/level/z984y0gw?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "hard": {
+        "seconds": 685.555,
+        "runs": 8,
+        "wr_date": "2023-07-01",
+        "url": "https://www.speedrun.com/btd6/level/z984y0gw?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "impoppable": {
+        "seconds": 829.5,
+        "runs": 5,
+        "wr_date": "2023-06-21",
+        "url": "https://www.speedrun.com/btd6/level/z984y0gw?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "chimps": {
+        "seconds": 862.772,
+        "runs": 5,
+        "wr_date": "2024-01-10",
+        "url": "https://www.speedrun.com/btd6/level/z984y0gw?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      }
+    },
+    "skates": {
+      "easy": {
+        "seconds": 278.205,
+        "runs": 46,
+        "wr_date": "2024-01-01",
+        "url": "https://www.speedrun.com/btd6/level/gdrop1zd?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "medium": {
+        "seconds": 462.988,
+        "runs": 15,
+        "wr_date": "2023-06-22",
+        "url": "https://www.speedrun.com/btd6/level/gdrop1zd?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "hard": {
+        "seconds": 685.877,
+        "runs": 13,
+        "wr_date": "2026-06-25",
+        "url": "https://www.speedrun.com/btd6/level/gdrop1zd?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "impoppable": {
+        "seconds": 827.2,
+        "runs": 5,
+        "wr_date": "2023-06-29",
+        "url": "https://www.speedrun.com/btd6/level/gdrop1zd?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "chimps": {
+        "seconds": 854.8,
+        "runs": 4,
+        "wr_date": "2024-01-07",
+        "url": "https://www.speedrun.com/btd6/level/gdrop1zd?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      }
+    },
+    "lotus_island": {
+      "easy": {
+        "seconds": 278.3,
+        "runs": 29,
+        "wr_date": "2024-01-18",
+        "url": "https://www.speedrun.com/btd6/level/z98gxprw?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "medium": {
+        "seconds": 463.566,
+        "runs": 16,
+        "wr_date": "2023-03-09",
+        "url": "https://www.speedrun.com/btd6/level/z98gxprw?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "hard": {
+        "seconds": 688.844,
+        "runs": 11,
+        "wr_date": "2023-07-27",
+        "url": "https://www.speedrun.com/btd6/level/z98gxprw?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "impoppable": {
+        "seconds": 828.116,
+        "runs": 6,
+        "wr_date": "2023-07-25",
+        "url": "https://www.speedrun.com/btd6/level/z98gxprw?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "chimps": {
+        "seconds": 858.611,
+        "runs": 4,
+        "wr_date": "2026-05-09",
+        "url": "https://www.speedrun.com/btd6/level/z98gxprw?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      }
+    },
+    "candy_falls": {
+      "easy": {
+        "seconds": 278.205,
+        "runs": 44,
+        "wr_date": "2024-01-18",
+        "url": "https://www.speedrun.com/btd6/level/xd048g1w?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "medium": {
+        "seconds": 462.344,
+        "runs": 16,
+        "wr_date": "2023-07-29",
+        "url": "https://www.speedrun.com/btd6/level/xd048g1w?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "hard": {
+        "seconds": 685.227,
+        "runs": 13,
+        "wr_date": "2023-06-29",
+        "url": "https://www.speedrun.com/btd6/level/xd048g1w?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "impoppable": {
+        "seconds": 824.533,
+        "runs": 8,
+        "wr_date": "2023-07-22",
+        "url": "https://www.speedrun.com/btd6/level/xd048g1w?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "chimps": {
+        "seconds": 861.388,
+        "runs": 8,
+        "wr_date": "2024-01-10",
+        "url": "https://www.speedrun.com/btd6/level/xd048g1w?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      }
+    },
+    "winter_park": {
+      "easy": {
+        "seconds": 278.205,
+        "runs": 47,
+        "wr_date": "2024-01-18",
+        "url": "https://www.speedrun.com/btd6/level/n93n1pzw?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "medium": {
+        "seconds": 463.522,
+        "runs": 18,
+        "wr_date": "2023-06-05",
+        "url": "https://www.speedrun.com/btd6/level/n93n1pzw?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "hard": {
+        "seconds": 687.394,
+        "runs": 11,
+        "wr_date": "2023-06-30",
+        "url": "https://www.speedrun.com/btd6/level/n93n1pzw?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "impoppable": {
+        "seconds": 829.722,
+        "runs": 5,
+        "wr_date": "2024-01-18",
+        "url": "https://www.speedrun.com/btd6/level/n93n1pzw?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "chimps": {
+        "seconds": 862.435,
+        "runs": 3,
+        "wr_date": "2024-01-07",
+        "url": "https://www.speedrun.com/btd6/level/n93n1pzw?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      }
+    },
+    "carved": {
+      "easy": {
+        "seconds": 278.216,
+        "runs": 22,
+        "wr_date": "2024-01-04",
+        "url": "https://www.speedrun.com/btd6/level/ldy58ozw?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "medium": {
+        "seconds": 463.727,
+        "runs": 15,
+        "wr_date": "2023-05-26",
+        "url": "https://www.speedrun.com/btd6/level/ldy58ozw?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "hard": {
+        "seconds": 688.266,
+        "runs": 7,
+        "wr_date": "2025-07-19",
+        "url": "https://www.speedrun.com/btd6/level/ldy58ozw?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "impoppable": {
+        "seconds": 829.666,
+        "runs": 6,
+        "wr_date": "2023-07-25",
+        "url": "https://www.speedrun.com/btd6/level/ldy58ozw?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "chimps": {
+        "seconds": 875.838,
+        "runs": 2,
+        "wr_date": "2024-07-14",
+        "url": "https://www.speedrun.com/btd6/level/ldy58ozw?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      }
+    },
+    "park_path": {
+      "easy": {
+        "seconds": 278.205,
+        "runs": 43,
+        "wr_date": "2024-01-18",
+        "url": "https://www.speedrun.com/btd6/level/y9myqp59?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "medium": {
+        "seconds": 463.183,
+        "runs": 18,
+        "wr_date": "2025-06-22",
+        "url": "https://www.speedrun.com/btd6/level/y9myqp59?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "hard": {
+        "seconds": 686.744,
+        "runs": 11,
+        "wr_date": "2023-05-28",
+        "url": "https://www.speedrun.com/btd6/level/y9myqp59?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "impoppable": {
+        "seconds": 828.472,
+        "runs": 5,
+        "wr_date": "2023-05-26",
+        "url": "https://www.speedrun.com/btd6/level/y9myqp59?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "chimps": {
+        "seconds": 846.611,
+        "runs": 5,
+        "wr_date": "2024-01-12",
+        "url": "https://www.speedrun.com/btd6/level/y9myqp59?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      }
+    },
+    "alpine_run": {
+      "easy": {
+        "seconds": 278.205,
+        "runs": 28,
+        "wr_date": "2024-01-02",
+        "url": "https://www.speedrun.com/btd6/level/ldyj0xpd?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "medium": {
+        "seconds": 462.927,
+        "runs": 11,
+        "wr_date": "2023-06-21",
+        "url": "https://www.speedrun.com/btd6/level/ldyj0xpd?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "hard": {
+        "seconds": 688.405,
+        "runs": 9,
+        "wr_date": "2023-06-24",
+        "url": "https://www.speedrun.com/btd6/level/ldyj0xpd?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "impoppable": {
+        "seconds": 837.783,
+        "runs": 5,
+        "wr_date": "2022-08-08",
+        "url": "https://www.speedrun.com/btd6/level/ldyj0xpd?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "chimps": {
+        "seconds": 862.605,
+        "runs": 3,
+        "wr_date": "2024-01-12",
+        "url": "https://www.speedrun.com/btd6/level/ldyj0xpd?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      }
+    },
+    "frozen_over": {
+      "easy": {
+        "seconds": 278.205,
+        "runs": 32,
+        "wr_date": "2024-01-04",
+        "url": "https://www.speedrun.com/btd6/level/n93oem29?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "medium": {
+        "seconds": 462.644,
+        "runs": 16,
+        "wr_date": "2023-07-04",
+        "url": "https://www.speedrun.com/btd6/level/n93oem29?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "hard": {
+        "seconds": 686.866,
+        "runs": 14,
+        "wr_date": "2023-06-08",
+        "url": "https://www.speedrun.com/btd6/level/n93oem29?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "impoppable": {
+        "seconds": 828.271,
+        "runs": 6,
+        "wr_date": "2023-06-04",
+        "url": "https://www.speedrun.com/btd6/level/n93oem29?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "chimps": {
+        "seconds": 865.622,
+        "runs": 2,
+        "wr_date": "2024-01-10",
+        "url": "https://www.speedrun.com/btd6/level/n93oem29?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      }
+    },
+    "cubism": {
+      "easy": {
+        "seconds": 278.205,
+        "runs": 68,
+        "wr_date": "2023-12-31",
+        "url": "https://www.speedrun.com/btd6/level/rw6ojogw?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "medium": {
+        "seconds": 462.427,
+        "runs": 21,
+        "wr_date": "2023-06-11",
+        "url": "https://www.speedrun.com/btd6/level/rw6ojogw?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "hard": {
+        "seconds": 685.833,
+        "runs": 13,
+        "wr_date": "2023-06-06",
+        "url": "https://www.speedrun.com/btd6/level/rw6ojogw?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "impoppable": {
+        "seconds": 828.266,
+        "runs": 7,
+        "wr_date": "2023-07-04",
+        "url": "https://www.speedrun.com/btd6/level/rw6ojogw?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "chimps": {
+        "seconds": 853.305,
+        "runs": 6,
+        "wr_date": "2024-01-10",
+        "url": "https://www.speedrun.com/btd6/level/rw6ojogw?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      }
+    },
+    "four_circles": {
+      "easy": {
+        "seconds": 278.205,
+        "runs": 32,
+        "wr_date": "2024-01-05",
+        "url": "https://www.speedrun.com/btd6/level/n93464zd?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "medium": {
+        "seconds": 463.394,
+        "runs": 14,
+        "wr_date": "2023-06-22",
+        "url": "https://www.speedrun.com/btd6/level/n93464zd?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "hard": {
+        "seconds": 687.283,
+        "runs": 9,
+        "wr_date": "2023-06-07",
+        "url": "https://www.speedrun.com/btd6/level/n93464zd?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "impoppable": {
+        "seconds": 831.9,
+        "runs": 6,
+        "wr_date": "2024-01-16",
+        "url": "https://www.speedrun.com/btd6/level/n93464zd?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "chimps": {
+        "seconds": 856.35,
+        "runs": 4,
+        "wr_date": "2024-07-14",
+        "url": "https://www.speedrun.com/btd6/level/n93464zd?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      }
+    },
+    "hedge": {
+      "easy": {
+        "seconds": 278.327,
+        "runs": 29,
+        "wr_date": "2026-08-02",
+        "url": "https://www.speedrun.com/btd6/level/z98717pw?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "medium": {
+        "seconds": 463.922,
+        "runs": 16,
+        "wr_date": "2023-06-06",
+        "url": "https://www.speedrun.com/btd6/level/z98717pw?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "hard": {
+        "seconds": 686.977,
+        "runs": 7,
+        "wr_date": "2023-06-22",
+        "url": "https://www.speedrun.com/btd6/level/z98717pw?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "impoppable": {
+        "seconds": 837.066,
+        "runs": 5,
+        "wr_date": "2022-08-19",
+        "url": "https://www.speedrun.com/btd6/level/z98717pw?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "chimps": {
+        "seconds": 870.461,
+        "runs": 4,
+        "wr_date": "2024-01-07",
+        "url": "https://www.speedrun.com/btd6/level/z98717pw?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      }
+    },
+    "end_of_the_road": {
+      "easy": {
+        "seconds": 278.205,
+        "runs": 42,
+        "wr_date": "2024-01-18",
+        "url": "https://www.speedrun.com/btd6/level/rdnzez7d?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "medium": {
+        "seconds": 462.344,
+        "runs": 21,
+        "wr_date": "2025-07-24",
+        "url": "https://www.speedrun.com/btd6/level/rdnzez7d?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "hard": {
+        "seconds": 686.955,
+        "runs": 13,
+        "wr_date": "2023-06-09",
+        "url": "https://www.speedrun.com/btd6/level/rdnzez7d?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "impoppable": {
+        "seconds": 827.722,
+        "runs": 5,
+        "wr_date": "2023-07-06",
+        "url": "https://www.speedrun.com/btd6/level/rdnzez7d?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "chimps": {
+        "seconds": 856.672,
+        "runs": 5,
+        "wr_date": "2024-01-10",
+        "url": "https://www.speedrun.com/btd6/level/rdnzez7d?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      }
+    },
+    "logs": {
+      "easy": {
+        "seconds": 278.205,
+        "runs": 50,
+        "wr_date": "2023-12-31",
+        "url": "https://www.speedrun.com/btd6/level/ldygmgrd?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "medium": {
+        "seconds": 462.35,
+        "runs": 21,
+        "wr_date": "2023-06-10",
+        "url": "https://www.speedrun.com/btd6/level/ldygmgrd?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "hard": {
+        "seconds": 686.288,
+        "runs": 14,
+        "wr_date": "2023-06-07",
+        "url": "https://www.speedrun.com/btd6/level/ldygmgrd?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "impoppable": {
+        "seconds": 829.766,
+        "runs": 9,
+        "wr_date": "2023-06-14",
+        "url": "https://www.speedrun.com/btd6/level/ldygmgrd?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      },
+      "chimps": {
+        "seconds": 862.216,
+        "runs": 5,
+        "wr_date": "2022-08-27",
+        "url": "https://www.speedrun.com/btd6/level/ldygmgrd?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=gq7jz6vq"
+      }
+    },
+    "lost_crevasse": {
+      "easy": {
+        "seconds": 279.055,
+        "runs": 10,
+        "wr_date": "2026-02-15",
+        "url": "https://www.speedrun.com/btd6/level/98rn76rd?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "medium": {
+        "seconds": 465.255,
+        "runs": 2,
+        "wr_date": "2026-08-03",
+        "url": "https://www.speedrun.com/btd6/level/98rn76rd?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "hard": {
+        "seconds": 716.316,
+        "runs": 1,
+        "wr_date": "2026-01-11",
+        "url": "https://www.speedrun.com/btd6/level/98rn76rd?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "impoppable": {
+        "seconds": 841.994,
+        "runs": 1,
+        "wr_date": "2026-05-23",
+        "url": "https://www.speedrun.com/btd6/level/98rn76rd?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "chimps": {
+        "seconds": 867.938,
+        "runs": 2,
+        "wr_date": "2025-12-04",
+        "url": "https://www.speedrun.com/btd6/level/98rn76rd?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      }
+    },
+    "luminous_cove": {
+      "easy": {
+        "seconds": 281.877,
+        "runs": 7,
+        "wr_date": "2025-06-25",
+        "url": "https://www.speedrun.com/btd6/level/9x11e61d?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "medium": {
+        "seconds": 470.527,
+        "runs": 4,
+        "wr_date": "2025-07-19",
+        "url": "https://www.speedrun.com/btd6/level/9x11e61d?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "hard": {
+        "seconds": 777.433,
+        "runs": 3,
+        "wr_date": "2024-09-21",
+        "url": "https://www.speedrun.com/btd6/level/9x11e61d?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "impoppable": {
+        "seconds": 877.055,
+        "runs": 1,
+        "wr_date": "2024-08-09",
+        "url": "https://www.speedrun.com/btd6/level/9x11e61d?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "chimps": {
+        "seconds": 953.922,
+        "runs": 2,
+        "wr_date": "2025-12-29",
+        "url": "https://www.speedrun.com/btd6/level/9x11e61d?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      }
+    },
+    "sulfur_springs": {
+      "easy": {
+        "seconds": 278.966,
+        "runs": 6,
+        "wr_date": "2024-02-24",
+        "url": "https://www.speedrun.com/btd6/level/495oo74d?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "medium": {
+        "seconds": 464.333,
+        "runs": 3,
+        "wr_date": "2025-06-25",
+        "url": "https://www.speedrun.com/btd6/level/495oo74d?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "hard": {
+        "seconds": 689.083,
+        "runs": 6,
+        "wr_date": "2025-07-11",
+        "url": "https://www.speedrun.com/btd6/level/495oo74d?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "impoppable": {
+        "seconds": 837.727,
+        "runs": 1,
+        "wr_date": "2024-02-24",
+        "url": "https://www.speedrun.com/btd6/level/495oo74d?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "chimps": {
+        "seconds": 875.544,
+        "runs": 2,
+        "wr_date": "2025-12-08",
+        "url": "https://www.speedrun.com/btd6/level/495oo74d?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      }
+    },
+    "water_park": {
+      "easy": {
+        "seconds": 279.083,
+        "runs": 6,
+        "wr_date": "2023-07-26",
+        "url": "https://www.speedrun.com/btd6/level/ldynp0kw?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "medium": {
+        "seconds": 466.744,
+        "runs": 5,
+        "wr_date": "2024-09-09",
+        "url": "https://www.speedrun.com/btd6/level/ldynp0kw?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "hard": {
+        "seconds": 761.433,
+        "runs": 3,
+        "wr_date": "2023-11-30",
+        "url": "https://www.speedrun.com/btd6/level/ldynp0kw?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "impoppable": {
+        "seconds": 845.311,
+        "runs": 2,
+        "wr_date": "2023-07-27",
+        "url": "https://www.speedrun.com/btd6/level/ldynp0kw?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "chimps": {
+        "seconds": 925.905,
+        "runs": 4,
+        "wr_date": "2026-01-14",
+        "url": "https://www.speedrun.com/btd6/level/ldynp0kw?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      }
+    },
+    "polyphemus": {
+      "easy": {
+        "seconds": 278.566,
+        "runs": 8,
+        "wr_date": "2023-06-03",
+        "url": "https://www.speedrun.com/btd6/level/rdqepokd?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "medium": {
+        "seconds": 468.35,
+        "runs": 6,
+        "wr_date": "2023-04-05",
+        "url": "https://www.speedrun.com/btd6/level/rdqepokd?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "hard": {
+        "seconds": 725.166,
+        "runs": 7,
+        "wr_date": "2023-04-11",
+        "url": "https://www.speedrun.com/btd6/level/rdqepokd?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "impoppable": {
+        "seconds": 864.744,
+        "runs": 3,
+        "wr_date": "2023-07-07",
+        "url": "https://www.speedrun.com/btd6/level/rdqepokd?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "chimps": {
+        "seconds": 919.711,
+        "runs": 4,
+        "wr_date": "2026-01-12",
+        "url": "https://www.speedrun.com/btd6/level/rdqepokd?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      }
+    },
+    "covered_garden": {
+      "easy": {
+        "seconds": 278.338,
+        "runs": 11,
+        "wr_date": "2023-06-09",
+        "url": "https://www.speedrun.com/btd6/level/y9mo2llw?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "medium": {
+        "seconds": 463.038,
+        "runs": 6,
+        "wr_date": "2023-07-04",
+        "url": "https://www.speedrun.com/btd6/level/y9mo2llw?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "hard": {
+        "seconds": 686.594,
+        "runs": 4,
+        "wr_date": "2023-06-29",
+        "url": "https://www.speedrun.com/btd6/level/y9mo2llw?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "impoppable": {
+        "seconds": 830.877,
+        "runs": 2,
+        "wr_date": "2023-06-23",
+        "url": "https://www.speedrun.com/btd6/level/y9mo2llw?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "chimps": {
+        "seconds": 874.35,
+        "runs": 1,
+        "wr_date": "2022-10-26",
+        "url": "https://www.speedrun.com/btd6/level/y9mo2llw?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      }
+    },
+    "quarry": {
+      "easy": {
+        "seconds": 278.383,
+        "runs": 11,
+        "wr_date": "2023-06-14",
+        "url": "https://www.speedrun.com/btd6/level/kwjmjrzw?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "medium": {
+        "seconds": 463.138,
+        "runs": 7,
+        "wr_date": "2025-08-15",
+        "url": "https://www.speedrun.com/btd6/level/kwjmjrzw?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "hard": {
+        "seconds": 690.038,
+        "runs": 4,
+        "wr_date": "2025-08-16",
+        "url": "https://www.speedrun.com/btd6/level/kwjmjrzw?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "impoppable": {
+        "seconds": 829.827,
+        "runs": 4,
+        "wr_date": "2023-07-23",
+        "url": "https://www.speedrun.com/btd6/level/kwjmjrzw?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "chimps": {
+        "seconds": 871.277,
+        "runs": 3,
+        "wr_date": "2026-01-03",
+        "url": "https://www.speedrun.com/btd6/level/kwjmjrzw?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      }
+    },
+    "quiet_street": {
+      "easy": {
+        "seconds": 285.633,
+        "runs": 12,
+        "wr_date": "2023-06-24",
+        "url": "https://www.speedrun.com/btd6/level/69zl5nld?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "medium": {
+        "seconds": 479.1,
+        "runs": 5,
+        "wr_date": "2022-08-13",
+        "url": "https://www.speedrun.com/btd6/level/69zl5nld?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "hard": {
+        "seconds": 712.211,
+        "runs": 5,
+        "wr_date": "2026-06-16",
+        "url": "https://www.speedrun.com/btd6/level/69zl5nld?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "impoppable": {
+        "seconds": 891.055,
+        "runs": 3,
+        "wr_date": "2023-07-03",
+        "url": "https://www.speedrun.com/btd6/level/69zl5nld?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "chimps": {
+        "seconds": 919.744,
+        "runs": 2,
+        "wr_date": "2026-03-11",
+        "url": "https://www.speedrun.com/btd6/level/69zl5nld?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      }
+    },
+    "bloonarius_prime": {
+      "easy": {
+        "seconds": 278.488,
+        "runs": 12,
+        "wr_date": "2023-06-13",
+        "url": "https://www.speedrun.com/btd6/level/y9m0l7xw?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "medium": {
+        "seconds": 464.011,
+        "runs": 8,
+        "wr_date": "2023-05-23",
+        "url": "https://www.speedrun.com/btd6/level/y9m0l7xw?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "hard": {
+        "seconds": 687.922,
+        "runs": 6,
+        "wr_date": "2025-07-20",
+        "url": "https://www.speedrun.com/btd6/level/y9m0l7xw?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "impoppable": {
+        "seconds": 828.494,
+        "runs": 4,
+        "wr_date": "2023-07-23",
+        "url": "https://www.speedrun.com/btd6/level/y9m0l7xw?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "chimps": {
+        "seconds": 870.316,
+        "runs": 1,
+        "wr_date": "2022-09-03",
+        "url": "https://www.speedrun.com/btd6/level/y9m0l7xw?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      }
+    },
+    "balance": {
+      "easy": {
+        "seconds": 278.755,
+        "runs": 11,
+        "wr_date": "2023-06-18",
+        "url": "https://www.speedrun.com/btd6/level/ldyl8yj9?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "medium": {
+        "seconds": 465.061,
+        "runs": 10,
+        "wr_date": "2025-07-20",
+        "url": "https://www.speedrun.com/btd6/level/ldyl8yj9?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "hard": {
+        "seconds": 697.972,
+        "runs": 9,
+        "wr_date": "2023-06-18",
+        "url": "https://www.speedrun.com/btd6/level/ldyl8yj9?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "impoppable": {
+        "seconds": 868.277,
+        "runs": 6,
+        "wr_date": "2023-07-03",
+        "url": "https://www.speedrun.com/btd6/level/ldyl8yj9?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "chimps": {
+        "seconds": 975.927,
+        "runs": 5,
+        "wr_date": "2025-12-03",
+        "url": "https://www.speedrun.com/btd6/level/ldyl8yj9?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      }
+    },
+    "encrypted": {
+      "easy": {
+        "seconds": 278.311,
+        "runs": 11,
+        "wr_date": "2024-01-10",
+        "url": "https://www.speedrun.com/btd6/level/rw6mz479?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "medium": {
+        "seconds": 464.422,
+        "runs": 7,
+        "wr_date": "2025-07-24",
+        "url": "https://www.speedrun.com/btd6/level/rw6mz479?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "hard": {
+        "seconds": 691.516,
+        "runs": 6,
+        "wr_date": "2025-08-15",
+        "url": "https://www.speedrun.com/btd6/level/rw6mz479?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "impoppable": {
+        "seconds": 830.916,
+        "runs": 3,
+        "wr_date": "2023-06-20",
+        "url": "https://www.speedrun.com/btd6/level/rw6mz479?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "chimps": {
+        "seconds": 872.316,
+        "runs": 1,
+        "wr_date": "2022-09-12",
+        "url": "https://www.speedrun.com/btd6/level/rw6mz479?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      }
+    },
+    "bazaar": {
+      "easy": {
+        "seconds": 279.544,
+        "runs": 14,
+        "wr_date": "2023-05-29",
+        "url": "https://www.speedrun.com/btd6/level/n93mr7ed?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "medium": {
+        "seconds": 468.722,
+        "runs": 8,
+        "wr_date": "2025-07-27",
+        "url": "https://www.speedrun.com/btd6/level/n93mr7ed?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "hard": {
+        "seconds": 708.566,
+        "runs": 10,
+        "wr_date": "2025-07-10",
+        "url": "https://www.speedrun.com/btd6/level/n93mr7ed?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "impoppable": {
+        "seconds": 896.033,
+        "runs": 4,
+        "wr_date": "2023-06-18",
+        "url": "https://www.speedrun.com/btd6/level/n93mr7ed?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "chimps": {
+        "seconds": 957.872,
+        "runs": 2,
+        "wr_date": "2025-12-06",
+        "url": "https://www.speedrun.com/btd6/level/n93mr7ed?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      }
+    },
+    "adoras_temple": {
+      "easy": {
+        "seconds": 278.766,
+        "runs": 12,
+        "wr_date": "2023-05-30",
+        "url": "https://www.speedrun.com/btd6/level/z98z30p9?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "medium": {
+        "seconds": 466.85,
+        "runs": 10,
+        "wr_date": "2023-06-24",
+        "url": "https://www.speedrun.com/btd6/level/z98z30p9?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "hard": {
+        "seconds": 704.144,
+        "runs": 5,
+        "wr_date": "2025-07-27",
+        "url": "https://www.speedrun.com/btd6/level/z98z30p9?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "impoppable": {
+        "seconds": 856.194,
+        "runs": 4,
+        "wr_date": "2023-06-28",
+        "url": "https://www.speedrun.com/btd6/level/z98z30p9?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "chimps": {
+        "seconds": 934.916,
+        "runs": 2,
+        "wr_date": "2026-08-04",
+        "url": "https://www.speedrun.com/btd6/level/z98z30p9?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      }
+    },
+    "spring_spring": {
+      "easy": {
+        "seconds": 278.455,
+        "runs": 13,
+        "wr_date": "2023-06-22",
+        "url": "https://www.speedrun.com/btd6/level/n938317w?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "medium": {
+        "seconds": 463.183,
+        "runs": 11,
+        "wr_date": "2025-07-24",
+        "url": "https://www.speedrun.com/btd6/level/n938317w?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "hard": {
+        "seconds": 688.088,
+        "runs": 8,
+        "wr_date": "2025-07-09",
+        "url": "https://www.speedrun.com/btd6/level/n938317w?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "impoppable": {
+        "seconds": 842.633,
+        "runs": 3,
+        "wr_date": "2022-08-21",
+        "url": "https://www.speedrun.com/btd6/level/n938317w?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "chimps": {
+        "seconds": 883,
+        "runs": 2,
+        "wr_date": "2026-01-05",
+        "url": "https://www.speedrun.com/btd6/level/n938317w?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      }
+    },
+    "kartsndarts": {
+      "easy": {
+        "seconds": 278.388,
+        "runs": 23,
+        "wr_date": "2023-10-08",
+        "url": "https://www.speedrun.com/btd6/level/z98el379?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "medium": {
+        "seconds": 462.344,
+        "runs": 10,
+        "wr_date": "2023-06-21",
+        "url": "https://www.speedrun.com/btd6/level/z98el379?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "hard": {
+        "seconds": 686.75,
+        "runs": 9,
+        "wr_date": "2023-05-27",
+        "url": "https://www.speedrun.com/btd6/level/z98el379?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "impoppable": {
+        "seconds": 827.194,
+        "runs": 5,
+        "wr_date": "2023-07-24",
+        "url": "https://www.speedrun.com/btd6/level/z98el379?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "chimps": {
+        "seconds": 879.283,
+        "runs": 4,
+        "wr_date": "2024-01-07",
+        "url": "https://www.speedrun.com/btd6/level/z98el379?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      }
+    },
+    "moon_landing": {
+      "easy": {
+        "seconds": 278.45,
+        "runs": 18,
+        "wr_date": "2023-05-31",
+        "url": "https://www.speedrun.com/btd6/level/z98nxm19?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "medium": {
+        "seconds": 462.816,
+        "runs": 6,
+        "wr_date": "2023-05-12",
+        "url": "https://www.speedrun.com/btd6/level/z98nxm19?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "hard": {
+        "seconds": 685.838,
+        "runs": 9,
+        "wr_date": "2023-05-22",
+        "url": "https://www.speedrun.com/btd6/level/z98nxm19?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "impoppable": {
+        "seconds": 828.322,
+        "runs": 5,
+        "wr_date": "2023-06-12",
+        "url": "https://www.speedrun.com/btd6/level/z98nxm19?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "chimps": {
+        "seconds": 861.427,
+        "runs": 5,
+        "wr_date": "2024-01-10",
+        "url": "https://www.speedrun.com/btd6/level/z98nxm19?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      }
+    },
+    "haunted": {
+      "easy": {
+        "seconds": 278.433,
+        "runs": 14,
+        "wr_date": "2023-06-10",
+        "url": "https://www.speedrun.com/btd6/level/z98nqmr9?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "medium": {
+        "seconds": 464.722,
+        "runs": 10,
+        "wr_date": "2023-06-22",
+        "url": "https://www.speedrun.com/btd6/level/z98nqmr9?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "hard": {
+        "seconds": 694.316,
+        "runs": 7,
+        "wr_date": "2025-07-09",
+        "url": "https://www.speedrun.com/btd6/level/z98nqmr9?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "impoppable": {
+        "seconds": 853.816,
+        "runs": 5,
+        "wr_date": "2023-06-24",
+        "url": "https://www.speedrun.com/btd6/level/z98nqmr9?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "chimps": {
+        "seconds": 936.05,
+        "runs": 3,
+        "wr_date": "2025-03-18",
+        "url": "https://www.speedrun.com/btd6/level/z98nqmr9?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      }
+    },
+    "downstream": {
+      "easy": {
+        "seconds": 278.205,
+        "runs": 16,
+        "wr_date": "2024-01-04",
+        "url": "https://www.speedrun.com/btd6/level/69zz8869?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "medium": {
+        "seconds": 463.25,
+        "runs": 11,
+        "wr_date": "2023-05-26",
+        "url": "https://www.speedrun.com/btd6/level/69zz8869?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "hard": {
+        "seconds": 687.722,
+        "runs": 11,
+        "wr_date": "2023-06-13",
+        "url": "https://www.speedrun.com/btd6/level/69zz8869?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "impoppable": {
+        "seconds": 829.85,
+        "runs": 5,
+        "wr_date": "2024-05-21",
+        "url": "https://www.speedrun.com/btd6/level/69zz8869?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "chimps": {
+        "seconds": 863.888,
+        "runs": 3,
+        "wr_date": "2024-07-14",
+        "url": "https://www.speedrun.com/btd6/level/69zz8869?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      }
+    },
+    "firing_range": {
+      "easy": {
+        "seconds": 281.083,
+        "runs": 12,
+        "wr_date": "2023-05-24",
+        "url": "https://www.speedrun.com/btd6/level/xd0x7q0d?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "medium": {
+        "seconds": 471.466,
+        "runs": 9,
+        "wr_date": "2023-06-04",
+        "url": "https://www.speedrun.com/btd6/level/xd0x7q0d?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "hard": {
+        "seconds": 708.75,
+        "runs": 4,
+        "wr_date": "2023-06-30",
+        "url": "https://www.speedrun.com/btd6/level/xd0x7q0d?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "impoppable": {
+        "seconds": 862.927,
+        "runs": 3,
+        "wr_date": "2023-06-26",
+        "url": "https://www.speedrun.com/btd6/level/xd0x7q0d?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "chimps": {
+        "seconds": 939.45,
+        "runs": 4,
+        "wr_date": "2026-11-04",
+        "url": "https://www.speedrun.com/btd6/level/xd0x7q0d?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      }
+    },
+    "cracked": {
+      "easy": {
+        "seconds": 278.205,
+        "runs": 21,
+        "wr_date": "2024-01-01",
+        "url": "https://www.speedrun.com/btd6/level/gdrx5xld?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "medium": {
+        "seconds": 462.288,
+        "runs": 12,
+        "wr_date": "2025-07-24",
+        "url": "https://www.speedrun.com/btd6/level/gdrx5xld?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "hard": {
+        "seconds": 686.094,
+        "runs": 11,
+        "wr_date": "2023-06-08",
+        "url": "https://www.speedrun.com/btd6/level/gdrx5xld?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "impoppable": {
+        "seconds": 826.722,
+        "runs": 7,
+        "wr_date": "2023-07-10",
+        "url": "https://www.speedrun.com/btd6/level/gdrx5xld?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "chimps": {
+        "seconds": 853.516,
+        "runs": 11,
+        "wr_date": "2024-01-07",
+        "url": "https://www.speedrun.com/btd6/level/gdrx5xld?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      }
+    },
+    "streambed": {
+      "easy": {
+        "seconds": 278.205,
+        "runs": 22,
+        "wr_date": "2024-01-05",
+        "url": "https://www.speedrun.com/btd6/level/nwloroew?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "medium": {
+        "seconds": 462.555,
+        "runs": 11,
+        "wr_date": "2023-08-03",
+        "url": "https://www.speedrun.com/btd6/level/nwloroew?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "hard": {
+        "seconds": 688.377,
+        "runs": 7,
+        "wr_date": "2023-05-26",
+        "url": "https://www.speedrun.com/btd6/level/nwloroew?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "impoppable": {
+        "seconds": 830.4,
+        "runs": 5,
+        "wr_date": "2023-07-25",
+        "url": "https://www.speedrun.com/btd6/level/nwloroew?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "chimps": {
+        "seconds": 854.122,
+        "runs": 3,
+        "wr_date": "2024-07-14",
+        "url": "https://www.speedrun.com/btd6/level/nwloroew?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      }
+    },
+    "chutes": {
+      "easy": {
+        "seconds": 278.611,
+        "runs": 12,
+        "wr_date": "2023-05-30",
+        "url": "https://www.speedrun.com/btd6/level/ywe5657w?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "medium": {
+        "seconds": 463.977,
+        "runs": 8,
+        "wr_date": "2025-07-24",
+        "url": "https://www.speedrun.com/btd6/level/ywe5657w?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "hard": {
+        "seconds": 699.011,
+        "runs": 6,
+        "wr_date": "2023-06-18",
+        "url": "https://www.speedrun.com/btd6/level/ywe5657w?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "impoppable": {
+        "seconds": 872.966,
+        "runs": 4,
+        "wr_date": "2022-08-21",
+        "url": "https://www.speedrun.com/btd6/level/ywe5657w?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "chimps": {
+        "seconds": 928.6,
+        "runs": 2,
+        "wr_date": "2025-12-06",
+        "url": "https://www.speedrun.com/btd6/level/ywe5657w?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      }
+    },
+    "rake": {
+      "easy": {
+        "seconds": 278.827,
+        "runs": 15,
+        "wr_date": "2023-06-09",
+        "url": "https://www.speedrun.com/btd6/level/69z2k2g9?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "medium": {
+        "seconds": 464.222,
+        "runs": 9,
+        "wr_date": "2023-07-14",
+        "url": "https://www.speedrun.com/btd6/level/69z2k2g9?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "hard": {
+        "seconds": 696.738,
+        "runs": 6,
+        "wr_date": "2023-06-24",
+        "url": "https://www.speedrun.com/btd6/level/69z2k2g9?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "impoppable": {
+        "seconds": 850.566,
+        "runs": 3,
+        "wr_date": "2023-06-24",
+        "url": "https://www.speedrun.com/btd6/level/69z2k2g9?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "chimps": {
+        "seconds": 915.638,
+        "runs": 3,
+        "wr_date": "2026-05-11",
+        "url": "https://www.speedrun.com/btd6/level/69z2k2g9?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      }
+    },
+    "spice_islands": {
+      "easy": {
+        "seconds": 278.5,
+        "runs": 19,
+        "wr_date": "2024-01-10",
+        "url": "https://www.speedrun.com/btd6/level/r9g4v4p9?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "medium": {
+        "seconds": 464.688,
+        "runs": 14,
+        "wr_date": "2023-05-24",
+        "url": "https://www.speedrun.com/btd6/level/r9g4v4p9?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "hard": {
+        "seconds": 693.533,
+        "runs": 8,
+        "wr_date": "2023-03-01",
+        "url": "https://www.speedrun.com/btd6/level/r9g4v4p9?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "impoppable": {
+        "seconds": 850.683,
+        "runs": 6,
+        "wr_date": "2023-05-27",
+        "url": "https://www.speedrun.com/btd6/level/r9g4v4p9?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      },
+      "chimps": {
+        "seconds": 861.788,
+        "runs": 3,
+        "wr_date": "2025-12-04",
+        "url": "https://www.speedrun.com/btd6/level/r9g4v4p9?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=21g8o3nl"
+      }
+    },
+    "sunset_gulch": {
+      "easy": {
+        "seconds": 278.711,
+        "runs": 5,
+        "wr_date": "2025-06-21",
+        "url": "https://www.speedrun.com/btd6/level/95k5rn39?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "medium": {
+        "seconds": 468.161,
+        "runs": 2,
+        "wr_date": "2025-08-07",
+        "url": "https://www.speedrun.com/btd6/level/95k5rn39?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "hard": {
+        "seconds": 716.6,
+        "runs": 2,
+        "wr_date": "2025-11-14",
+        "url": "https://www.speedrun.com/btd6/level/95k5rn39?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "impoppable": {
+        "seconds": 829.75,
+        "runs": 2,
+        "wr_date": "2026-06-14",
+        "url": "https://www.speedrun.com/btd6/level/95k5rn39?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "chimps": {
+        "seconds": 866.338,
+        "runs": 1,
+        "wr_date": "2025-12-30",
+        "url": "https://www.speedrun.com/btd6/level/95k5rn39?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      }
+    },
+    "enchanted_glade": {
+      "easy": {
+        "seconds": 283.894,
+        "runs": 2,
+        "wr_date": "2026-06-25",
+        "url": "https://www.speedrun.com/btd6/level/dqz73q2d?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "medium": {
+        "seconds": 484.333,
+        "runs": 3,
+        "wr_date": "2026-02-15",
+        "url": "https://www.speedrun.com/btd6/level/dqz73q2d?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "hard": {
+        "seconds": 805.116,
+        "runs": 1,
+        "wr_date": "2025-07-18",
+        "url": "https://www.speedrun.com/btd6/level/dqz73q2d?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "impoppable": {
+        "seconds": 871.388,
+        "runs": 1,
+        "wr_date": "2026-06-21",
+        "url": "https://www.speedrun.com/btd6/level/dqz73q2d?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "chimps": {
+        "seconds": 948.261,
+        "runs": 1,
+        "wr_date": "2025-12-11",
+        "url": "https://www.speedrun.com/btd6/level/dqz73q2d?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      }
+    },
+    "last_resort": {
+      "easy": {
+        "seconds": 279.227,
+        "runs": 1,
+        "wr_date": "2025-06-21",
+        "url": "https://www.speedrun.com/btd6/level/d7y4e06d?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "medium": {
+        "seconds": 478.05,
+        "runs": 2,
+        "wr_date": "2026-01-08",
+        "url": "https://www.speedrun.com/btd6/level/d7y4e06d?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "hard": {
+        "seconds": 755.533,
+        "runs": 1,
+        "wr_date": "2025-07-18",
+        "url": "https://www.speedrun.com/btd6/level/d7y4e06d?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "impoppable": {
+        "seconds": 838.6,
+        "runs": 1,
+        "wr_date": "2026-01-18",
+        "url": "https://www.speedrun.com/btd6/level/d7y4e06d?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "chimps": {
+        "seconds": 886.072,
+        "runs": 1,
+        "wr_date": "2026-01-02",
+        "url": "https://www.speedrun.com/btd6/level/d7y4e06d?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      }
+    },
+    "ancient_portal": {
+      "easy": {
+        "seconds": 279.572,
+        "runs": 3,
+        "wr_date": "2025-06-21",
+        "url": "https://www.speedrun.com/btd6/level/wj7z8m7w?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "medium": {
+        "seconds": 465.377,
+        "runs": 2,
+        "wr_date": "2025-08-27",
+        "url": "https://www.speedrun.com/btd6/level/wj7z8m7w?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "hard": {
+        "seconds": 713.8,
+        "runs": 2,
+        "wr_date": "2025-12-13",
+        "url": "https://www.speedrun.com/btd6/level/wj7z8m7w?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "impoppable": {
+        "seconds": 829.072,
+        "runs": 1,
+        "wr_date": "2025-07-22",
+        "url": "https://www.speedrun.com/btd6/level/wj7z8m7w?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "chimps": {
+        "seconds": 859.238,
+        "runs": 1,
+        "wr_date": "2025-12-05",
+        "url": "https://www.speedrun.com/btd6/level/wj7z8m7w?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      }
+    },
+    "castle_revenge": {
+      "easy": {
+        "seconds": 313.494,
+        "runs": 6,
+        "wr_date": "2024-05-23",
+        "url": "https://www.speedrun.com/btd6/level/9vm1r739?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "medium": {
+        "seconds": 544.666,
+        "runs": 2,
+        "wr_date": "2025-12-20",
+        "url": "https://www.speedrun.com/btd6/level/9vm1r739?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "hard": {
+        "seconds": 813.816,
+        "runs": 1,
+        "wr_date": "2025-07-19",
+        "url": "https://www.speedrun.com/btd6/level/9vm1r739?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "impoppable": {
+        "seconds": 1012.561,
+        "runs": 1,
+        "wr_date": "2025-11-13",
+        "url": "https://www.speedrun.com/btd6/level/9vm1r739?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "chimps": {
+        "seconds": 1053.233,
+        "runs": 2,
+        "wr_date": "2026-11-01",
+        "url": "https://www.speedrun.com/btd6/level/9vm1r739?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      }
+    },
+    "dark_path": {
+      "easy": {
+        "seconds": 278.4,
+        "runs": 5,
+        "wr_date": "2024-01-10",
+        "url": "https://www.speedrun.com/btd6/level/rdq2zgmd?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "medium": {
+        "seconds": 466.255,
+        "runs": 6,
+        "wr_date": "2025-07-10",
+        "url": "https://www.speedrun.com/btd6/level/rdq2zgmd?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "hard": {
+        "seconds": 687.894,
+        "runs": 5,
+        "wr_date": "2023-10-10",
+        "url": "https://www.speedrun.com/btd6/level/rdq2zgmd?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "impoppable": {
+        "seconds": 832.9,
+        "runs": 2,
+        "wr_date": "2023-10-10",
+        "url": "https://www.speedrun.com/btd6/level/rdq2zgmd?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "chimps": {
+        "seconds": 876.95,
+        "runs": 2,
+        "wr_date": "2026-03-01",
+        "url": "https://www.speedrun.com/btd6/level/rdq2zgmd?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      }
+    },
+    "erosion": {
+      "easy": {
+        "seconds": 278.4,
+        "runs": 5,
+        "wr_date": "2023-06-09",
+        "url": "https://www.speedrun.com/btd6/level/y9ml220w?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "medium": {
+        "seconds": 465.405,
+        "runs": 4,
+        "wr_date": "2023-07-01",
+        "url": "https://www.speedrun.com/btd6/level/y9ml220w?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "hard": {
+        "seconds": 691.228,
+        "runs": 4,
+        "wr_date": "2023-08-25",
+        "url": "https://www.speedrun.com/btd6/level/y9ml220w?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "impoppable": {
+        "seconds": 836.977,
+        "runs": 2,
+        "wr_date": "2023-07-25",
+        "url": "https://www.speedrun.com/btd6/level/y9ml220w?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "chimps": {
+        "seconds": 910.944,
+        "runs": 2,
+        "wr_date": "2024-01-12",
+        "url": "https://www.speedrun.com/btd6/level/y9ml220w?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      }
+    },
+    "midnight_mansion": {
+      "easy": {
+        "seconds": 286.711,
+        "runs": 6,
+        "wr_date": "2023-07-04",
+        "url": "https://www.speedrun.com/btd6/level/ewp68gld?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "medium": {
+        "seconds": 475.061,
+        "runs": 6,
+        "wr_date": "2025-07-27",
+        "url": "https://www.speedrun.com/btd6/level/ewp68gld?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "hard": {
+        "seconds": 728.466,
+        "runs": 3,
+        "wr_date": "2023-08-10",
+        "url": "https://www.speedrun.com/btd6/level/ewp68gld?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "impoppable": {
+        "seconds": 904.861,
+        "runs": 2,
+        "wr_date": "2023-07-06",
+        "url": "https://www.speedrun.com/btd6/level/ewp68gld?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "chimps": {
+        "seconds": 920.416,
+        "runs": 2,
+        "wr_date": "2026-01-03",
+        "url": "https://www.speedrun.com/btd6/level/ewp68gld?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      }
+    },
+    "sunken_columns": {
+      "easy": {
+        "seconds": 279.083,
+        "runs": 9,
+        "wr_date": "2023-05-26",
+        "url": "https://www.speedrun.com/btd6/level/xd0ylejw?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "medium": {
+        "seconds": 466.055,
+        "runs": 6,
+        "wr_date": "2023-06-13",
+        "url": "https://www.speedrun.com/btd6/level/xd0ylejw?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "hard": {
+        "seconds": 698.433,
+        "runs": 5,
+        "wr_date": "2023-05-04",
+        "url": "https://www.speedrun.com/btd6/level/xd0ylejw?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "impoppable": {
+        "seconds": 852.372,
+        "runs": 2,
+        "wr_date": "2023-06-28",
+        "url": "https://www.speedrun.com/btd6/level/xd0ylejw?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "chimps": {
+        "seconds": 890.011,
+        "runs": 2,
+        "wr_date": "2026-01-20",
+        "url": "https://www.speedrun.com/btd6/level/xd0ylejw?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      }
+    },
+    "x_factor": {
+      "easy": {
+        "seconds": 278.538,
+        "runs": 12,
+        "wr_date": "2023-06-14",
+        "url": "https://www.speedrun.com/btd6/level/nwlzgprd?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "medium": {
+        "seconds": 470.6,
+        "runs": 9,
+        "wr_date": "2022-02-12",
+        "url": "https://www.speedrun.com/btd6/level/nwlzgprd?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "hard": {
+        "seconds": 708.083,
+        "runs": 6,
+        "wr_date": "2025-07-11",
+        "url": "https://www.speedrun.com/btd6/level/nwlzgprd?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "impoppable": {
+        "seconds": 880.911,
+        "runs": 3,
+        "wr_date": "2023-07-06",
+        "url": "https://www.speedrun.com/btd6/level/nwlzgprd?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "chimps": {
+        "seconds": 1008.433,
+        "runs": 3,
+        "wr_date": "2026-08-20",
+        "url": "https://www.speedrun.com/btd6/level/nwlzgprd?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      }
+    },
+    "mesa": {
+      "easy": {
+        "seconds": 278.956,
+        "runs": 10,
+        "wr_date": "2023-06-09",
+        "url": "https://www.speedrun.com/btd6/level/5924ql6w?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "medium": {
+        "seconds": 466.683,
+        "runs": 7,
+        "wr_date": "2023-03-21",
+        "url": "https://www.speedrun.com/btd6/level/5924ql6w?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "hard": {
+        "seconds": 706.016,
+        "runs": 5,
+        "wr_date": "2023-05-04",
+        "url": "https://www.speedrun.com/btd6/level/5924ql6w?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "impoppable": {
+        "seconds": 860.383,
+        "runs": 2,
+        "wr_date": "2023-07-03",
+        "url": "https://www.speedrun.com/btd6/level/5924ql6w?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "chimps": {
+        "seconds": 946.633,
+        "runs": 2,
+        "wr_date": "2026-01-06",
+        "url": "https://www.speedrun.com/btd6/level/5924ql6w?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      }
+    },
+    "geared": {
+      "easy": {
+        "seconds": 278.944,
+        "runs": 12,
+        "wr_date": "2023-06-18",
+        "url": "https://www.speedrun.com/btd6/level/z98zvx79?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "medium": {
+        "seconds": 465.1,
+        "runs": 10,
+        "wr_date": "2023-06-21",
+        "url": "https://www.speedrun.com/btd6/level/z98zvx79?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "hard": {
+        "seconds": 699.75,
+        "runs": 3,
+        "wr_date": "2025-07-11",
+        "url": "https://www.speedrun.com/btd6/level/z98zvx79?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "impoppable": {
+        "seconds": 843.972,
+        "runs": 3,
+        "wr_date": "2023-07-23",
+        "url": "https://www.speedrun.com/btd6/level/z98zvx79?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "chimps": {
+        "seconds": 942.916,
+        "runs": 4,
+        "wr_date": "2022-08-16",
+        "url": "https://www.speedrun.com/btd6/level/z98zvx79?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      }
+    },
+    "spillway": {
+      "easy": {
+        "seconds": 281.65,
+        "runs": 9,
+        "wr_date": "2023-05-22",
+        "url": "https://www.speedrun.com/btd6/level/gdr81zz9?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "medium": {
+        "seconds": 471.716,
+        "runs": 7,
+        "wr_date": "2022-08-06",
+        "url": "https://www.speedrun.com/btd6/level/gdr81zz9?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "hard": {
+        "seconds": 725.35,
+        "runs": 6,
+        "wr_date": "2022-03-15",
+        "url": "https://www.speedrun.com/btd6/level/gdr81zz9?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "impoppable": {
+        "seconds": 894.227,
+        "runs": 3,
+        "wr_date": "2023-07-04",
+        "url": "https://www.speedrun.com/btd6/level/gdr81zz9?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "chimps": {
+        "seconds": 984.294,
+        "runs": 4,
+        "wr_date": "2026-01-06",
+        "url": "https://www.speedrun.com/btd6/level/gdr81zz9?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      }
+    },
+    "cargo": {
+      "easy": {
+        "seconds": 278.216,
+        "runs": 14,
+        "wr_date": "2024-01-03",
+        "url": "https://www.speedrun.com/btd6/level/5wk8zr2w?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "medium": {
+        "seconds": 464.233,
+        "runs": 8,
+        "wr_date": "2023-08-14",
+        "url": "https://www.speedrun.com/btd6/level/5wk8zr2w?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "hard": {
+        "seconds": 695.138,
+        "runs": 3,
+        "wr_date": "2025-07-10",
+        "url": "https://www.speedrun.com/btd6/level/5wk8zr2w?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "impoppable": {
+        "seconds": 844.733,
+        "runs": 2,
+        "wr_date": "2023-06-24",
+        "url": "https://www.speedrun.com/btd6/level/5wk8zr2w?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "chimps": {
+        "seconds": 889.744,
+        "runs": 2,
+        "wr_date": "2026-01-05",
+        "url": "https://www.speedrun.com/btd6/level/5wk8zr2w?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      }
+    },
+    "pats_pond": {
+      "easy": {
+        "seconds": 278.861,
+        "runs": 11,
+        "wr_date": "2023-06-09",
+        "url": "https://www.speedrun.com/btd6/level/rdnrg7nw?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "medium": {
+        "seconds": 464.305,
+        "runs": 8,
+        "wr_date": "2025-07-26",
+        "url": "https://www.speedrun.com/btd6/level/rdnrg7nw?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "hard": {
+        "seconds": 699.6,
+        "runs": 8,
+        "wr_date": "2025-08-22",
+        "url": "https://www.speedrun.com/btd6/level/rdnrg7nw?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "impoppable": {
+        "seconds": 851.594,
+        "runs": 4,
+        "wr_date": "2023-07-26",
+        "url": "https://www.speedrun.com/btd6/level/rdnrg7nw?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "chimps": {
+        "seconds": 985.833,
+        "runs": 2,
+        "wr_date": "2024-10-02",
+        "url": "https://www.speedrun.com/btd6/level/rdnrg7nw?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      }
+    },
+    "peninsula": {
+      "easy": {
+        "seconds": 279.105,
+        "runs": 12,
+        "wr_date": "2023-06-14",
+        "url": "https://www.speedrun.com/btd6/level/ldyj0xjd?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "medium": {
+        "seconds": 464.783,
+        "runs": 9,
+        "wr_date": "2023-06-21",
+        "url": "https://www.speedrun.com/btd6/level/ldyj0xjd?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "hard": {
+        "seconds": 693.977,
+        "runs": 6,
+        "wr_date": "2025-07-09",
+        "url": "https://www.speedrun.com/btd6/level/ldyj0xjd?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "impoppable": {
+        "seconds": 842.533,
+        "runs": 3,
+        "wr_date": "2023-06-26",
+        "url": "https://www.speedrun.com/btd6/level/ldyj0xjd?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "chimps": {
+        "seconds": 885.633,
+        "runs": 2,
+        "wr_date": "2025-11-14",
+        "url": "https://www.speedrun.com/btd6/level/ldyj0xjd?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      }
+    },
+    "high_finance": {
+      "easy": {
+        "seconds": 282.727,
+        "runs": 11,
+        "wr_date": "2023-06-12",
+        "url": "https://www.speedrun.com/btd6/level/rdnnr3qd?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "medium": {
+        "seconds": 474.8,
+        "runs": 10,
+        "wr_date": "2023-05-05",
+        "url": "https://www.speedrun.com/btd6/level/rdnnr3qd?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "hard": {
+        "seconds": 733.333,
+        "runs": 5,
+        "wr_date": "2022-01-21",
+        "url": "https://www.speedrun.com/btd6/level/rdnnr3qd?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "impoppable": {
+        "seconds": 865.388,
+        "runs": 3,
+        "wr_date": "2023-07-08",
+        "url": "https://www.speedrun.com/btd6/level/rdnnr3qd?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "chimps": {
+        "seconds": 925.611,
+        "runs": 2,
+        "wr_date": "2026-01-15",
+        "url": "https://www.speedrun.com/btd6/level/rdnnr3qd?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      }
+    },
+    "another_brick": {
+      "easy": {
+        "seconds": 278.205,
+        "runs": 17,
+        "wr_date": "2024-01-05",
+        "url": "https://www.speedrun.com/btd6/level/o9x7p7pd?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "medium": {
+        "seconds": 463.45,
+        "runs": 7,
+        "wr_date": "2023-06-10",
+        "url": "https://www.speedrun.com/btd6/level/o9x7p7pd?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "hard": {
+        "seconds": 689.833,
+        "runs": 7,
+        "wr_date": "2022-08-19",
+        "url": "https://www.speedrun.com/btd6/level/o9x7p7pd?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "impoppable": {
+        "seconds": 828.383,
+        "runs": 5,
+        "wr_date": "2023-07-23",
+        "url": "https://www.speedrun.com/btd6/level/o9x7p7pd?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "chimps": {
+        "seconds": 863.566,
+        "runs": 5,
+        "wr_date": "2024-07-14",
+        "url": "https://www.speedrun.com/btd6/level/o9x7p7pd?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      }
+    },
+    "off_the_coast": {
+      "easy": {
+        "seconds": 278.394,
+        "runs": 11,
+        "wr_date": "2023-06-11",
+        "url": "https://www.speedrun.com/btd6/level/49557539?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "medium": {
+        "seconds": 463.8,
+        "runs": 10,
+        "wr_date": "2026-02-15",
+        "url": "https://www.speedrun.com/btd6/level/49557539?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "hard": {
+        "seconds": 693.2,
+        "runs": 6,
+        "wr_date": "2022-08-10",
+        "url": "https://www.speedrun.com/btd6/level/49557539?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "impoppable": {
+        "seconds": 842.866,
+        "runs": 4,
+        "wr_date": "2022-08-10",
+        "url": "https://www.speedrun.com/btd6/level/49557539?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "chimps": {
+        "seconds": 864.366,
+        "runs": 3,
+        "wr_date": "2025-11-30",
+        "url": "https://www.speedrun.com/btd6/level/49557539?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      }
+    },
+    "cornfield": {
+      "easy": {
+        "seconds": 279.35,
+        "runs": 12,
+        "wr_date": "2024-01-16",
+        "url": "https://www.speedrun.com/btd6/level/rdq7x729?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "medium": {
+        "seconds": 466.133,
+        "runs": 9,
+        "wr_date": "2022-08-26",
+        "url": "https://www.speedrun.com/btd6/level/rdq7x729?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "hard": {
+        "seconds": 688.938,
+        "runs": 9,
+        "wr_date": "2025-08-22",
+        "url": "https://www.speedrun.com/btd6/level/rdq7x729?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "impoppable": {
+        "seconds": 832.888,
+        "runs": 5,
+        "wr_date": "2023-07-29",
+        "url": "https://www.speedrun.com/btd6/level/rdq7x729?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "chimps": {
+        "seconds": 913.861,
+        "runs": 2,
+        "wr_date": "2026-05-24",
+        "url": "https://www.speedrun.com/btd6/level/rdq7x729?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      }
+    },
+    "underground": {
+      "easy": {
+        "seconds": 278.806,
+        "runs": 11,
+        "wr_date": "2023-05-31",
+        "url": "https://www.speedrun.com/btd6/level/5d74o86d?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "medium": {
+        "seconds": 467.133,
+        "runs": 8,
+        "wr_date": "2023-05-05",
+        "url": "https://www.speedrun.com/btd6/level/5d74o86d?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "hard": {
+        "seconds": 703.533,
+        "runs": 6,
+        "wr_date": "2022-03-15",
+        "url": "https://www.speedrun.com/btd6/level/5d74o86d?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "impoppable": {
+        "seconds": 860.55,
+        "runs": 4,
+        "wr_date": "2023-07-03",
+        "url": "https://www.speedrun.com/btd6/level/5d74o86d?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      },
+      "chimps": {
+        "seconds": 939.116,
+        "runs": 2,
+        "wr_date": "2026-03-19",
+        "url": "https://www.speedrun.com/btd6/level/5d74o86d?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=jqzpymgl"
+      }
+    },
+    "glacial_trail": {
+      "easy": {
+        "seconds": 278.966,
+        "runs": 3,
+        "wr_date": "2024-01-09",
+        "url": "https://www.speedrun.com/btd6/level/n935l12w?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "medium": {
+        "seconds": 477.766,
+        "runs": 2,
+        "wr_date": "2024-04-07",
+        "url": "https://www.speedrun.com/btd6/level/n935l12w?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "hard": {
+        "seconds": 711.383,
+        "runs": 3,
+        "wr_date": "2025-07-11",
+        "url": "https://www.speedrun.com/btd6/level/n935l12w?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "chimps": {
+        "seconds": 903.761,
+        "runs": 2,
+        "wr_date": "2025-10-24",
+        "url": "https://www.speedrun.com/btd6/level/n935l12w?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      }
+    },
+    "dark_dungeons": {
+      "easy": {
+        "seconds": 279.6,
+        "runs": 6,
+        "wr_date": "2023-06-04",
+        "url": "https://www.speedrun.com/btd6/level/rw6z5knd?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "medium": {
+        "seconds": 465.316,
+        "runs": 4,
+        "wr_date": "2023-02-17",
+        "url": "https://www.speedrun.com/btd6/level/rw6z5knd?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "hard": {
+        "seconds": 737.433,
+        "runs": 2,
+        "wr_date": "2024-06-21",
+        "url": "https://www.speedrun.com/btd6/level/rw6z5knd?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "chimps": {
+        "seconds": 1044.916,
+        "runs": 2,
+        "wr_date": "2025-11-14",
+        "url": "https://www.speedrun.com/btd6/level/rw6z5knd?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      }
+    },
+    "sanctuary": {
+      "easy": {
+        "seconds": 278.966,
+        "runs": 7,
+        "wr_date": "2023-06-11",
+        "url": "https://www.speedrun.com/btd6/level/592mypow?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "medium": {
+        "seconds": 469.233,
+        "runs": 7,
+        "wr_date": "2023-05-09",
+        "url": "https://www.speedrun.com/btd6/level/592mypow?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "hard": {
+        "seconds": 699.527,
+        "runs": 3,
+        "wr_date": "2025-07-11",
+        "url": "https://www.speedrun.com/btd6/level/592mypow?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "impoppable": {
+        "seconds": 854.766,
+        "runs": 4,
+        "wr_date": "2026-07-21",
+        "url": "https://www.speedrun.com/btd6/level/592mypow?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "chimps": {
+        "seconds": 927.727,
+        "runs": 4,
+        "wr_date": "2025-12-10",
+        "url": "https://www.speedrun.com/btd6/level/592mypow?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      }
+    },
+    "ravine": {
+      "easy": {
+        "seconds": 279.256,
+        "runs": 12,
+        "wr_date": "2023-05-31",
+        "url": "https://www.speedrun.com/btd6/level/xd4e4vrw?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "medium": {
+        "seconds": 464.016,
+        "runs": 8,
+        "wr_date": "2025-07-24",
+        "url": "https://www.speedrun.com/btd6/level/xd4e4vrw?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "hard": {
+        "seconds": 697.133,
+        "runs": 5,
+        "wr_date": "2025-07-09",
+        "url": "https://www.speedrun.com/btd6/level/xd4e4vrw?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "impoppable": {
+        "seconds": 882.772,
+        "runs": 3,
+        "wr_date": "2026-07-07",
+        "url": "https://www.speedrun.com/btd6/level/xd4e4vrw?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "chimps": {
+        "seconds": 980.794,
+        "runs": 2,
+        "wr_date": "2025-11-13",
+        "url": "https://www.speedrun.com/btd6/level/xd4e4vrw?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      }
+    },
+    "flooded_valley": {
+      "easy": {
+        "seconds": 279.111,
+        "runs": 15,
+        "wr_date": "2023-06-09",
+        "url": "https://www.speedrun.com/btd6/level/z98mx6lw?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "medium": {
+        "seconds": 468.1,
+        "runs": 11,
+        "wr_date": "2022-07-22",
+        "url": "https://www.speedrun.com/btd6/level/z98mx6lw?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "hard": {
+        "seconds": 705.272,
+        "runs": 5,
+        "wr_date": "2025-07-07",
+        "url": "https://www.speedrun.com/btd6/level/z98mx6lw?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "impoppable": {
+        "seconds": 852.227,
+        "runs": 3,
+        "wr_date": "2023-07-23",
+        "url": "https://www.speedrun.com/btd6/level/z98mx6lw?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "chimps": {
+        "seconds": 923.488,
+        "runs": 2,
+        "wr_date": "2025-11-06",
+        "url": "https://www.speedrun.com/btd6/level/z98mx6lw?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      }
+    },
+    "infernal": {
+      "easy": {
+        "seconds": 279.1,
+        "runs": 18,
+        "wr_date": "2023-06-13",
+        "url": "https://www.speedrun.com/btd6/level/ldy5vrjw?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "medium": {
+        "seconds": 466.422,
+        "runs": 7,
+        "wr_date": "2025-07-27",
+        "url": "https://www.speedrun.com/btd6/level/ldy5vrjw?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "hard": {
+        "seconds": 707.111,
+        "runs": 6,
+        "wr_date": "2023-07-27",
+        "url": "https://www.speedrun.com/btd6/level/ldy5vrjw?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "impoppable": {
+        "seconds": 862.177,
+        "runs": 3,
+        "wr_date": "2023-08-02",
+        "url": "https://www.speedrun.com/btd6/level/ldy5vrjw?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "chimps": {
+        "seconds": 925.694,
+        "runs": 5,
+        "wr_date": "2026-01-11",
+        "url": "https://www.speedrun.com/btd6/level/ldy5vrjw?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      }
+    },
+    "bloody_puddles": {
+      "easy": {
+        "seconds": 278.972,
+        "runs": 12,
+        "wr_date": "2023-06-07",
+        "url": "https://www.speedrun.com/btd6/level/ywejmord?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "medium": {
+        "seconds": 464.727,
+        "runs": 8,
+        "wr_date": "2023-07-10",
+        "url": "https://www.speedrun.com/btd6/level/ywejmord?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "hard": {
+        "seconds": 706.266,
+        "runs": 3,
+        "wr_date": "2022-02-25",
+        "url": "https://www.speedrun.com/btd6/level/ywejmord?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "impoppable": {
+        "seconds": 867.177,
+        "runs": 3,
+        "wr_date": "2023-07-10",
+        "url": "https://www.speedrun.com/btd6/level/ywejmord?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "chimps": {
+        "seconds": 1008.7,
+        "runs": 2,
+        "wr_date": "2026-01-02",
+        "url": "https://www.speedrun.com/btd6/level/ywejmord?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      }
+    },
+    "workshop": {
+      "easy": {
+        "seconds": 278.261,
+        "runs": 13,
+        "wr_date": "2023-07-04",
+        "url": "https://www.speedrun.com/btd6/level/nwlyp8r9?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "medium": {
+        "seconds": 462.738,
+        "runs": 8,
+        "wr_date": "2023-07-18",
+        "url": "https://www.speedrun.com/btd6/level/nwlyp8r9?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "hard": {
+        "seconds": 688.311,
+        "runs": 4,
+        "wr_date": "2023-07-18",
+        "url": "https://www.speedrun.com/btd6/level/nwlyp8r9?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "impoppable": {
+        "seconds": 832.355,
+        "runs": 3,
+        "wr_date": "2023-07-22",
+        "url": "https://www.speedrun.com/btd6/level/nwlyp8r9?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "chimps": {
+        "seconds": 921.655,
+        "runs": 1,
+        "wr_date": "2025-10-21",
+        "url": "https://www.speedrun.com/btd6/level/nwlyp8r9?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      }
+    },
+    "quad": {
+      "easy": {
+        "seconds": 289,
+        "runs": 11,
+        "wr_date": "2023-06-02",
+        "url": "https://www.speedrun.com/btd6/level/n93ormr9?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "medium": {
+        "seconds": 479.416,
+        "runs": 8,
+        "wr_date": "2022-07-19",
+        "url": "https://www.speedrun.com/btd6/level/n93ormr9?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "hard": {
+        "seconds": 718.366,
+        "runs": 4,
+        "wr_date": "2022-04-19",
+        "url": "https://www.speedrun.com/btd6/level/n93ormr9?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "impoppable": {
+        "seconds": 871.488,
+        "runs": 3,
+        "wr_date": "2023-07-13",
+        "url": "https://www.speedrun.com/btd6/level/n93ormr9?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "chimps": {
+        "seconds": 990.694,
+        "runs": 2,
+        "wr_date": "2026-01-09",
+        "url": "https://www.speedrun.com/btd6/level/n93ormr9?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      }
+    },
+    "dark_castle": {
+      "easy": {
+        "seconds": 294.355,
+        "runs": 17,
+        "wr_date": "2023-06-11",
+        "url": "https://www.speedrun.com/btd6/level/ldy2687w?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "medium": {
+        "seconds": 485.805,
+        "runs": 9,
+        "wr_date": "2025-06-21",
+        "url": "https://www.speedrun.com/btd6/level/ldy2687w?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "hard": {
+        "seconds": 741.6,
+        "runs": 4,
+        "wr_date": "2022-02-26",
+        "url": "https://www.speedrun.com/btd6/level/ldy2687w?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "impoppable": {
+        "seconds": 865.222,
+        "runs": 4,
+        "wr_date": "2023-07-23",
+        "url": "https://www.speedrun.com/btd6/level/ldy2687w?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "chimps": {
+        "seconds": 934.255,
+        "runs": 5,
+        "wr_date": "2025-11-29",
+        "url": "https://www.speedrun.com/btd6/level/ldy2687w?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      }
+    },
+    "muddy_puddles": {
+      "easy": {
+        "seconds": 278.606,
+        "runs": 12,
+        "wr_date": "2023-06-13",
+        "url": "https://www.speedrun.com/btd6/level/kwjznp79?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "medium": {
+        "seconds": 465.605,
+        "runs": 8,
+        "wr_date": "2023-06-24",
+        "url": "https://www.speedrun.com/btd6/level/kwjznp79?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "hard": {
+        "seconds": 701.933,
+        "runs": 3,
+        "wr_date": "2023-04-13",
+        "url": "https://www.speedrun.com/btd6/level/kwjznp79?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "impoppable": {
+        "seconds": 838.572,
+        "runs": 4,
+        "wr_date": "2026-07-09",
+        "url": "https://www.speedrun.com/btd6/level/kwjznp79?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "chimps": {
+        "seconds": 899.05,
+        "runs": 2,
+        "wr_date": "2025-10-19",
+        "url": "https://www.speedrun.com/btd6/level/kwjznp79?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      }
+    },
+    "ouch": {
+      "easy": {
+        "seconds": 279.477,
+        "runs": 14,
+        "wr_date": "2023-05-26",
+        "url": "https://www.speedrun.com/btd6/level/owo6zykw?h=9kvyy7ok&x=9kvyy7ok-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "medium": {
+        "seconds": 467.038,
+        "runs": 8,
+        "wr_date": "2025-07-27",
+        "url": "https://www.speedrun.com/btd6/level/owo6zykw?h=rkljjvrd&x=rkljjvrd-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "hard": {
+        "seconds": 720.7,
+        "runs": 3,
+        "wr_date": "2022-01-10",
+        "url": "https://www.speedrun.com/btd6/level/owo6zykw?h=ndx11752&x=ndx11752-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "impoppable": {
+        "seconds": 866.394,
+        "runs": 5,
+        "wr_date": "2023-06-27",
+        "url": "https://www.speedrun.com/btd6/level/owo6zykw?h=jdre305k&x=jdre305k-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      },
+      "chimps": {
+        "seconds": 921.977,
+        "runs": 4,
+        "wr_date": "2026-11-07",
+        "url": "https://www.speedrun.com/btd6/level/owo6zykw?h=zdnox0x2&x=zdnox0x2-rn1gp51n.192x250q&var-jlzwzzql=klrp6rjq"
+      }
+    }
+  }
+}

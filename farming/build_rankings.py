@@ -79,6 +79,21 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="vendored RBE JSON",
     )
     parser.add_argument(
+        "--speedrun-data",
+        type=Path,
+        default=DATA_DIR / "speedrun_reference.json",
+        help="speedrun.com reference snapshot",
+    )
+    parser.add_argument(
+        "--speedrun-factor",
+        type=float,
+        default=None,
+        help=(
+            "estimate core-mode runtimes as speedrun WR x FACTOR (e.g. 1.5); "
+            "omit to keep them as reference columns only"
+        ),
+    )
+    parser.add_argument(
         "--output-dir",
         type=Path,
         default=DEFAULT_OUTPUT_DIR,
@@ -109,6 +124,10 @@ def display_path(path: Path) -> str:
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
 
+    if args.speedrun_factor is not None and args.speedrun_factor <= 0:
+        print("error: --speedrun-factor must be greater than 0", file=sys.stderr)
+        return 2
+
     repo_root = args.repo_root.resolve()
     if not (repo_root / "version.txt").exists():
         print(f"error: {repo_root} does not look like an AutoBTD6 checkout", file=sys.stderr)
@@ -136,6 +155,8 @@ def main(argv: list[str] | None = None) -> int:
             benchmark_version=benchmark_version,
             resolution=args.resolution,
             rbe_data_path=args.rbe_data,
+            speedrun_factor=args.speedrun_factor,
+            speedrun_data_path=args.speedrun_data,
         )
     except (progress.ProgressError, dataset.benchmarks.BenchmarkError) as error:
         print(f"error: {error}", file=sys.stderr)
@@ -184,6 +205,8 @@ def main(argv: list[str] | None = None) -> int:
             "resolution": args.resolution,
             "top": args.top,
             "sort": args.sort,
+            "speedrun_factor": args.speedrun_factor,
+            "speedrun_data": display_path(args.speedrun_data),
         },
         "counts": {
             "maps": metadata["map_count"],
@@ -195,6 +218,7 @@ def main(argv: list[str] | None = None) -> int:
             "with_rates": metadata["with_rates"],
             "with_rbe": metadata["with_rbe"],
             "with_pops": metadata["with_pops"],
+            "with_speedrun_reference": metadata["with_speedrun_reference"],
             "first_time_eligible": metadata["first_time_eligible"],
             "first_time_confirmed": metadata["first_time_confirmed"],
         },
@@ -208,6 +232,7 @@ def main(argv: list[str] | None = None) -> int:
                 "same map+mode other version, same mode other maps, "
                 "same map other mode, base difficulty, all runs"
             ),
+            "speedrun": metadata.get("speedrun"),
         },
         "outputs": {
             "complete_csv": display_path(complete_path),

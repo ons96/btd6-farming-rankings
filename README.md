@@ -22,7 +22,9 @@ Outputs land in `farming/output/`: the complete 1,134-row CSV, the first-time
 view, a long-form `rankings_mm.csv` with first-time and repeat rows side by
 side, `summary.md` and `run_metadata.json`. Rates are measured where a matching
 run exists and estimated otherwise, always labelled; Mo' Monkey Money is active
-by default (`--no-mo-monkey-money` disables it). Both wide CSVs default to the
+by default (`--no-mo-monkey-money` disables it). Optional speedrun.com reference
+columns are included, and `--speedrun-factor 1.5` uses WR × 1.5 for core modes
+without a measured run. Both wide CSVs default to the
 current Monkey Money rate; `--sort xp`, `rbe` or `pops` switches the objective,
 and `farming/README.md` explains when to use each.
 

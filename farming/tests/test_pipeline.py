@@ -16,7 +16,7 @@ from pathlib import Path
 FARMING_DIR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(FARMING_DIR))
 
-from pipeline import benchmarks, dataset, progress, report, rewards, rbe, xp  # noqa: E402
+from pipeline import benchmarks, dataset, progress, report, rewards, rbe, speedrun, xp  # noqa: E402
 from pipeline.config import REPO_ROOT, ROUND_RANGES  # noqa: E402
 
 
@@ -365,6 +365,68 @@ class RewardRowsTests(unittest.TestCase):
         self.assertEqual(first["mm_per_hour"], 100.0)
         self.assertEqual(first["mm_per_hour_effective"], 0.0)
         self.assertEqual(first["reward_available"], "false")
+
+
+class SpeedrunTests(unittest.TestCase):
+    def test_reference_exists_for_core_modes(self):
+        ref = speedrun.reference("cargo", "chimps")
+        self.assertIsNotNone(ref)
+        self.assertGreater(ref["seconds"], 0)
+        self.assertIn("speedrun.com", ref["url"])
+
+    def test_reference_missing_for_side_mode(self):
+        self.assertIsNone(speedrun.reference("cargo", "half_cash"))
+
+    def test_factor_uses_speedrun_for_unmeasured_rows(self):
+        rows, metadata = dataset.build_rows(
+            REPO_ROOT,
+            {},
+            benchmark_version="50.0",
+            speedrun_factor=1.5,
+        )
+        row = next(
+            r for r in rows if r["map_id"] == "monkey_meadow" and r["mode_id"] == "easy"
+        )
+        self.assertTrue(row["runtime_is_estimated"])
+        self.assertEqual(row["runtime_estimate_method"], "speedrun_reference")
+        self.assertEqual(row["speedrun_factor"], 1.5)
+        self.assertAlmostEqual(
+            row["runtime_used_seconds"],
+            round(row["speedrun_wr_seconds"] * 1.5, 3),
+            places=3,
+        )
+        self.assertEqual(metadata["with_speedrun_reference"], 403)
+
+    def test_measured_rows_ignore_speedrun_factor(self):
+        rows, _ = dataset.build_rows(
+            REPO_ROOT,
+            {},
+            benchmark_version="50.0",
+            speedrun_factor=9.0,
+        )
+        row = next(
+            r for r in rows if r["map_id"] == "cargo" and r["mode_id"] == "chimps"
+        )
+        self.assertFalse(row["runtime_is_estimated"])
+        self.assertEqual(
+            row["runtime_used_seconds"], row["benchmark_runtime_seconds"]
+        )
+        self.assertIsNone(row["speedrun_factor"])
+        self.assertIsNotNone(row["speedrun_wr_seconds"])
+
+    def test_side_mode_falls_back_to_normal_estimate(self):
+        rows, _ = dataset.build_rows(
+            REPO_ROOT,
+            {},
+            benchmark_version="50.0",
+            speedrun_factor=1.5,
+        )
+        row = next(
+            r for r in rows if r["map_id"] == "logs" and r["mode_id"] == "half_cash"
+        )
+        self.assertTrue(row["runtime_is_estimated"])
+        self.assertNotEqual(row["runtime_estimate_method"], "speedrun_reference")
+        self.assertIsNone(row["speedrun_wr_seconds"])
 
 
 class DatasetTests(unittest.TestCase):

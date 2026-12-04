@@ -29,6 +29,7 @@ ESTIMATE_METHOD_LABELS = {
     "same_map": "same map, other mode",
     "base_difficulty": "same base difficulty, other maps",
     "global": "all recorded runs",
+    "speedrun_reference": "speedrun.com WR x factor",
 }
 
 

@@ -10,7 +10,9 @@
     "benchmark_version": "50.0",
     "resolution": "2560x1440",
     "top": 10,
-    "sort": "mm"
+    "sort": "mm",
+    "speedrun_factor": null,
+    "speedrun_data": "farming/data/speedrun_reference.json"
   },
   "counts": {
     "maps": 81,
@@ -22,6 +24,7 @@
     "with_rates": 1134,
     "with_rbe": 1053,
     "with_pops": 1053,
+    "with_speedrun_reference": 403,
     "first_time_eligible": 1134,
     "first_time_confirmed": 0
   },
@@ -36,7 +39,13 @@
     },
     "pops": "derived from the same round data as RBE (50.0)",
     "benchmarks": "AutoBTD6 playthrough_stats.json",
-    "runtime_estimates": "same map+mode other version, same mode other maps, same map other mode, base difficulty, all runs"
+    "runtime_estimates": "same map+mode other version, same mode other maps, same map other mode, base difficulty, all runs",
+    "speedrun": {
+      "site": "speedrun.com",
+      "game_url": "https://www.speedrun.com/btd6",
+      "note": "Per-map world-record times for the five core modes. Reference only; do not treat a WR as a typical completion time.",
+      "maps": 81
+    }
   },
   "outputs": {
     "complete_csv": "farming/output/rankings.csv",
