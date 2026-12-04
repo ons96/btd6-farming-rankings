@@ -123,6 +123,25 @@ Pops are counted from the same round data as RBE: the bloon plus every child lay
 
 _Showing top 10 of 1053 ranked combinations._
 
+## Speedrun-reference Monkey Money per hour
+
+Uses speedrun.com WR x factor for every mode: core modes use their own WR, side modes borrow the same map's base-mode WR. A floor, not a typical run; set `--speedrun-factor` to your own ratio.
+
+| # | Map | Mode | Speedrun MM/h | Ref time (s) | Factor | Method |
+|---|---|---|---|---|---|---|
+| 1 | Workshop | Impoppable | 5,709.10 | 832 | 1.00 | direct WR |
+| 2 | Muddy puddles | Impoppable | 5,666.78 | 839 | 1.00 | direct WR |
+| 3 | Flooded valley | Impoppable | 5,575.98 | 852 | 1.00 | direct WR |
+| 4 | Sanctuary | Impoppable | 5,559.42 | 855 | 1.00 | direct WR |
+| 5 | Infernal | Impoppable | 5,511.63 | 862 | 1.00 | direct WR |
+| 6 | Dark castle | Impoppable | 5,492.23 | 865 | 1.00 | direct WR |
+| 7 | #Ouch | Impoppable | 5,484.80 | 866 | 1.00 | direct WR |
+| 8 | Bloody puddles | Impoppable | 5,479.85 | 867 | 1.00 | direct WR |
+| 9 | Quad | Impoppable | 5,452.74 | 871 | 1.00 | direct WR |
+| 10 | Ravine | Impoppable | 5,383.04 | 883 | 1.00 | direct WR |
+
+_Showing top 10 of 1134 ranked combinations._
+
 ## First-time-only ranking
 
 The best remaining first-time farm in this view is **Glacial trail / Alternate bloons rounds** at **4,730.33 MM/h**.

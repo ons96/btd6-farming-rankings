@@ -54,6 +54,9 @@ CSV_COLUMNS = [
     "speedrun_wr_date",
     "speedrun_wr_url",
     "speedrun_factor",
+    "speedrun_reference_seconds",
+    "speedrun_reference_method",
+    "speedrun_current_mm_per_hour",
     "first_time_mm_per_hour",
     "first_time_mm_per_hour_effective",
     "repeat_mm_per_hour",
@@ -154,6 +157,22 @@ def build_rows(
                 speedrun.reference(map_id, mode_id, speedrun_data_path)
                 if speedrun_meta
                 else None
+            )
+            speedrun_est = (
+                speedrun.estimate(map_id, mode_id, speedrun_data_path)
+                if speedrun_meta
+                else None
+            )
+            speedrun_rate_factor = 1.0 if speedrun_factor is None else speedrun_factor
+            speedrun_hours = (
+                None
+                if speedrun_est is None
+                else speedrun_est["seconds"] * speedrun_rate_factor / 3600.0
+            )
+            speedrun_mm_per_hour = (
+                None
+                if speedrun_hours is None
+                else round(max(first_mm_effective, repeat_mm) / speedrun_hours, 2)
             )
 
             flags: list[str] = []
@@ -366,9 +385,14 @@ def build_rows(
                 "speedrun_wr_url": (
                     None if speedrun_ref is None else speedrun_ref["url"]
                 ),
-                "speedrun_factor": (
-                    speedrun_factor if speedrun_used else None
+                "speedrun_factor": speedrun_rate_factor,
+                "speedrun_reference_seconds": (
+                    None if speedrun_est is None else speedrun_est["seconds"]
                 ),
+                "speedrun_reference_method": (
+                    None if speedrun_est is None else speedrun_est["method"]
+                ),
+                "speedrun_current_mm_per_hour": speedrun_mm_per_hour,
                 "first_time_mm_per_hour": (
                     None if runtime_hours is None else round(first_mm / runtime_hours, 2)
                 ),

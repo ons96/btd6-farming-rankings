@@ -356,6 +356,7 @@ class RewardRowsTests(unittest.TestCase):
         self.assertEqual(repeat["reward_type"], "repeat")
         self.assertEqual(repeat["mm_effective"], 16)
         self.assertEqual(repeat["reward_available"], "true")
+        self.assertIn("speedrun_mm_per_hour", first)
 
     def test_earned_first_time_keeps_theoretical_value_but_zero_effective(self):
         rows = report.reward_rows([self._row(earned=True)])
@@ -411,7 +412,7 @@ class SpeedrunTests(unittest.TestCase):
         self.assertEqual(
             row["runtime_used_seconds"], row["benchmark_runtime_seconds"]
         )
-        self.assertIsNone(row["speedrun_factor"])
+        self.assertEqual(row["speedrun_factor"], 9.0)
         self.assertIsNotNone(row["speedrun_wr_seconds"])
 
     def test_side_mode_falls_back_to_normal_estimate(self):
@@ -427,6 +428,38 @@ class SpeedrunTests(unittest.TestCase):
         self.assertTrue(row["runtime_is_estimated"])
         self.assertNotEqual(row["runtime_estimate_method"], "speedrun_reference")
         self.assertIsNone(row["speedrun_wr_seconds"])
+        self.assertEqual(row["speedrun_reference_method"], "speedrun_from_hard")
+        self.assertIsNotNone(row["speedrun_reference_seconds"])
+        self.assertIsNotNone(row["speedrun_current_mm_per_hour"])
+
+    def test_deflation_uses_scaled_easy_reference(self):
+        rows, _ = dataset.build_rows(
+            REPO_ROOT,
+            {},
+            benchmark_version="50.0",
+        )
+        row = next(
+            r for r in rows if r["map_id"] == "logs" and r["mode_id"] == "deflation"
+        )
+        self.assertEqual(row["speedrun_reference_method"], "speedrun_from_easy")
+        easy = speedrun.reference("logs", "easy")
+        self.assertEqual(row["speedrun_reference_seconds"], easy["seconds"])
+        self.assertEqual(row["speedrun_factor"], 1.0)
+        self.assertIsNotNone(row["speedrun_current_mm_per_hour"])
+
+    def test_speedrun_factor_lowers_speedrun_rates(self):
+        rows_1, _ = dataset.build_rows(
+            REPO_ROOT, {}, benchmark_version="50.0"
+        )
+        rows_2, _ = dataset.build_rows(
+            REPO_ROOT, {}, benchmark_version="50.0", speedrun_factor=2.0
+        )
+        a = next(r for r in rows_1 if r["map_id"] == "logs" and r["mode_id"] == "easy")
+        b = next(r for r in rows_2 if r["map_id"] == "logs" and r["mode_id"] == "easy")
+        self.assertAlmostEqual(
+            a["speedrun_current_mm_per_hour"], b["speedrun_current_mm_per_hour"] * 2,
+            places=1,
+        )
 
 
 class DatasetTests(unittest.TestCase):
@@ -475,6 +508,8 @@ class DatasetTests(unittest.TestCase):
             "current_mm_per_hour",
             "runtime_used_seconds",
             "runtime_is_estimated",
+            "speedrun_reference_seconds",
+            "speedrun_current_mm_per_hour",
             "player_xp_per_completion",
             "player_xp_per_hour",
             "total_rbe",

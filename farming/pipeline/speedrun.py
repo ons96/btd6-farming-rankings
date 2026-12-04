@@ -11,9 +11,11 @@ import json
 from functools import lru_cache
 from pathlib import Path
 
-from .config import DATA_DIR
+from .config import DATA_DIR, MODE_FAMILY
 
 DEFAULT_SPEEDRUN_PATH = DATA_DIR / "speedrun_reference.json"
+
+CORE_MODES = {"easy", "medium", "hard", "impoppable", "chimps"}
 
 
 class SpeedrunDataError(RuntimeError):
@@ -46,3 +48,60 @@ def source(path: str | Path = DEFAULT_SPEEDRUN_PATH) -> dict:
         "note": data["source"]["note"],
         "maps": len(data.get("maps", {})),
     }
+
+
+
+def estimate(
+    map_id: str, mode_id: str, path: str | Path = DEFAULT_SPEEDRUN_PATH
+) -> dict | None:
+    """Speedrun reference for any mode.
+
+    Core modes use their own WR. Other modes borrow the same map's base-family
+    WR (ABR/Half Cash/Double HP use Hard, Deflation/Primary use Easy, and so
+    on). There is no scaling by round count: WR times are nearly flat per mode,
+    and scaling produced misleading values for short modes such as Deflation.
+    This is a reference, not a measurement.
+    """
+    direct = reference(map_id, mode_id, path)
+    if direct and mode_id in CORE_MODES:
+        return {
+            "seconds": direct["seconds"],
+            "method": "speedrun_wr",
+            "source_mode": mode_id,
+            "runs": direct["runs"],
+            "wr_date": direct["wr_date"],
+            "url": direct["url"],
+        }
+
+    family = MODE_FAMILY.get(mode_id)
+    candidates: list[str] = []
+    if family in CORE_MODES:
+        candidates.append(family)
+    if mode_id == "impoppable":
+        candidates += ["chimps", "hard"]
+    elif mode_id == "chimps":
+        candidates += ["impoppable", "hard"]
+    # Preserve order and drop duplicates.
+    candidates = list(dict.fromkeys(candidates))
+
+    for source_mode in candidates:
+        if source_mode == mode_id and direct:
+            source = direct
+        else:
+            source = reference(map_id, source_mode, path)
+        if not source:
+            continue
+        method = (
+            "speedrun_wr"
+            if source_mode == mode_id
+            else f"speedrun_from_{source_mode}"
+        )
+        return {
+            "seconds": source["seconds"],
+            "method": method,
+            "source_mode": source_mode,
+            "runs": source["runs"],
+            "wr_date": source["wr_date"],
+            "url": source["url"],
+        }
+    return None

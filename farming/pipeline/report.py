@@ -141,6 +141,8 @@ REWARD_LONG_COLUMNS = [
     "runtime_is_estimated",
     "runtime_estimate_method",
     "benchmark_runtime_seconds",
+    "speedrun_reference_seconds",
+    "speedrun_mm_per_hour",
     "mo_monkey_money_multiplier",
 ]
 
@@ -166,6 +168,12 @@ def reward_rows(rows: list[dict]) -> list[dict]:
                 rate = row.get("repeat_mm_per_hour")
                 effective_rate = rate
                 available = "true"
+            speedrun_seconds = row.get("speedrun_reference_seconds")
+            speedrun_factor = row.get("speedrun_factor")
+            speedrun_rate = None
+            if speedrun_seconds and speedrun_factor:
+                speedrun_hours = speedrun_seconds * float(speedrun_factor) / 3600.0
+                speedrun_rate = round(float(effective) / speedrun_hours, 2)
             out.append(
                 {
                     "reward_type": reward_type,
@@ -187,6 +195,8 @@ def reward_rows(rows: list[dict]) -> list[dict]:
                     "benchmark_runtime_seconds": row.get(
                         "benchmark_runtime_seconds"
                     ),
+                    "speedrun_reference_seconds": speedrun_seconds,
+                    "speedrun_mm_per_hour": speedrun_rate,
                     "mo_monkey_money_multiplier": row.get(
                         "mo_monkey_money_multiplier"
                     ),
@@ -268,6 +278,7 @@ def write_summary(
     xp_now = rank(with_rates, "player_xp_per_hour")
     rbe_now = rank(with_rates, "rbe_per_hour")
     pops_now = rank(with_rates, "pops_per_hour")
+    speedrun_now = rank(with_rates, "speedrun_current_mm_per_hour")
 
     lines: list[str] = []
     lines.append("# BTD6 farming rankings")
@@ -434,6 +445,22 @@ def write_summary(
         ],
     )
 
+    add_ranking(
+        "Speedrun-reference Monkey Money per hour",
+        "Uses speedrun.com WR x factor for every mode: core modes use their own WR, "
+        "side modes borrow the same map's base-mode WR. A floor, not a typical run; "
+        "set `--speedrun-factor` to your own ratio.",
+        speedrun_now,
+        [
+            ("Map", "map_name", 0),
+            ("Mode", "mode_name", 0),
+            ("Speedrun MM/h", "speedrun_current_mm_per_hour", 2),
+            ("Ref time (s)", "speedrun_reference_seconds", 0),
+            ("Factor", "speedrun_factor", 2),
+            ("Method", "__speedrun__", 0),
+        ],
+    )
+
     lines.append("## First-time-only ranking")
     lines.append("")
     if first_now:
@@ -562,5 +589,12 @@ def prepare_summary_rows(rows: list[dict]) -> list[dict]:
     for row in rows:
         item = dict(row)
         item["__benchmark__"] = _benchmark_label(row)
+        method = row.get("speedrun_reference_method") or ""
+        if method == "speedrun_wr":
+            item["__speedrun__"] = "direct WR"
+        elif method.startswith("speedrun_from_"):
+            item["__speedrun__"] = f"from {method.removeprefix('speedrun_from_')}"
+        else:
+            item["__speedrun__"] = ""
         prepared.append(item)
     return prepared

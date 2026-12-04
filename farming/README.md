@@ -281,21 +281,25 @@ Easy, Medium, Hard, Impoppable and CHIMPS (single player), fetched from
 [speedrun.com/btd6](https://www.speedrun.com/btd6) by
 `farming/tools/fetch_speedrun_reference.py`.
 
-They are reference columns only by default:
-`speedrun_wr_seconds`, `speedrun_wr_runs`, `speedrun_wr_date`, `speedrun_wr_url`.
+They are reference columns by default:
+`speedrun_wr_seconds`, `speedrun_wr_runs`, `speedrun_wr_date`, `speedrun_wr_url`
+for the five core modes. `speedrun_reference_seconds` covers **all 14 modes**:
+core modes use their own WR; side modes borrow the same map's base-mode WR
+(ABR/Half Cash/Double HP use Hard, Deflation/Primary use Easy, and so on).
+`speedrun_reference_method` says which. `speedrun_current_mm_per_hour` is the
+current Monkey Money rate at that reference time (factor 1.0 by default).
 WR times are floors, not typical runs, so they never replace a measured time.
 
-To use them as estimates for the five core modes (only when no measured time
-matches), pass a personal factor:
+To use them as the main runtime for the five core modes (only when no measured
+time matches), pass a personal factor:
 
 ```bash
 python farming/build_rankings.py --speedrun-factor 1.5
 ```
 
 `runtime = WR x factor`. Start with your own ratio: time one map you know and
-divide by its WR. The factor is recorded in `speedrun_factor`, the method becomes
-`speedrun_reference`, and side modes (ABR, Half Cash, Double HP, ...) keep the
-normal estimate because speedrun has no boards for them.
+divide by its WR. Side modes still keep the normal runtime estimate in the main
+rate, but their `speedrun_*` columns use the borrowed base WR.
 
 Refresh the snapshot (about 4 minutes, 405 API calls):
 
@@ -348,8 +352,9 @@ ones:
 | `benchmark_runtime_seconds`, `runtime_*` | Measured runtime and its source metadata (blank if none) |
 | `runtime_used_seconds`, `runtime_is_estimated` | Runtime the rates use, and whether it is an estimate |
 | `runtime_estimate_*` | Estimation method, sample count, versions and detail |
-| `speedrun_wr_seconds`, `speedrun_wr_runs`, `speedrun_wr_date`, `speedrun_wr_url` | Speedrun.com reference per map/mode |
-| `speedrun_factor` | Factor used when WR is the runtime source |
+| `speedrun_wr_seconds`, `speedrun_wr_runs`, `speedrun_wr_date`, `speedrun_wr_url` | Speedrun.com reference per core mode |
+| `speedrun_reference_seconds`, `speedrun_reference_method` | Reference for every mode (core WR or borrowed base WR) |
+| `speedrun_factor`, `speedrun_current_mm_per_hour` | Factor used and MM/h at that reference |
 | `first_time_mm_per_hour`, `repeat_mm_per_hour` | Calculated whenever a measured or estimated runtime exists |
 | `first_time_mm_per_hour_effective` | Personalized first-time rate |
 | `current_mm_per_hour` | Best rate now: first-time if the medal is available, else repeat |
